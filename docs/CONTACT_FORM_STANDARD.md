@@ -28,7 +28,7 @@ Exceptions need Henry's written OK in the task, and the agent says so in its dra
    - which step the color shift starts on (normally the second-to-last);
    - the two palettes, taken from the site's existing color tokens;
    - the mark: `//` on hju.dev only; on any other site a small mark based on that site's favicon;
-   - where enquiries are stored (the site's own database) and who is emailed.
+   - where inquiries are stored (the site's own database) and who is emailed.
 3. **Build on a feature branch** only after the proposal is approved. Port the reference
    implementation; do not redesign its behavior.
 4. **Update the site's documents in the same change** (see below).
@@ -52,7 +52,7 @@ A draft that changes the form without these is incomplete and must be marked so.
 ## Hard limits (no exceptions)
 
 - **No secrets in chat, drafts, logs or commits.** Keys go in env vars; Henry types them in.
-- **Client data stays with the client.** A client site stores its enquiries in its own
+- **Client data stays with the client.** A client site stores its inquiries in its own
   database through a login that can only add rows. It never writes to Henry's dashboard.
 - **The endpoint never echoes a submission** and never returns stored data. It logs why a
   delivery failed, never what the visitor wrote or their email address.
@@ -67,7 +67,7 @@ A draft that changes the form without these is incomplete and must be marked so.
       browser at 390px and 1280px, keyboard only, and with reduced motion on).
 - [ ] Text contrast is at least 4.5:1 in both palettes, including hint text.
 - [ ] Validation, honeypot, wrong-origin and leak tests exist and pass; lint and build pass.
-- [ ] One clearly marked test enquiry was stored AND emailed with the real keys, then deleted.
+- [ ] One clearly marked test inquiry was stored AND emailed with the real keys, then deleted.
 - [ ] The store login was tested: it can insert, and it is refused read, update and delete.
 - [ ] Privacy page and the other documents above are updated, in every language.
 - [ ] Screenshots attached: first step, the shift step, the last step, the thank-you screen.

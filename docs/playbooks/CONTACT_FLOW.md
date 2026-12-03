@@ -58,7 +58,7 @@ Live example: https://hju-dev.vercel.app/contact.html
 
 ```js
 {
-  site: 'site-id',            // short id stored with each enquiry
+  site: 'site-id',            // short id stored with each inquiry
   endpoint: '/api/contact',
   fallbackEmail: 'owner@example.com',   // shown if sending fails
   homeHref: '/',
@@ -166,7 +166,7 @@ For a Next.js App Router site:
 4. Rate limit before any provider call: about 5 per hour per IP and a daily cap, keyed by a
    keyed hash of the IP (never the raw IP). If the limiter is down, refuse (fail closed).
 5. **Store** in the site's OWN database, through a login that can only INSERT into the
-   enquiries table (see `enquiry-writer-role.sql`). Store `site`, `name`, `email`, `chat`,
+   inquiries table (see `enquiry-writer-role.sql`). Store `site`, `name`, `email`, `chat`,
    `answers` as a list of `{ label, value }` in plain words, `replied`, `created_at`.
    Client sites never write into Henry's dashboard: their customers' data stays with them.
 6. **Email** the owner through Resend, plain text only, `reply_to` = the visitor's email,
@@ -174,9 +174,9 @@ For a Next.js App Router site:
 7. Succeed if store OR email worked; log the reason for a failure, never the content.
 8. Replies are `{ ok: true }` or `{ error: code, field? }`. Never echo what was sent, never
    return stored data, and never log message text or email addresses.
-9. Staff see enquiries only behind the site's existing admin sign-in, rendered as plain text
+9. Staff see inquiries only behind the site's existing admin sign-in, rendered as plain text
    (it is all visitor-typed). Give them "replied" and "delete".
-10. Retention: delete enquiries after 12 months unless the client asks for another period.
+10. Retention: delete inquiries after 12 months unless the client asks for another period.
 11. Secrets: env vars only (`CONTACT_DATABASE_URL`, `RESEND_API_KEY`, ...). Henry types them
     into Vercel and `.env` himself. Never ask for a key in chat and never print one.
 
@@ -200,17 +200,17 @@ A contact form collects personal data, so the site's written promises change wit
 
 1. Read this file, the repo's `CLAUDE.md`, and the site's current contact page and endpoint.
 2. Propose to Henry, in plain words: the steps and options (in the site's own wording), the
-   `shiftAt` step, the two palettes, the mark, where enquiries are stored and who is emailed.
+   `shiftAt` step, the two palettes, the mark, where inquiries are stored and who is emailed.
    Wait for his yes.
 3. Work on a feature branch. Never push to the production branch without Henry's explicit yes.
 4. Build, then check in a real browser at 390px and 1280px: every step, Back, each validation
    message, the send (stub the endpoint), the failure message, keyboard only, reduced motion.
-5. Run the tests, lint and build. Send one clearly marked test enquiry with the real keys.
+5. Run the tests, lint and build. Send one clearly marked test inquiry with the real keys.
 6. Show Henry screenshots of the first step, the shift step, the last step and the thank-you.
 7. **Client sites: Henry shows the client and gets their OK before it goes live.**
 8. After going live: confirm one real submission arrives, then delete the test rows.
 
-Done means: all of section 4 holds, the tests pass, a real enquiry was stored and emailed,
+Done means: all of section 4 holds, the tests pass, a real inquiry was stored and emailed,
 section 8's documents are updated, and Henry (and the client) said yes.
 
 ---
@@ -223,7 +223,7 @@ section 8's documents are updated, and Henry (and the client) said yes.
   Keep both as the secondary line under the card. Email helper: `src/lib/email.ts`.
 - Catering already has its own request flow and admin screens (`src/app/catering-actions.ts`).
   Do not replace it. If the visitor picks "Catering" here, the thank-you screen may link to the
-  catering page; ask Henry whether catering enquiries should go there instead.
+  catering page; ask Henry whether catering inquiries should go there instead.
 - **Mark:** the favicon (`public/favicon.png`, the round Big T's Bakery badge) at 28px.
 - **Palette A:** paper `#fbf6ec` card, espresso `#2a1a0f` text, muted `#7a5c44`, line `#2a1a0f24`,
   accent butter `#f3cb5a` with espresso text on it, chips on oat `#f3e9d6`.
