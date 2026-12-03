@@ -1,6 +1,6 @@
 # Operator manual
 
-This is the document to keep open: it takes you from an empty folder to a running Agent Lab, then shows how to use it day to day. Work through Part 1 once, follow Part 2 every build day, and use Part 3 once things are live. Steps marked **Claude Code** are done for you in a build session. Everything else is yours.
+This is the document to keep open: it takes you from an empty folder to a running Aurochs, then shows how to use it day to day. Work through Part 1 once, follow Part 2 every build day, and use Part 3 once things are live. Steps marked **Claude Code** are done for you in a build session. Everything else is yours.
 
 > Source of truth: this file in the repo. The claude.ai doc that used to mirror it was archived on Nov 4, 2026.
 
@@ -15,8 +15,8 @@ This is the document to keep open: it takes you from an empty folder to a runnin
 | Instructions for Claude Code | `CLAUDE.md` in the repo root | Read by Claude Code automatically |
 | Your learning record | `docs/BUILD_JOURNAL.md` | Filled in after every phase |
 | Proof and tests | `docs/SPIKES.md`, `docs/EVALS.md`, `docs/DONE_CHECKS.md` | What has to pass, and when |
-| Your audits | `docs/audits/01–07` | The Studio Auditor's checklist |
-| Agent code | GitHub: `hju-dev/agent-lab` | Site Doctor, Lead Scout |
+| Your audits | `docs/audits/01–07` | The Forge Auditor's checklist |
+| Agent code | GitHub: `hju-dev/agent-lab` | Med Bay, Recon |
 | Agent runs and logs | GitHub → agent-lab → **Actions** tab | Checking runs worked |
 | Database | Neon console, the agent-lab project, `lab` schema | Everything the agents record |
 | Public page | hju-dev.vercel.app/lab | What visitors see |
@@ -100,7 +100,7 @@ The same routine every day of the sprint. The sprint table in the PRD says which
    - **Phase 10, security pass:** "Follow CLAUDE.md. Run /security-review, then work through docs/audits/01-security.md, my security_protocol.md and every row of docs/THREAT_MODEL.md. Check for secrets in code, logs and the public snapshot; what lab_public can read; admin auth; fetch_page's SSRF rules; prompt injection; GitHub Actions permissions. List each finding with severity, file and line, evidence and fix. Don't fix anything until I've read the list. Finish with every UNMITIGATED threat-model row marked resolved or accepted by me."
    - **Client code you didn't write** (Big T's, Grass Roots, or a new client's existing site, before touching it): "Follow CLAUDE.md and docs/STACK.md. This is existing client code. Don't change anything yet. First map how it's built: framework, data flow, where secrets and the database are used. Then list problems by severity: security, broken behavior, performance (use docs/playbooks/neon-free-tier.md if it has a database and docs/playbooks/fast-app-startup.md if it has a login), and maintainability. Give file and line, evidence and the smallest fix for each. End with the three fixes you'd do first and how we'd check each one."
 
-   Skipped on purpose: prompts asking Claude to design the whole architecture again (the ADRs already decide it), to "scale to millions" (pushes toward paid infrastructure), to play four agents in one chat (Studio uses real subagents), or to add Docker and Kubernetes (not in the stack).
+   Skipped on purpose: prompts asking Claude to design the whole architecture again (the ADRs already decide it), to "scale to millions" (pushes toward paid infrastructure), to play four agents in one chat (Forge uses real subagents), or to add Docker and Kubernetes (not in the stack).
 3. **Check its plan.** Claude restates the goal and the check. If it's wrong, correct it before any code is written.
 4. **Build together.** Claude explains each file before writing it. Ask "why?" whenever you don't follow. That's the whole point of the build journal.
 5. **Run the check.** Each phase has commands in `docs/DONE_CHECKS.md`. It isn't done until they pass.
@@ -127,18 +127,18 @@ At each stage gate (after phases 4, 7 and 10), also post a LinkedIn update and a
 - **Open /lab/admin** if anything is waiting. For each item, approve, edit then approve, or reject with a reason. Reasons are your quality data, so always pick one.
 - **Alert emails** (a failed agent or a site down) come straight away. See the troubleshooting table below.
 
-### Adding leads (Lead Scout)
+### Adding leads (Recon)
 
 1. Collect up to 10 websites from buyer requests and messages on Fiverr or similar platforms, using only sites the buyer shared with you. No cold email.
 2. Go to /lab/admin → **Add leads**, paste the URLs, and set the country and industry for each.
-3. Lead Scout audits them on its next daily run, and the drafts arrive in your queue.
+3. Recon audits them on its next daily run, and the drafts arrive in your queue.
 4. Check each draft against the Pitching rules: does the first sentence name a real problem on **their** site? If it opens with you, edit or reject it with the reason "not problem-first".
 5. While pitches are on hold, you can still approve and edit the drafts. That trains the quality numbers. Once the lawyer confirms, turn on `pitches_enabled` in admin settings. Send proposals and replies yourself inside the platform; no cold email (ADR-0012).
 
 ### Following up (once pitches are switched on)
 
 1. When you send a pitch, mark it sent with the date in /lab/admin.
-2. About a week later, if there's no reply, Lead Scout re-checks the site and drafts a follow-up with something new: a fresh finding, a fix they can make themselves, or a short example. It never says "just following up". You send it as a message inside the platform, never by email.
+2. About a week later, if there's no reply, Recon re-checks the site and drafts a follow-up with something new: a fresh finding, a fix they can make themselves, or a short example. It never says "just following up". You send it as a message inside the platform, never by email.
 3. Review it like any draft. At most 2 follow-ups per business; none after a reply or an opt-out.
 
 ### Every working day (15–30 minutes): move each stage forward
@@ -147,7 +147,7 @@ Ask "what should I move forward today?", not "what should I work on?" Open the a
 
 - [ ] **Stranger → lead:** make a problem visible. A post with a real before-and-after, an audit, or a demo.
 - [ ] **Lead → client:** move one lead on. A follow-up with something new, an answer, or a safer next step.
-- [ ] **Client → lifetime client:** do one useful thing for a current client. A result from Site Doctor, a report, or an idea for their next step.
+- [ ] **Client → lifetime client:** do one useful thing for a current client. A result from Med Bay, a report, or an idea for their next step.
 
 Until the lawyer confirms your status, the middle one means business conversations and offer sheets only, no pitching.
 
@@ -156,7 +156,7 @@ Until the lawyer confirms your status, the middle one means business conversatio
 - [ ] Open the pipeline view on /lab/admin. Which stage is slowest (fewest moving on, or longest wait)? That's the constraint.
 - [ ] Pick one change for next week from the "Where it stalls" table in the PRD. Don't track hours for the business; track whether the constraint moves.
 
-### Building a demo site (Studio, after Stage D)
+### Building a demo site (Forge, after Stage D)
 
 1. Open Claude Code in the `hju-studio` repo and run `/status`. You need plenty of your five-hour window left.
 2. Run `/build-demo <lead id>`. The command is created in phase 12.
@@ -174,13 +174,13 @@ No command and no gates. Write your own brief, build in Claude Code sessions as 
 ### First Sunday of each month (30 minutes)
 
 - [ ] Neon branches: delete any test branch you're not using, since every running branch spends the same compute allowance
-- [ ] Free-tier usage: Neon compute hours (the weekly check should already have warned you), Gemini (AI Studio), Upstash (the count covers both Agent Lab and the chatbot, which share the database) and PageSpeed. Re-run the eval golden set to catch model changes
+- [ ] Free-tier usage: Neon compute hours (the weekly check should already have warned you), Gemini (AI Studio), Upstash (the count covers both Aurochs and the chatbot, which share the database) and PageSpeed. Re-run the eval golden set to catch model changes
 - [ ] Quality page: approval rate, and reply rate per segment and per touch (pitch, follow-up 1, follow-up 2). Drop a segment with no replies after 6 weeks
 - [ ] Pipeline: has the constraint moved since last month? If the same stage has been slowest for 4+ weeks, revisit its offer sheet in `docs/OFFERS.md`
 - [ ] Queue: nothing older than 14 days
 - [ ] Dependabot: merge the safe updates
 - [ ] GA4: /lab visits, replay plays and Get in touch clicks
-- [ ] Search Console: hju-dev's top search terms and any indexing errors. Export the Performance report to `private/` if Studio needs it
+- [ ] Search Console: hju-dev's top search terms and any indexing errors. Export the Performance report to `private/` if Forge needs it
 - [ ] Make at least one commit or manual run, so GitHub doesn't pause the schedules
 - [ ] Re-check any row in `docs/SOURCES.md` older than 60 days
 - [ ] Every quarter, also run audit 07 (Business & Product) on your freelance business

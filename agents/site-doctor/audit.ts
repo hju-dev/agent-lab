@@ -1,4 +1,4 @@
-// Site Doctor's daily audit (PRD F1): SSL days left, PageSpeed scores and broken homepage links.
+// Med Bay's daily audit (PRD F1): SSL days left, PageSpeed scores and broken homepage links.
 // Run locally: node --env-file=.env agents/site-doctor/audit.ts. Prints the run id and counts only (S3).
 import { z } from 'zod'
 import { fetchWithTimeout } from '../../lib/reliability.ts'

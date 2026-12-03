@@ -1,6 +1,6 @@
 # Security Audit
 
-> Henry's audit prompt 1 of 7. Used by the Studio Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
+> Henry's audit prompt 1 of 7. Used by the Forge Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
 
 Act as a senior application security consultant and cybersecurity researcher. You are auditing a live website/app and its codebase for a solo, non-technical-founder developer who is still learning — explain WHY each issue matters, not just what to fix, and give precise, step-by-step remediation instructions.
 

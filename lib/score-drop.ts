@@ -1,5 +1,5 @@
-// S7: Site Doctor flags a PageSpeed drop only when it lasts, not after one noisy reading.
-// Rule (PRD, Site Doctor): the 3-day median drops by 10 or more. "Drops" here means the median of
+// S7: Med Bay flags a PageSpeed drop only when it lasts, not after one noisy reading.
+// Rule (PRD, Med Bay): the 3-day median drops by 10 or more. "Drops" here means the median of
 // the last 3 daily scores against the median of the 3 days before them.
 // Each site's threshold is the larger of 10 and its own measured range from SP2 (ADR-0015),
 // so a noisy site (SP2's Client A varied by 14) can't be flagged by noise alone.

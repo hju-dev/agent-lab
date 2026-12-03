@@ -28,12 +28,12 @@ npx vitest run tests/db/roles.test.ts
 ```
 `roles.test.ts` loops over every table in `lab` and asserts `lab_public` can't select from any of them, and that every table has RLS enabled (`relrowsecurity = true` in `pg_class`). New tables are covered automatically.
 
-### Phase 2 · Site Doctor and alerts
+### Phase 2 · Med Bay and alerts
 - `vitest`: for a site marked as having a database, the uptime check calls its static check URL, never the home page (S43).
 - The weekly Neon usage workflow runs once by hand (`workflow_dispatch`), prints only the used and projected CU-hours, and fails when given a fake allowance of 1 CU-hour (S42).
 - `vitest`: a simulated 402 "exceeded the quota" error marks the run failed once, with a plain message, and isn't retried 3 times (S44).
 - `vitest`: sustained-drop rule on sample data (S7), retry and timeout behavior (S11, S12), env check fails with a clear message when a key is missing (S13), insert-or-ignore makes a second run add no rows (S10).
-- `vitest tests/logs.test.ts`: runs Site Doctor with a fake lead name in the data and asserts the name never appears in stdout (S3).
+- `vitest tests/logs.test.ts`: runs Med Bay with a fake lead name in the data and asserts the name never appears in stdout (S3).
 - **Manual:** 3 days of runs in `lab.runs`; a deliberately broken URL produces a failure email (SP6 method).
 
 ### Phase 3 · Public API
@@ -67,7 +67,7 @@ npx vitest run tests/db/roles.test.ts
 - `vitest`: every decision writes one `evaluations` row.
 - Queue cap: the 21st item is refused and the agent pauses (S19).
 
-### Phase 6 · Lead Scout
+### Phase 6 · Recon
 - **Eval gate** in [EVALS.md](EVALS.md): `npx vitest run evals/` passes, and the draft score threshold is met (by the calibrated grader or by hand).
 - `vitest tests/fetch-page.test.ts`: one test per S5 rule, including a hostname that resolves to `127.0.0.1`, a redirect to `169.254.169.254`, a redirect to another domain, a 4th redirect, `file://` and `ftp://` URLs, and a robots.txt disallow (S24).
 - `vitest`: step cap 8, call cap 40, stop after 5 consecutive errors (S6).
@@ -75,7 +75,7 @@ npx vitest run tests/db/roles.test.ts
 - `vitest`: evidence check rejects a draft containing a number not in the tool results (S8).
 - `vitest`: the follow-up filter rejects each banned phrase in any letter case (S36), and no follow-up is drafted after a reply, an opt-out, or a second follow-up (S37).
 - 5-URL test: 5 real sites run end to end with no errors.
-- `vitest tests/logs.test.ts` extended to Lead Scout (S3).
+- `vitest tests/logs.test.ts` extended to Recon (S3).
 
 ### Phase 7 · Replay
 - **Playwright**: with the API mocked as idle, the featured replay plays every step to the end ("3am test"); with the API returning an error, the static demo run plays instead (S17).
@@ -87,7 +87,7 @@ npx vitest run tests/db/roles.test.ts
 - Phase 9: **manual**: Memory Matters receives one report you approved and sent yourself.
 - Phase 10: **manual**: security pass against your `security_protocol.md` and THREAT_MODEL.md; every UNMITIGATED row resolved or accepted in writing.
 
-### Phases 11–14 (Studio)
+### Phases 11–14 (Forge)
 - Phase 11: `skillspector scan` output saved for every installed skill, no high or critical findings; `/doctor` clean.
 - Phase 13: the deliberately broken demo fails the Auditor; Lighthouse CI before-and-after scores saved.
 - Phase 13: on a test client build, a fresh Playwright session records no request to `fonts.googleapis.com`, `fonts.gstatic.com` or any analytics, pixel or session-replay host before consent, and none after Reject; `audit.md` has a "Legal checks" section covering every applicable item in `docs/playbooks/legal-checks.md`.
@@ -96,7 +96,7 @@ npx vitest run tests/db/roles.test.ts
 - Phase 13: each direction's DESIGN.md names a hero layout from the PRD menu and a wireframe from `hero-wireframes.md` with a reason and its phone order (checked at 375 px), and a demo's directions use at least two different layouts. The Auditor's report covers the hero at 375, 768 and 1280 px, text contrast of at least 4.5:1 over images, and the page's largest element (LCP). Each DESIGN.md also has a palette from `docs/playbooks/accent-palettes.md` (or one built with its recipe) and a scripted contrast table; axe-core's color-contrast rule passes on the built demo.
 - Phase 13: a test app with a login passes the fast-startup checks in `docs/playbooks/fast-app-startup.md` (Slow 4G waterfall of at most 2 sequential requests before content, instant repeat open, sign-out after server revocation).
 - Phase 13: a test client build with a database and `export const revalidate = 300` on a public page fails the Auditor's Neon audit as a High wake source.
-- Phase 14: Playwright check that the Studio station on /lab shows no business name.
+- Phase 14: Playwright check that the Forge station on /lab shows no business name.
 
 ## Remaining manual checks (can't be automated)
 

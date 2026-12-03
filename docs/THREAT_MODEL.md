@@ -1,6 +1,6 @@
 # Threat model
 
-**What this is:** a list of the ways Agent Lab could be attacked or could leak data, each traced to the safeguard that stops it. Every safeguard in the build journal's register should trace back to at least one threat here. A threat with no safeguard is flagged **UNMITIGATED** and needs a decision from Henry: fix it, or accept the risk in writing.
+**What this is:** a list of the ways Aurochs could be attacked or could leak data, each traced to the safeguard that stops it. Every safeguard in the build journal's register should trace back to at least one threat here. A threat with no safeguard is flagged **UNMITIGATED** and needs a decision from Henry: fix it, or accept the risk in writing.
 
 **Method:** a data-flow diagram, then STRIDE per element. STRIDE is a checklist of six kinds of threat: **S**poofing (pretending to be someone), **T**ampering (changing data), **R**epudiation (denying you did something), **I**nformation disclosure (leaks), **D**enial of service (making it unavailable or too expensive), **E**levation of privilege (getting more access than allowed). Each threat is mapped to the [OWASP Top 10 for LLM Applications 2025](https://genai.owasp.org/llm-top-10/) where it involves the model, and to an [OWASP ASVS 5.0](https://owasp.org/asvs) chapter topic for web-app controls. Exact ASVS requirement IDs get added in Phase 3 (see [SOURCES.md](SOURCES.md#security-standards)).
 
@@ -20,11 +20,11 @@ flowchart LR
     AAPI[Admin API<br/>/api/lab/admin/*]
   end
   subgraph GH["GitHub (public repo)"]
-    SD[Site Doctor<br/>scheduled script]
-    LS[Lead Scout<br/>agent loop]
+    SD[Med Bay<br/>scheduled script]
+    LS[Recon<br/>agent loop]
     LOGS[(Actions logs<br/>PUBLIC)]
   end
-  subgraph Neon["Neon: Agent Lab project"]
+  subgraph Neon["Neon: Aurochs project"]
     PRIV[(Private tables)]
     PUBV[(Public views)]
   end
@@ -49,8 +49,8 @@ flowchart LR
 | ID | Boundary | Why it matters |
 | --- | --- | --- |
 | TB1 | Internet → Vercel | Anyone can call the public API |
-| TB2 | Lead websites → Lead Scout | Page text is written by strangers and may contain instructions |
-| TB3 | Lead Scout → Gemini free tier | Google may use and human-review free-tier inputs |
+| TB2 | Lead websites → Recon | Page text is written by strangers and may contain instructions |
+| TB3 | Recon → Gemini free tier | Google may use and human-review free-tier inputs |
 | TB4 | Private tables → public views | The only path from private data to the public |
 | TB5 | Runner → public Actions logs | Anything printed is public forever |
 | TB6 | Henry → Admin API | The only way to approve anything |
@@ -59,7 +59,7 @@ flowchart LR
 
 Status: **Planned** (in the plan, not built yet), **Built** (code and test exist), **UNMITIGATED** (no safeguard yet), **Accepted** (Henry has decided to live with it, with a reason).
 
-### Model and agent (Lead Scout)
+### Model and agent (Recon)
 
 | ID | STRIDE | Threat | OWASP | Safeguard | Status |
 | --- | --- | --- | --- | --- | --- |
@@ -71,9 +71,9 @@ Status: **Planned** (in the plan, not built yet), **Built** (code and test exist
 | T-L6 | D | A loop or a huge page burns the free-tier quota or runs for hours | LLM10 Unbounded Consumption | S6 caps, S11 timeouts, S12 bounded retries | Planned |
 | T-L7 | I | System prompt reveals something secret | LLM07 System Prompt Leakage | By design the prompts are public in the repo and contain no secrets or private data. Rule in CLAUDE.md | Accepted (prompts are public on purpose) |
 | T-L8 | T | A compromised npm package or skill changes agent behavior | LLM03 Supply Chain | S33 lockfile + `npm ci` + Dependabot; SkillSpector scan before any skill | Planned. See T-G2 for Actions |
-| T-L10 | I | A Studio skill plugin sends client images to a third-party service (img2threejs' optional img2glb plugin uses a hosted service) | LLM02, LLM03 | Install img2threejs core only, with `--dry-run` first; never the img2glb plugin with client material | Planned (Studio) |
+| T-L10 | I | A Forge skill plugin sends client images to a third-party service (img2threejs' optional img2glb plugin uses a hosted service) | LLM02, LLM03 | Install img2threejs core only, with `--dry-run` first; never the img2glb plugin with client material | Planned (Forge) |
 | T-L9 | T | Golden-set labels or fixtures are wrong or tampered with, so evals pass bad prompts | LLM04 Data and Model Poisoning (closest fit) | Labels made before runs, fixtures git-ignored but hashed in the eval report | Planned |
-| — | — | Vector store attacks | LLM08 Vector and Embedding Weaknesses | Not applicable: Agent Lab has no vector store | N/A |
+| — | — | Vector store attacks | LLM08 Vector and Embedding Weaknesses | Not applicable: Aurochs has no vector store | N/A |
 
 ### Public API and /lab (TB1, TB4)
 
@@ -112,7 +112,7 @@ Status: **Planned** (in the plan, not built yet), **Built** (code and test exist
 | ID | STRIDE | Threat | OWASP / ASVS | Safeguard | Status |
 | --- | --- | --- | --- | --- | --- |
 | T-D1 | T | Testing writes junk into live data | — | S18 development branch | Planned |
-| T-D2 | D | Agent Lab and the chatbot share compute hours and starve each other | — | **S28** separate Neon project | Planned (new) |
+| T-D2 | D | Aurochs and the chatbot share compute hours and starve each other | — | **S28** separate Neon project | Planned (new) |
 | T-D4 | D | Something keeps Neon awake (frequent cache refills, polling, monitors, open connections), the month's compute runs out mid-month and every query fails until the 1st. This happened to a client site in Oct 2026 | ASVS: availability / configuration | **S41** snapshot, **S42** weekly usage check, **S43** static monitor URLs, **S44** 402 handling; playbook audit on client builds | Planned (Oct 28) |
 | T-D3 | T | A bad migration damages data and there's no recovery beyond the free plan's 6-hour restore window | ASVS: data protection | S21 migrations only; take a `pg_dump` before each migration on production | Accepted with that habit |
 

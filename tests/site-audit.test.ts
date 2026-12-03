@@ -1,4 +1,4 @@
-// Site Doctor's daily audit and its finding rules, with fakes (Phase 2 done checks).
+// Med Bay's daily audit and its finding rules, with fakes (Phase 2 done checks).
 import { afterEach, describe, expect, test, vi } from 'vitest'
 import { LINK_CAP, brokenLinks, daysUntil, extractLinks, pageSpeed, parsePageSpeed } from '../agents/site-doctor/audit-checks.ts'
 import { AUDIT_DEADLINE_MS, type AuditDeps, type AuditSite, runAudit } from '../agents/site-doctor/audit-run.ts'

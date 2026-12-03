@@ -8,7 +8,7 @@ const PRIVATE = /error_detail|private_payload|report_email|notes|raw_report|brok
 const poisoned = {
   agents: [
     {
-      agent_id: 'site-doctor', name: 'Site Doctor', schedule_label: 'Several times a day', last_status: 'succeeded',
+      agent_id: 'site-doctor', name: 'Med Bay', schedule_label: 'Several times a day', last_status: 'succeeded',
       last_run_at: '2026-11-05T04:17:00Z', public_summary: 'Checked 1 site: up',
       error_detail: 'Timed out fetching https://private-lead.example for Seeded Private Bakery',
     },

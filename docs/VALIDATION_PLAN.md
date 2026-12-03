@@ -8,7 +8,7 @@ The Mom Test (from Rob Fitzpatrick's book of the same name) is a way of asking q
 
 1. **Ask about their life, not your idea.** Not "Would you use this?" but "How did you hire your last junior developer?"
 2. **Ask about specific past events, not opinions about the future.** "What happened last time?" beats "Would you ever…?"
-3. **Talk less, listen more.** Don't pitch Agent Lab until the end, if at all.
+3. **Talk less, listen more.** Don't pitch Aurochs until the end, if at all.
 
 **Bad signals** (compliments, "sounds cool", "I'd definitely use that") are worth nothing. **Good signals** are facts about the past, money or time already spent, and a next step they offer you (an intro, a referral, a follow-up call).
 
@@ -55,9 +55,9 @@ Write notes within an hour of each conversation, in `docs/validation/` (git-igno
 9. (Last) If you got a short, honest report on what's wrong with your site, what would make you trust it, and what would make you delete it?
 
 **What would change the plan:**
-- If most never noticed their site broke → Site Doctor-style monitoring is a real selling point for client work.
+- If most never noticed their site broke → Med Bay-style monitoring is a real selling point for client work.
 - If most delete cold emails unread → the pitch format changes (referral-first through Memory Matters), not the agent.
-- If they mention a problem Lead Scout doesn't check → note it for after full launch. No new features before then.
+- If they mention a problem Recon doesn't check → note it for after full launch. No new features before then.
 - Questions 6–8 fill in the segment's offer sheet in `docs/OFFERS.md` (Move 1): who decides, who else approves, what feels safe, what risk they avoid. Two or more people in a segment naming the same worry is a pattern worth building the offer around; one is an anecdote.
 
 ---

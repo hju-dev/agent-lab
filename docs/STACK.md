@@ -4,7 +4,7 @@
 
 Reviewed October 29, 2026 against Henry's tech-stack notes. Limits are in `docs/SOURCES.md`.
 
-## In the stack: Agent Lab
+## In the stack: Aurochs
 
 | Layer | Tool | Why this one | Decision |
 | --- | --- | --- | --- |
@@ -12,20 +12,20 @@ Reviewed October 29, 2026 against Henry's tech-stack notes. Limits are in `docs/
 | Runtime | **Node 24 LTS** + TypeScript, run with `tsx` | Node 20 reached end of life on April 30, 2026. Node 24 is supported until April 30, 2028 | — |
 | Code and checks | GitHub (public repo) + Actions | Free for public repos; runs schedules and CI | ADR-0003 |
 | Agent loop | Hand-written, Gemini function calling | Explainable in interviews; no framework | ADR-0001 |
-| LLM | Gemini free tier, personal details removed first. Lead Scout: 3.5 Flash Lite, with 3.1 Flash Lite as the fallback. Eval grader: a different model, Gemma 4 26B (SP1, Nov 4, 2026) | $0 | ADR-0002 |
+| LLM | Gemini free tier, personal details removed first. Recon: 3.5 Flash Lite, with 3.1 Flash Lite as the fallback. Eval grader: a different model, Gemma 4 26B (SP1, Nov 4, 2026) | $0 | ADR-0002 |
 | Database | Neon free, its own project, three roles + RLS. Direct connection for migrations and agents, pooled for admin functions | Visitors never wake it (snapshot) | ADR-0005, ADR-0011 |
-| Public data | Upstash Redis: snapshot + rate limits, in the database shared with the chatbot. Every Agent Lab key starts with `lab:` | Keeps visitor traffic off Neon | ADR-0011 |
-| /lab frontend | React + TypeScript, built with Vite in the site repo's `lab/` folder | Shows React to recruiters; one framework with Studio's demos | ADR-0013 |
+| Public data | Upstash Redis: snapshot + rate limits, in the database shared with the chatbot. Every Aurochs key starts with `lab:` | Keeps visitor traffic off Neon | ADR-0011 |
+| /lab frontend | React + TypeScript, built with Vite in the site repo's `lab/` folder | Shows React to recruiters; one framework with Forge's demos | ADR-0013 |
 | Hosting | Vercel Hobby: the site, /lab's Vite build, and `/api/lab` | Already the hju-dev host; non-commercial use only | ADR-0006 |
 | Admin login | Clerk, locked to `ADMIN_USER_ID` | Already used on client sites | — |
 | Alerts | GitHub failure emails + Healthchecks.io | $0, no domain needed | ADR-0007 |
-| Uptime of client sites | Site Doctor itself (static URLs for database-backed sites) | It *is* the monitoring product | ADR-0004, ADR-0011 |
+| Uptime of client sites | Med Bay itself (static URLs for database-backed sites) | It *is* the monitoring product | ADR-0004, ADR-0011 |
 | Traces of what the AI did | `run_steps` + run replay (F9) | Built ourselves: that's the portfolio evidence | F4, F9 |
 | Analytics | GA4 (already set up) | $0 | — |
 | Search data | Google Search Console on hju-dev.vercel.app | Free. Real search terms, indexed pages and errors for a site Henry owns | — |
 | Tests | Vitest (+ React Testing Library for /lab), Playwright, axe-core, Lighthouse CI, promptfoo (free grader model) | All free | DONE_CHECKS, EVALS |
 
-## Studio client builds: defaults, chosen per client
+## Forge client builds: defaults, chosen per client
 
 Demos are static Next.js with no database. For real client builds:
 
@@ -60,20 +60,20 @@ All free. Agents never hold Google credentials: Henry signs in and exports, and 
 | Tool from the notes | Verdict | Reason |
 | --- | --- | --- |
 | Codex, Cursor | Skip | Claude Code is the builder, already paid for. A second paid AI tool breaks the $0 rule |
-| Supabase (for Agent Lab) | Fallback only | Neon is set up and planned. If Spike SP4 still projects over 40 CU-hours after the ADR-0011 fixes, switch to Supabase free (pausing isn't a risk with hourly writes) |
-| Railway | Skip | Its free plan is $1 of credit a month, and its pricing page mentions a post-paid card requirement (wording unclear). Agent Lab has nothing long-running; Actions covers scheduled work |
-| Stripe | Skip for Agent Lab | Agent Lab takes no payments, and Fiverr handles payment for platform work (ADR-0012) |
+| Supabase (for Aurochs) | Fallback only | Neon is set up and planned. If Spike SP4 still projects over 40 CU-hours after the ADR-0011 fixes, switch to Supabase free (pausing isn't a risk with hourly writes) |
+| Railway | Skip | Its free plan is $1 of credit a month, and its pricing page mentions a post-paid card requirement (wording unclear). Aurochs has nothing long-running; Actions covers scheduled work |
+| Stripe | Skip for Aurochs | Aurochs takes no payments, and Fiverr handles payment for platform work (ADR-0012) |
 | Cloudflare | Later | Its DNS and proxy need a domain Henry owns |
-| Better Stack | Skip | Site Doctor + Healthchecks already cover uptime. Pinging every minute can keep a Neon database awake |
+| Better Stack | Skip | Med Bay + Healthchecks already cover uptime. Pinging every minute can keep a Neon database awake |
 | PostHog | Skip | GA4 is already set up. Session replays record visitors, which is a privacy cost for no need yet |
-| Sentry (for Agent Lab) | Later, optional | Agent failures already email Henry. Add it to the Vercel functions after Phase 4 if errors are hard to trace, with rate limits |
+| Sentry (for Aurochs) | Later, optional | Agent failures already email Henry. Add it to the Vercel functions after Phase 4 if errors are hard to trace, with rate limits |
 | Langfuse | Skip for now | Free tier exists (50k units a month), but `run_steps` + replay already do this. Building it ourselves is the interview evidence, and Langfuse would send lead page text to another service |
 | n8n, Zapier, trigger.dev | Skip | GitHub Actions runs the jobs. No-code workflows would hide the agent logic the project exists to show |
 | Resend | Later | Needs a verified domain (ADR-0007) |
 | Semrush paid, Ubersuggest, Semrush API | Skip | Paid. Semrush's free account (10 searches a day) is allowed by hand only; see the SEO toolbelt |
 | beehiiv, Intercom, WordPress/GraphQL, IndexNow | Skip | No audience, live chat or blog in scope |
 | Anthropic programmatic tool calling | Skip | A Claude API feature: needs an API key and billing, which breaks the $0 rule and ADR-0010. Claude Code gets the same effect by writing scripts (ADR-0014) |
-| Cloudflare Code Mode / model-written code in Lead Scout | Skip | Lead Scout reads untrusted pages, so running code the model writes would let page text become code execution (ADR-0014) |
+| Cloudflare Code Mode / model-written code in Recon | Skip | Recon reads untrusted pages, so running code the model writes would let page text become code execution (ADR-0014) |
 
 ## Ways of working taken from the notes
 

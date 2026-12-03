@@ -1,4 +1,4 @@
-// What Site Doctor's two entry points share: the settings check, the real database and Upstash,
+// What Med Bay's two entry points share: the settings check, the real database and Upstash,
 // and how a run ends. Actions logs are public, so nothing here prints a site name or a URL (S3).
 import { type PublicState, TICKER_LENGTH } from '../../lib/snapshot.ts'
 import { neon } from '@neondatabase/serverless'
@@ -20,7 +20,7 @@ const baseEnv = {
 export function loadConfig<T extends z.ZodRawShape>(extra: T) {
   const parsed = z.object({ ...baseEnv, ...extra }).safeParse(process.env)
   if (!parsed.success) {
-    console.error(`Site Doctor can't start. Fix these environment variables:\n${parsed.error.issues.map((i) => `- ${i.message}`).join('\n')}`)
+    console.error(`Med Bay can't start. Fix these environment variables:\n${parsed.error.issues.map((i) => `- ${i.message}`).join('\n')}`)
     process.exit(1)
   }
   return parsed.data

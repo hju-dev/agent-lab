@@ -1,4 +1,4 @@
-// One Site Doctor run: load sites, check them, save everything in one transaction, publish the snapshot.
+// One Med Bay run: load sites, check them, save everything in one transaction, publish the snapshot.
 // The database, network and log are passed in, so tests can run it with fakes (tests/site-doctor.test.ts).
 // Actions logs are public: only the run id and counts are ever printed (S3).
 import { identifyingWords, safePublicText } from '../../lib/public-text.ts'

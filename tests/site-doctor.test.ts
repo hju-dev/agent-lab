@@ -1,4 +1,4 @@
-// Site Doctor's hourly run with a fake database and network (Phase 2 done checks).
+// Med Bay's hourly run with a fake database and network (Phase 2 done checks).
 import { spawnSync } from 'node:child_process'
 import { describe, expect, test, vi } from 'vitest'
 import { type Deps, runSiteDoctor } from '../agents/site-doctor/run.ts'
@@ -21,7 +21,7 @@ function fakeDeps(overrides: Partial<Deps> = {}) {
     loadSites: async () => [privateSite, plainSite],
     loadLastStatus: async () => ({}),
     save: async (...args) => void saved.push(args),
-    loadPublicState: async () => ({ agents: [{ agent_id: 'site-doctor', name: 'Site Doctor', public_summary: 'Checked 2 sites: all up' }] }),
+    loadPublicState: async () => ({ agents: [{ agent_id: 'site-doctor', name: 'Med Bay', public_summary: 'Checked 2 sites: all up' }] }),
     publishSnapshot: async (json) => void published.push(json),
     fetch: async () => ({ ok: true }),
     sleep: noWait,
@@ -117,11 +117,11 @@ test('the public summary has counts only', () => {
   expect(publicSummary([{ site_id: 'x', checked_at: '', is_up: true, response_ms: 5 }])).toBe('Checked 1 site: all up')
 })
 
-test('a missing setting stops Site Doctor with a plain message (S13)', () => {
+test('a missing setting stops Med Bay with a plain message (S13)', () => {
   const env = { PATH: process.env.PATH ?? '', CI: 'true' }
   const r = spawnSync(process.execPath, ['agents/site-doctor/index.ts'], { env, encoding: 'utf8' })
   expect(r.status).toBe(1)
-  expect(r.stderr).toContain("Site Doctor can't start")
+  expect(r.stderr).toContain("Med Bay can't start")
   expect(r.stderr).toContain('DATABASE_URL_AGENT must be the lab_agent connection string')
   expect(r.stderr).not.toMatch(/at .*\.ts:\d+/) // no stack trace
 })
