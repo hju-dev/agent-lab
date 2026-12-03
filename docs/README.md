@@ -24,6 +24,7 @@ Every doc here follows one rule: **replace judgment with evidence, and assumptio
 | [SPIKES.md](SPIKES.md) | Six Day 0 experiments with pass/fail thresholds and plan changes, plus the walking skeleton |
 | [EVALS.md](EVALS.md) | Recon's golden set, labeling rubric, metrics, harness, grader calibration and the eval gate |
 | [DONE_CHECKS.md](DONE_CHECKS.md) | Each phase gate as commands (Vitest, Playwright, axe-core, Lighthouse CI, psql), plus the manual list |
+| [CONTACT_FORM_STANDARD.md](CONTACT_FORM_STANDARD.md) | Henry's rule (Nov 12, 2026): every site gets Contact Flow as its contact form, the allowed exceptions and the checks |
 
 ## Design and risk
 
@@ -49,6 +50,7 @@ Every doc here follows one rule: **replace judgment with evidence, and assumptio
 | [playbooks/ux-laws.md](playbooks/ux-laws.md) | Twenty UX laws (Hick, Fitts, Jakob, Doherty, Gestalt and more) as rules for our builds, each with a check. Used by Forge's Designer, Builder and Auditor, and by /aurochs |
 | [playbooks/hero-wireframes.md](playbooks/hero-wireframes.md) | Ten hero wireframes (W1–W10) as text sketches, with what each fits, its phone order and the rules. Used by Forge's Designer and Builder |
 | [playbooks/accent-palettes.md](playbooks/accent-palettes.md) | Henry's thirteen approved palettes (two base colors + one surprise accent), why they work, contrast results, the three-color rules and the link to the interactive library. Used by Forge's Designer, Builder and Auditor |
+| [playbooks/CONTACT_FLOW.md](playbooks/CONTACT_FLOW.md) | The Contact Flow build spec (one question per screen, color shift, thank-you screen, endpoint and tests). A copy of `HJU.dev/plans/CONTACT_FLOW.md`, which wins if they differ. Used by Forge's Builder and Auditor |
 | `diagrams/` | Mermaid diagrams, one per phase (created during the build) |
 
 ## Later list (ideas parked until after the Nov 30 review)
