@@ -91,5 +91,4 @@ Every doc here follows one rule: **replace judgment with evidence, and assumptio
 | [0019](adr/0019-ship-names.md) | The project is a spaceship called Aurochs: Med Bay, Recon, Airlock, Forge, Reactor | Accepted |
 | [0020](adr/0020-public-page-at-aurochs.md) | The public page moves from /lab to /aurochs; /lab redirects | Accepted |
 | [0021](adr/0021-kanban-boards.md) | Three Kanban boards (journey, work queue, Forge); the dashboard's own sign-in guards the admin | Accepted |
-| [0020](adr/0020-public-page-at-aurochs.md) | The public page moves from /lab to /aurochs; /lab redirects | Accepted |
-| [0021](adr/0021-kanban-boards.md) | Three Kanban boards (journey, work queue, Forge); the dashboard's own sign-in guards the admin | Accepted |
+| [0022](adr/0022-repo-renamed-aurochs.md) | The repo is `hju-dev/aurochs` and the local folder `C:\Users\h\aurochs`; the other old names stay | Accepted |

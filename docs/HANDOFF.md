@@ -2,7 +2,7 @@
 
 **Read this first in every new session**, before the rest of the "Read these first" list in `CLAUDE.md`. At the end of a session, Claude rewrites this file: what's done, what's next, and what the next session must not forget. Keep it to one screen; detail belongs in the build journal and the other docs.
 
-Last updated: Dec 3, 2026, about 17:50 ICT (local session). Sessions run **locally** on Henry's machine (Claude Code in `C:\Users\h\agent-lab` or `C:\Users\h\HJU.dev`).
+Last updated: Dec 3, 2026, about 17:50 ICT (local session). Sessions run **locally** on Henry's machine (Claude Code in `C:\Users\h\aurochs`, renamed from `agent-lab` on Dec 3, or `C:\Users\h\HJU.dev`).
 
 ## State
 
@@ -35,7 +35,7 @@ Last updated: Dec 3, 2026, about 17:50 ICT (local session). Sessions run **local
 
 ## Gotchas
 
-- **Production migrations:** `node --env-file=.env.prod scripts/migrate.ts DATABASE_URL_OWNER_PROD` in `C:\Users\h\agent-lab`, after a `pg_dump` into `private/` (S21). `.env` holds dev URLs only.
+- **Production migrations:** `node --env-file=.env.prod scripts/migrate.ts DATABASE_URL_OWNER_PROD` in `C:\Users\h\aurochs`, after a `pg_dump` into `private/` (S21). `.env` holds dev URLs only.
 - **Never set `ANTHROPIC_API_KEY`** on the local machine, or Claude Code bills the API instead of Henry's plan.
 - **Henry's portfolio clone** is `C:\Users\h\HJU.dev`. It has a stash, "local bts recording", from the `feat/bts-recording` branch, holding changed Big T's recording files. Ask before dropping it.
 - **Vercel tokens:** two short-lived tokens were made on Dec 3 for the cloud session. Delete them in Vercel if they still exist.
