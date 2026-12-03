@@ -1,6 +1,6 @@
 # Fast app startup playbook
 
-**Audience:** Forge's Builder and Auditor, and Claude Code on any of Henry's apps with a login (client web apps, PWAs like Raeng, /lab/admin).
+**Audience:** Forge's Builder and Auditor, and Claude Code on any of Henry's apps with a login (client web apps, PWAs like Raeng, /aurochs/admin).
 **Purpose:** make an app usable within moments of opening, even on a slow phone connection, a plane or a weak signal, not just on the fast wifi it was tested on.
 **Origin:** Henry's notes, Nov 1, 2026, adapted for web apps and checked for security.
 

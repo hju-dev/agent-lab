@@ -15,15 +15,15 @@ Reviewed October 29, 2026 against Henry's tech-stack notes. Limits are in `docs/
 | LLM | Gemini free tier, personal details removed first. Recon: 3.5 Flash Lite, with 3.1 Flash Lite as the fallback. Eval grader: a different model, Gemma 4 26B (SP1, Nov 4, 2026) | $0 | ADR-0002 |
 | Database | Neon free, its own project, three roles + RLS. Direct connection for migrations and agents, pooled for admin functions | Visitors never wake it (snapshot) | ADR-0005, ADR-0011 |
 | Public data | Upstash Redis: snapshot + rate limits, in the database shared with the chatbot. Every Aurochs key starts with `lab:` | Keeps visitor traffic off Neon | ADR-0011 |
-| /lab frontend | React + TypeScript, built with Vite in the site repo's `lab/` folder | Shows React to recruiters; one framework with Forge's demos | ADR-0013 |
-| Hosting | Vercel Hobby: the site, /lab's Vite build, and `/api/lab` | Already the hju-dev host; non-commercial use only | ADR-0006 |
+| /aurochs frontend | React + TypeScript, built with Vite in the site repo's `lab/` folder | Shows React to recruiters; one framework with Forge's demos | ADR-0013 |
+| Hosting | Vercel Hobby: the site, /aurochs's Vite build, and `/api/lab` | Already the hju-dev host; non-commercial use only | ADR-0006 |
 | Admin login | Clerk, locked to `ADMIN_USER_ID` | Already used on client sites | — |
 | Alerts | GitHub failure emails + Healthchecks.io | $0, no domain needed | ADR-0007 |
 | Uptime of client sites | Med Bay itself (static URLs for database-backed sites) | It *is* the monitoring product | ADR-0004, ADR-0011 |
 | Traces of what the AI did | `run_steps` + run replay (F9) | Built ourselves: that's the portfolio evidence | F4, F9 |
 | Analytics | GA4 (already set up) | $0 | — |
 | Search data | Google Search Console on hju-dev.vercel.app | Free. Real search terms, indexed pages and errors for a site Henry owns | — |
-| Tests | Vitest (+ React Testing Library for /lab), Playwright, axe-core, Lighthouse CI, promptfoo (free grader model) | All free | DONE_CHECKS, EVALS |
+| Tests | Vitest (+ React Testing Library for /aurochs), Playwright, axe-core, Lighthouse CI, promptfoo (free grader model) | All free | DONE_CHECKS, EVALS |
 
 ## Forge client builds: defaults, chosen per client
 

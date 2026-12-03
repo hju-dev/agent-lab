@@ -12,7 +12,7 @@
     "name": "Example Private Client",
     "url": "https://example.org",
     "report_email": "owner@example.org",
-    "notes": "Not shown on /lab",
+    "notes": "Not shown on /aurochs",
     "check_url": "https://example.org/health.txt"
   }
 ]

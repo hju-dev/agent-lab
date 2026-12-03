@@ -12,7 +12,7 @@ Decisions behind each piece are in `docs/adr/`. Threats and trust boundaries are
 C4Context
   title Aurochs: system context
   Person(henry, "Henry", "Builds and runs Aurochs. Approves every output")
-  Person(visitor, "Visitor", "Recruiter or potential client viewing /lab")
+  Person(visitor, "Visitor", "Recruiter or potential client viewing /aurochs")
   System(lab, "Aurochs", "Two AI workers plus a public page that shows them working")
   System_Ext(leads, "Lead websites", "Public small-business sites. Untrusted content")
   System_Ext(clients, "Client sites", "Memory Matters, Big T's, Grass Roots")
@@ -35,8 +35,8 @@ C4Context
 
 | Actor or system | Relationship |
 | --- | --- |
-| Henry | Approves every output in /lab/admin; receives failure alerts |
-| Visitor | Reads /lab: status, replays, quality numbers |
+| Henry | Approves every output in /aurochs/admin; receives failure alerts |
+| Visitor | Reads /aurochs: status, replays, quality numbers |
 | Lead websites | Audited by Recon. Untrusted |
 | Client sites | Monitored by Med Bay |
 | Gemini | Receives scrubbed public page text; returns tool calls and drafts |
@@ -57,12 +57,12 @@ C4Container
     Container(ls, "Recon", "Node 24, TypeScript, tsx", "Hand-written agent loop, 6-tool allowlist, max 8 steps")
   }
   System_Boundary(vc, "Vercel (hju-dev site repo)") {
-    Container(page, "/lab and /lab/how-it-works", "React + TypeScript (Vite)", "Floor, ticker, replay, quality stat")
+    Container(page, "/aurochs and /aurochs/how-it-works", "React + TypeScript (Vite)", "Floor, ticker, replay, quality stat")
     Container(api, "Public API", "Vercel functions", "/api/lab/state, /events, /replays; reads the snapshot, 60s cache, never Neon")
-    Container(admin, "Admin API and /lab/admin", "Vercel functions + Clerk", "Queue, decisions, reports")
+    Container(admin, "Admin API and /aurochs/admin", "Vercel functions + Clerk", "Queue, decisions, reports")
   }
   ContainerDb(db, "Neon Postgres, Aurochs project", "lab schema", "Private tables + 4 public views, 3 roles, RLS")
-  ContainerDb(redis, "Upstash Redis", "Rate-limit counters and the public /lab snapshot. Shared with the chatbot; Aurochs uses lab: keys only")
+  ContainerDb(redis, "Upstash Redis", "Rate-limit counters and the public /aurochs snapshot. Shared with the chatbot; Aurochs uses lab: keys only")
   System_Ext(gemini, "Gemini API")
   System_Ext(psi, "PageSpeed API")
   System_Ext(hc, "Healthchecks.io")
@@ -88,11 +88,11 @@ C4Container
 | --- | --- | --- | --- | --- |
 | Med Bay | Node 24 + TS on Actions | Neon, PageSpeed, Healthchecks, (Gemini only to word findings) | `lab_agent` | 0003, 0004 |
 | Recon | Node 24 + TS on Actions | Neon, Gemini, PageSpeed, lead sites, Healthchecks | `lab_agent` | 0001, 0002, 0003 |
-| /lab pages | React + TypeScript (Vite) | Public API | — | 0006, 0013 |
+| /aurochs pages | React + TypeScript (Vite) | Public API | — | 0006, 0013 |
 | Public API | Vercel functions | Upstash snapshot only (never Neon) | — | 0006, 0011 |
 | Admin API + page | Vercel functions, Clerk | Neon | `lab_admin` | 0005, 0008 |
 | Neon | Postgres, separate project | — | — | 0005 |
 | Upstash | Redis, one database shared with the chatbot; Aurochs uses `lab:` keys only | — | — | 0006, 0011 |
 | Alerts | GitHub emails + Healthchecks | Henry | — | 0007 |
 
-Forge (phases 11–14) is not a container of Aurochs: it runs locally in Claude Code on Henry's computer (ADR-0010) and only writes a public log line to /lab in Phase 14.
+Forge (phases 11–14) is not a container of Aurochs: it runs locally in Claude Code on Henry's computer (ADR-0010) and only writes a public log line to /aurochs in Phase 14.

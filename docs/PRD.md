@@ -8,16 +8,16 @@ Setting up and using it, step by step: `docs/OPERATOR_MANUAL.md`.
 
 ## Overview
 
-**Names (ADR-0019, Dec 3, 2026).** The project is a spaceship called **Aurochs**. Its parts: **Med Bay** (was Site Doctor), **Recon** (was Lead Scout), **Airlock** (was the Approval Desk), **Forge** (was Studio) and **Reactor** (the Digital Home foundation). Clients buy a **Digital Home** in three tiers: Pod, Hab and Station, plus Life Support care. The repo, the /lab address and the internal ids keep their old names; older ADRs and journal entries keep the names used at the time.
+**Names (ADR-0019, Dec 3, 2026).** The project is a spaceship called **Aurochs**. Its parts: **Med Bay** (was Site Doctor), **Recon** (was Lead Scout), **Airlock** (was the Approval Desk), **Forge** (was Studio) and **Reactor** (the Digital Home foundation). Clients buy a **Digital Home** in three tiers: Pod, Hab and Station, plus Life Support care. The repo, the /aurochs address and the internal ids keep their old names; older ADRs and journal entries keep the names used at the time.
 
-Aurochs is a small team of AI agents that do real freelance groundwork, plus a public **/lab** page on hju-dev.vercel.app where visitors can watch them work or replay a recent run. It has two jobs, in order: help you win and keep freelance clients now, to build paid experience, then serve as proof in your applications for a Bangkok job offer. It shows three things hiring teams look for: a real tool-using agent, a measured improvement in AI output quality, and a system that runs safely with a human in charge.
+Aurochs is a small team of AI agents that do real freelance groundwork, plus a public **/aurochs** page on hju-dev.vercel.app where visitors can watch them work or replay a recent run. It has two jobs, in order: help you win and keep freelance clients now, to build paid experience, then serve as proof in your applications for a Bangkok job offer. It shows three things hiring teams look for: a real tool-using agent, a measured improvement in AI output quality, and a system that runs safely with a human in charge.
 
 - **Problem:** A static portfolio shows finished work. It doesn't show a system running, or how you work with AI day to day. A plain script with one API call wouldn't convince a technical interviewer either.
 - **The two agents differ on purpose:** Med Bay is a plain scheduled script, because monitoring needs no judgment. Recon is a real agent that chooses its own tools, because audits do. Explaining that choice is part of the pitch.
-- **v1 ships:** both agents, a human approval step, quality tracking, run replays, alerts for you, monthly client health reports, the public /lab page and a private admin page.
-- **First launch comes early:** Med Bay plus the /lab page goes live after phase 4, so something is on your résumé within the first few weeks. Everything else is added on top.
+- **v1 ships:** both agents, a human approval step, quality tracking, run replays, alerts for you, monthly client health reports, the public /aurochs page and a private admin page.
+- **First launch comes early:** Med Bay plus the /aurochs page goes live after phase 4, so something is on your résumé within the first few weeks. Everything else is added on top.
 - **Budget:** $0 a month, all on free tiers. Their limits are listed under Open questions and need checking before you build.
-- **Success (proposed):** /lab shows activity every day for 30 days in a row. The share of drafts approved without edits rises month over month, and that number is shown publicly. Med Bay catches at least one real client issue. One client receives a monthly health report as part of a paid care plan.
+- **Success (proposed):** /aurochs shows activity every day for 30 days in a row. The share of drafts approved without edits rises month over month, and that number is shown publicly. Med Bay catches at least one real client issue. One client receives a monthly health report as part of a paid care plan.
 - **Out of scope for v1:** sending pitches automatically, scraping freelance platforms, agents changing client sites, true real-time (websockets), more than two agents.
 
 ## Product requirements
@@ -40,12 +40,12 @@ A real tool-using agent. Gemini decides which checks to run on each site, reads 
 **Pitches are on hold until legal sign-off.** A `pitches_enabled` setting is off by default. While it's off, Recon runs fully and you can still approve, edit and reject drafts, so quality tracking keeps working, but nothing can be marked "ready to send". You switch it on only after a Thai immigration lawyer confirms your position on freelance work.
 
 - **Input:** URLs you add on the admin page. For now these come from freelance platforms: when a buyer's request or message links their own site, you paste it in. Recon never scrapes the platforms, and automatic discovery waits until v2, because every good discovery source either costs money or breaks a site's terms.
-- **Tools the agent can call:** `fetch_page` (text only, capped), `run_pagespeed`, `check_links`, `check_ssl`, `detect_platform` (Wix, WordPress, Shopify and so on) and `finish` (score plus draft). Page fetches obey robots.txt and use a user agent that links to /lab, so site owners can see who visited.
+- **Tools the agent can call:** `fetch_page` (text only, capped), `run_pagespeed`, `check_links`, `check_ssl`, `detect_platform` (Wix, WordPress, Shopify and so on) and `finish` (score plus draft). Page fetches obey robots.txt and use a user agent that links to /aurochs, so site owners can see who visited.
 - **The loop:** the model picks a tool, your code runs it and returns the result, and this repeats until `finish` or 8 steps, whichever comes first. The loop is hand-written (about 150 lines) rather than a framework, so you can explain every line in an interview.
 - **Every step is logged** with the tool used, a one-line public summary and private inputs and outputs. That log is what Run replay (F9) plays back.
 - **Output:** a 0 to 100 "needs help" score with the 3 reasons behind it, and a 120-word pitch draft sent to your queue, written to the problem-first structure in Pitching rules below. Before queuing, code checks that every number and platform name in the draft appears in the tool results, and flags the draft if anything doesn't.
 - **Markets:** any kind of business or organization, tested in segments. Run 2 or 3 segments at a time, for example nonprofits (warm, through Memory Matters referrals), local service businesses and small product brands, and compare approval, reply and win rates per segment before choosing where to focus. **No cold email (decided Oct 29, 2026).** Leads come from freelance platforms such as Fiverr: buyer requests, messages and orders. Every reply and proposal goes through the platform's own messaging, never by email or off-platform, and follows the platform's rules (check its terms on outside contact). Overseas buyers only, because of the work permit (ADR-0012). No Thai clients or buyers, paid or unpaid, until the lawyer confirms what your status allows.
-- **Done when:** 5 URLs give 5 scored audits and 5 drafts, the step counts differ between sites (proof the agent is choosing), and no business name appears on /lab or in the Actions logs.
+- **Done when:** 5 URLs give 5 scored audits and 5 drafts, the step counts differ between sites (proof the agent is choosing), and no business name appears on /aurochs or in the Actions logs.
 
 ### F3 · Approval queue
 
@@ -66,7 +66,7 @@ Three moves, from advice by Jamie Bridle that you've adopted (your summary of it
 
 | Transformation | What moves it forward | Where Aurochs helps |
 | --- | --- | --- |
-| Stranger → lead | Make the problem visible: a post showing a real problem and fix, an audit, a demo | Recon audits, Forge demos, /lab and devlog posts |
+| Stranger → lead | Make the problem visible: a post showing a real problem and fix, an audit, a demo | Recon audits, Forge demos, /aurochs and devlog posts |
 | Lead → client | Follow up with something new, answer questions, make the next step safe | Pitch and follow-up drafts in the approval queue |
 | Client → lifetime client | Look after current clients, report on results, offer the next useful thing (a recurring care plan, a next project) | Med Bay monitoring, the monthly client report, "next offer" ideas in the report |
 
@@ -102,7 +102,7 @@ Every agent action is written as an event with two layers: a public one-liner (1
 - The public line is written by the agent's code from a template, not by the LLM, so private data can't leak into it.
 - **Done when:** an automated test confirms the public API never returns a private field.
 
-### F5 · /lab orientation
+### F5 · /aurochs orientation
 
 A 20 to 30 second guided intro for first-time visitors, in the style of your hero terminal.
 
@@ -126,7 +126,7 @@ A live feed of the latest 20 public events, newest first, with relative times ("
 
 - Updates every 60 seconds while the tab is visible, and pauses when it's hidden. It reads the public snapshot, so the ticker never wakes the database (ADR-0011).
 - A "last updated" stamp makes it obvious the page is live.
-- **Done when:** a new event shows on /lab within 2 minutes of an agent run finishing.
+- **Done when:** a new event shows on /aurochs within 2 minutes of an agent run finishing.
 
 ### F8 · Quality tracking
 
@@ -134,7 +134,7 @@ Measures whether the AI's drafts are any good, and shows the trend publicly. Thi
 
 - Each decision records the outcome (approved as-is, approved with edits, rejected), how much of the draft you changed (a 0 to 100% edit size, computed automatically), and a rejection reason from a fixed list: wrong tone, wrong facts, weak hook, bad fit, other.
 - Every run records which prompt version it used, so a change in quality can be traced to a prompt change.
-- /lab shows one headline figure, such as "62% approved without edits, up from 40% last month" (example numbers), with a small monthly trend. The figure always shows its sample size ("62% of 34 drafts") and stays hidden until there are at least 20 decisions, so a lucky first week can't overstate it. The admin page also breaks approval and reply rates down by segment (the lead's industry), so you can see which kinds of business respond best. A private **pipeline view** shows each customer-journey stage (stranger → lead → client → lifetime client): how many entered, how many moved on, and the median days waiting. The slowest stage is highlighted as the current constraint, with the likely cause from the table in "How the freelance business is organized". It needs only a few private fields: when a lead was contacted, replied and won, and an `engagements` table (client, start date, one-off or recurring, value) for repeat work.
+- /aurochs shows one headline figure, such as "62% approved without edits, up from 40% last month" (example numbers), with a small monthly trend. The figure always shows its sample size ("62% of 34 drafts") and stays hidden until there are at least 20 decisions, so a lucky first week can't overstate it. The admin page also breaks approval and reply rates down by segment (the lead's industry), so you can see which kinds of business respond best. A private **pipeline view** shows each customer-journey stage (stranger → lead → client → lifetime client): how many entered, how many moved on, and the median days waiting. The slowest stage is highlighted as the current constraint, with the likely cause from the table in "How the freelance business is organized". It needs only a few private fields: when a lead was contacted, replied and won, and an `engagements` table (client, start date, one-off or recurring, value) for repeat work.
 - **Done when:** after 20 decisions, the admin page shows approval rate and average edit size per prompt version.
 
 ### F9 · Run replay
@@ -142,15 +142,15 @@ Measures whether the AI's drafts are any good, and shows the trend publicly. Thi
 Solves the empty-room problem: there's always something to watch, even when every agent is idle.
 
 - Visitors pick one of the last 10 completed runs and watch it play back step by step: each tool call, its public one-liner, the score and the hand-off to your desk.
-- The latest Recon replay is featured at the top of /lab. Live status becomes the second thing visitors see.
+- The latest Recon replay is featured at the top of /aurochs. Live status becomes the second thing visitors see.
 - Playback runs at about 1.5 seconds per step, with pause, step forward and restart controls.
 - **Done when:** a visitor arriving at 3am with every agent idle still sees a full run play out.
 
 ### F10 · Alerts for you
 
-You find out when something breaks or needs you, without checking /lab.
+You find out when something breaks or needs you, without checking /aurochs.
 
-- **Daily digest email at 08:00 ICT:** queue count, runs, failures and site issues. Deferred until you own a domain, because Resend needs one. Until then the /lab/admin page shows the same summary.
+- **Daily digest email at 08:00 ICT:** queue count, runs, failures and site issues. Deferred until you own a domain, because Resend needs one. Until then the /aurochs/admin page shows the same summary.
 - **Immediate email** when an agent fails twice in a row or a client site is down for 2 checks in a row. These come from GitHub's own failure notifications and from Healthchecks.io, not Resend.
 - **Done when:** a forced failure sends an alert within one run.
 
@@ -159,23 +159,23 @@ You find out when something breaks or needs you, without checking /lab.
 Turns Med Bay into part of a product you sell, the care plan.
 
 - On the 1st of each month it drafts a short report per client: uptime, scores and their trend, issues found, and what you fixed.
-- The report goes to your approval queue. You add notes and approve it, and you download it from /lab/admin to send from your own email. There's no automatic email until you own a domain.
+- The report goes to your approval queue. You add notes and approve it, and you download it from /aurochs/admin to send from your own email. There's no automatic email until you own a domain.
 - **Done when:** Memory Matters receives one report you approved, and you can quote it in a care-plan pitch.
 
 ### F12 · Explainer and hire link
 
-Most hiring managers will spend under a minute on /lab, and won't read code.
+Most hiring managers will spend under a minute on /aurochs, and won't read code.
 
 - A "What am I looking at?" panel, open by default on the first visit, with 3 sentences and a 60-second video walkthrough you record.
-- A persistent "Hire me / Work with me" button linking to your contact section. Until a lawyer confirms your work status, it reads "Get in touch" and points to job inquiries rather than freelance work, because /lab is public and your employer and school can see it.
-- A "How it's built" link to /lab/how-it-works, which has Archify diagrams of the architecture, the agent loop and the approval flow, plus the agent-versus-script reasoning. The repo README links there too.
+- A persistent "Hire me / Work with me" button linking to your contact section. Until a lawyer confirms your work status, it reads "Get in touch" and points to job inquiries rather than freelance work, because /aurochs is public and your employer and school can see it.
+- A "How it's built" link to /aurochs/how-it-works, which has Archify diagrams of the architecture, the agent loop and the approval flow, plus the agent-versus-script reasoning. The repo README links there too.
 - **Done when:** a non-technical friend can explain what the page shows after 60 seconds on it.
 
 ## Technical requirements
 
-The agents run as scheduled TypeScript scripts in a public GitHub repo, write to Neon, and at the end of each run publish a public-only snapshot of that data to Upstash Redis. The /lab page reads the snapshot, so visitors never wake the database (ADR-0011). Nothing new to pay for. Nothing here is a tool you haven't used, except GitHub Actions, the PageSpeed API and Gemini function calling.
+The agents run as scheduled TypeScript scripts in a public GitHub repo, write to Neon, and at the end of each run publish a public-only snapshot of that data to Upstash Redis. The /aurochs page reads the snapshot, so visitors never wake the database (ADR-0011). Nothing new to pay for. Nothing here is a tool you haven't used, except GitHub Actions, the PageSpeed API and Gemini function calling.
 
-*Architecture (diagram in the planning doc):* GitHub Actions runs Med Bay and Recon → they call PageSpeed, Gemini and websites → they write to tables in Neon's `lab` schema → public views expose public columns only → `/lab` reads them through `/api/lab/state` (reads the snapshot from Upstash, 60s cache, rate limit; never queries Neon). `/lab/admin` (Clerk, Henry only) reads and decides on the private tables.
+*Architecture (diagram in the planning doc):* GitHub Actions runs Med Bay and Recon → they call PageSpeed, Gemini and websites → they write to tables in Neon's `lab` schema → public views expose public columns only → `/aurochs` reads them through `/api/lab/state` (reads the snapshot from Upstash, 60s cache, rate limit; never queries Neon). `/aurochs/admin` (Clerk, Henry only) reads and decides on the private tables.
 
 The agents write to every table. Visitors reach only the public snapshot, which is built from the public views at the end of each run. You're the only one who can get to the private tables, and only through the admin page.
 
@@ -190,8 +190,8 @@ The agents write to every table. Visitors reach only the public snapshot, which 
 | Email | GitHub's built-in failure emails plus Healthchecks.io for now (ADR-0007). Resend later | Resend requires a verified domain you own to send email (checked Oct 17, 2026). Revisit when you buy one |
 | Database | Neon Postgres, new `lab` schema in a new Neon project | Already in use. A separate Neon project from the chatbot, because the free plan's 100 compute-hours are per project (ADR-0005) |
 | Public API | Vercel functions under `/api/lab`, reading a public snapshot from Upstash, CDN-cached for 60 seconds. They never query Neon | Neon's free compute only lasts if the database can sleep: it bills while awake and sleeps after 5 minutes idle. Visitors never wake it (ADR-0011, Neon playbook) |
-| Rate limiting | Upstash Redis, already set up for the chatbot. Also holds the public /lab snapshot | Public endpoint has no login |
-| /lab page | React + TypeScript built with Vite, in a `lab/` folder of the site repo, using the site's `style.css` tokens (ADR-0013) | Shows React, the main skill entry-level front-end roles ask for, on the page recruiters open. You already know it from Raeng |
+| Rate limiting | Upstash Redis, already set up for the chatbot. Also holds the public /aurochs snapshot | Public endpoint has no login |
+| /aurochs page | React + TypeScript built with Vite, in a `lab/` folder of the site repo, using the site's `style.css` tokens (ADR-0013) | Shows React, the main skill entry-level front-end roles ask for, on the page recruiters open. You already know it from Raeng |
 | Admin login | Clerk, locked to your user ID only | You've used it on Big T's and Grass Roots |
 | Tests | Vitest | The public-data leak test and the URL safety test are required |
 
@@ -206,7 +206,7 @@ These carry over from your `security_protocol.md`, plus two risks specific to ag
 
 - **Three database roles, least privilege.** Agents can insert and update but never delete. The public role can only read public views. The admin role is the only one that touches approvals.
 - **Admin checks on the server, every call.** Each admin API route verifies the Clerk session and that the user ID matches `ADMIN_USER_ID`.
-- **Public endpoints are GET-only.** They're rate limited to 60 requests a minute per IP, same-origin only, and accept no parameters except a run ID for replays. Their rate limit uses its own key prefix in Upstash, so traffic to /lab can't use up the chatbot's limit.
+- **Public endpoints are GET-only.** They're rate limited to 60 requests a minute per IP, same-origin only, and accept no parameters except a run ID for replays. Their rate limit uses its own key prefix in Upstash, so traffic to /aurochs can't use up the chatbot's limit.
 - **GitHub Actions logs are public in a public repo.** Agent scripts must never print business names, emails, page content or drafts to the console. Log counts and IDs only. Before any public\_text is saved, a check rejects it if it contains a URL, an email address or a lead's business name.
 - **Website content is untrusted input.** A page can contain instructions aimed at the AI. Strip the HTML, cap it at 4,000 characters, and wrap it as data in the prompt. Remove email addresses and phone numbers first: on Gemini's free tier, Google may use inputs to improve its products and human reviewers may read them, and the terms say not to send personal information. The agent can only call the six tools on its allowlist. Its output only ever goes to your approval queue, and nothing it writes is executed or sent.
 - **The agent can't be steered to internal addresses.** Because the model chooses which URLs to fetch, `fetch_page` only allows http and https, blocks private and local IP ranges, follows at most 3 redirects, and only fetches pages on the lead's own domain. A Vitest test covers each rule.
@@ -236,7 +236,7 @@ These are standard fixes for problems that hit almost every scheduled system. Ea
 - **One clock:** times are stored in UTC and shown in ICT.
 - **Same install everywhere:** a committed lockfile, `npm ci` in Actions and a pinned Node version.
 - **Test prompts before they go live:** a saved set of tool results from 10 sites lets you compare prompt versions offline before switching. This doesn't spend PageSpeed quota, though it still uses Gemini calls.
-- **Know whether /lab works for recruiters:** GA4, which you've already set up for Grass Roots, tracks visits, replay plays and Hire me clicks.
+- **Know whether /aurochs works for recruiters:** GA4, which you've already set up for Grass Roots, tracks visits, replay plays and Hire me clicks.
 - **Third-party skills:** read Archify's files before installing it, install it per project rather than globally, and note the version in the README.
 
 ## App flow
@@ -245,16 +245,16 @@ Visitors get one public page with an orientation, a floor and two detail panels.
 
 ### Public pages
 
-1. **Homepage entry.** A new card in `// 03 — projects` ("Aurochs · live") and a `lab` link in the nav. Both go to /lab.
-2. **/lab, first visit.** The header loads first: section tag `// lab`, the title, a one-line explainer, a pulsing "live" dot and the "Hire me" button. The "What am I looking at?" panel is open, with 3 sentences, the 60-second video and a "Start the tour" button. The orientation plays when they click it or close the panel.
-3. **/lab, the floor.** This is where return visits land. From top to bottom:
+1. **Homepage entry.** A new card in `// 03 — projects` ("Aurochs · live") and a `lab` link in the nav. Both go to /aurochs.
+2. **/aurochs, first visit.** The header loads first: section tag `// lab`, the title, a one-line explainer, a pulsing "live" dot and the "Hire me" button. The "What am I looking at?" panel is open, with 3 sentences, the 60-second video and a "Start the tour" button. The orientation plays when they click it or close the panel.
+3. **/aurochs, the floor.** This is where return visits land. From top to bottom:
    - **featured replay:** the latest Recon run, ready to play
    - **stats strip:** runs this week, sites monitored, 30-day uptime, drafts approved without edits
    - **station grid:** Med Bay, Recon, Airlock
    - **client site board**
    - **activity ticker**
    - **footer:** "How this is built", linking to the repo README
-4. **Replay player.** Pick any of the last 10 runs from a station's panel or the featured slot. Steps play one at a time beside a progress rail, with pause, step and restart. The URL changes to `/lab#replay-<id>` so a run can be shared in a job application.
+4. **Replay player.** Pick any of the last 10 runs from a station's panel or the featured slot. Steps play one at a time beside a progress rail, with pause, step and restart. The URL changes to `/aurochs#replay-<id>` so a run can be shared in a job application.
 5. **Station detail.** Click a station and a panel slides in from the right on desktop, or up from the bottom on mobile. It shows the role, the schedule, the last 10 runs (each with a Replay button), this week's counts and one sample output. Esc or Close returns focus to the station.
 6. **Site detail.** Click a row on the client site board for a small panel: 30-day uptime, latest scores and their trend, last check time.
 7. **Quality detail.** Click the "approved without edits" stat for the monthly trend, the share of each rejection reason, and one line on what changed in each prompt version.
@@ -266,7 +266,7 @@ Visitors get one public page with an orientation, a floor and two detail panels.
 - **Agent not run yet:** "First run scheduled for 14:00 ICT."
 - **Agent error:** red light plus a public message ("Run failed. Retrying next hour."). No error details or stack traces.
 
-### Private admin (/lab/admin)
+### Private admin (/aurochs/admin)
 
 1. **Sign in** with Clerk. Anyone who isn't you gets a 403 from the server, not just a hidden page.
 2. **Queue.** Pending items, oldest first, filterable by type (pitch, fix or client report).
@@ -283,7 +283,7 @@ Every pitch and suggested fix follows this path. Agents can only add to the queu
 
 ## Design brief
 
-/lab is a control room laid out as a floor plan on the grid your site already draws behind every page. Stations sit on that grid like workbenches, so it feels like part of hju-dev, not a separate app. Everything uses your existing tokens from `style.css`. The only new things are four status states and a few components.
+/aurochs is a control room laid out as a floor plan on the grid your site already draws behind every page. Stations sit on that grid like workbenches, so it feels like part of hju-dev, not a separate app. Everything uses your existing tokens from `style.css`. The only new things are four status states and a few components.
 
 ### Concept
 
@@ -293,7 +293,7 @@ Every pitch and suggested fix follows this path. Agents can only add to the queu
 
 ### Tokens
 
-| Token | Value | Use on /lab |
+| Token | Value | Use on /aurochs |
 | --- | --- | --- |
 | `--bg` | #0a0e0a | Page |
 | `--bg2` | #0f140f | Station cards, site board |
@@ -340,7 +340,7 @@ The featured replay is the first thing on the floor, so it gets the most design 
 
 ### Layout and motion
 
-- **Width:** /lab goes up to 1100px wide, compared with 860px elsewhere. Stations sit 3 across on desktop, 2 on tablet and 1 on phones (360px minimum).
+- **Width:** /aurochs goes up to 1100px wide, compared with 860px elsewhere. Stations sit 3 across on desktop, 2 on tablet and 1 on phones (360px minimum).
 - **Detail panel:** 420px from the right on desktop, a bottom sheet at 85% height on mobile.
 - **Motion:** a 2-second pulse on running lights only. New ticker rows fade in over 0.4 seconds, and the panel slides in over 0.25 seconds.
 - **Reduced motion:** with `prefers-reduced-motion` on, nothing pulses or types. The orientation becomes a static 5-step list.
@@ -412,7 +412,7 @@ RLS is on for every table, in line with your habit. Each role gets its own conne
 
 ## Implementation plan
 
-The build runs in ten phases across three stages, and each phase ends with a check that has to pass before the next starts. The first public launch comes after phase 4, so a working /lab with real data is on your résumé early. The agent, replays and quality tracking come next. They handle the most private data, so the leak test has to exist first.
+The build runs in ten phases across three stages, and each phase ends with a check that has to pass before the next starts. The first public launch comes after phase 4, so a working /aurochs with real data is on your résumé early. The agent, replays and quality tracking come next. They handle the most private data, so the leak test has to exist first.
 
 *Roadmap (diagram in the planning doc):* Stage A · Launch the lab (phases 1–4) → gate: First launch → Stage B · Add the agent (phases 5–7) → gate: Agent live → Stage C · Prove it, sell it (phases 8–10) → gate: Full launch after 30 days.
 
@@ -422,12 +422,12 @@ The build runs in ten phases across three stages, and each phase ends with a che
 
 1. Day 0: the 48-hour spikes (SP3 schedules, SP4 Neon) plus SP1 (Gemini tool calling), and the walking skeleton.
 2. Phase 1 (database core) and the Med Bay half of Phase 2.
-3. A minimal /lab showing Med Bay's live status for Memory Matters, read from the snapshot.
+3. A minimal /aurochs showing Med Bay's live status for Memory Matters, read from the snapshot.
 4. A 2-minute demo video and a short write-up: what it does, what you decide versus what the agent does, and that it costs $0.
 
 Every phase goes through a pull request with a written description (`.github/pull_request_template.md`) and passing CI, because tests, PRs and CI are the top skill gap in the job search. Recon, replay, quality tracking and Forge wait until after the review. About 13 hours may not fit all four steps; that's a guess until your past build dates are in. If it doesn't fit, ship steps 1–2 with a screenshot instead of a live page.
 
-**Decided Nov 4, 2026:** past builds ran about 2× their estimates (`docs/PREMORTEM.md`, Part 2), so the committed Nov 30 target is steps 1–2, shown with a screenshot and a short write-up. Steps 3–4 (the live /lab and the 2-minute video) are a stretch.
+**Decided Nov 4, 2026:** past builds ran about 2× their estimates (`docs/PREMORTEM.md`, Part 2), so the committed Nov 30 target is steps 1–2, shown with a screenshot and a short write-up. Steps 3–4 (the live /aurochs and the 2-minute video) are a stretch.
 
 You have about 2 weeks off, so the plan runs day by day. Stage A is the must-finish. Stage B is a stretch goal. Stage C mostly waits on real data (4+ weeks of decisions, 30 days of activity), so it runs after you're back at work, at about 3 hours a week.
 
@@ -437,19 +437,19 @@ You have about 2 weeks off, so the plan runs day by day. Stage A is the must-fin
 | 1 | 1 · Database core | The public role can't read private tables |
 | 2–3 | 2 · Med Bay and alerts | Runs are logging and a test alert arrives. Data keeps building while you work on later phases |
 | 4 | 3 · Public API | The leak test passes |
-| 5–6 | 4 · /lab v1 | **First launch,** plus your first LinkedIn post |
+| 5–6 | 4 · /aurochs v1 | **First launch,** plus your first LinkedIn post |
 | 7 | Buffer, rest | Catch-up only, no new work |
 | 8–9 | 5 · Admin and approvals | A non-admin account gets a 403 |
 | 10–11 | 6 · Recon agent | The eval gate, the 5-URL test and the URL safety tests pass |
 | 12 | 7 · Replay and orientation | The 3am test passes |
-| 13–14 | Buffer, How it works page, second LinkedIn post | Diagrams are live on /lab |
+| 13–14 | Buffer, How it works page, second LinkedIn post | Diagrams are live on /aurochs |
 | After the break | 8–10 | Quality numbers after 4+ weeks, full launch after 30 days |
 
 If day 7 arrives without the first launch, week 2 goes to finishing Stage A. A finished Stage A beats a half-built Stage B.
 
 **Stage 0: prove the risky parts (day 0)**
 
-Before Phase 1, run the six throwaway spikes in `docs/SPIKES.md`: Gemini tool calling on the free tier, PageSpeed score variance, GitHub schedule reliability, Neon compute use, tokens per Recon run, and alert delivery. Then build the walking skeleton: one Med Bay run writes one row, and /lab shows it. Each spike has a pass or fail threshold and says what changes if it fails. Start hand-labeling the eval golden set (`docs/EVALS.md`) this day too, because Recon can't go live until it passes. Sprint durations are provisional until they're recalibrated from your past builds.
+Before Phase 1, run the six throwaway spikes in `docs/SPIKES.md`: Gemini tool calling on the free tier, PageSpeed score variance, GitHub schedule reliability, Neon compute use, tokens per Recon run, and alert delivery. Then build the walking skeleton: one Med Bay run writes one row, and /aurochs shows it. Each spike has a pass or fail threshold and says what changes if it fails. Start hand-labeling the eval golden set (`docs/EVALS.md`) this day too, because Recon can't go live until it passes. Sprint durations are provisional until they're recalibrated from your past builds.
 
 **Stage A: launch the lab**
 
@@ -459,7 +459,7 @@ Before Phase 1, run the six throwaway spikes in `docs/SPIKES.md`: Gemini tool ca
    - **Check:** 3 days of runs logged, and a fake broken URL triggers an alert email within an hour.
 3. **Public API.** Build `GET /api/lab/state` and `GET /api/lab/events` reading the public snapshot from Upstash (never Neon), with 60-second caching and rate limiting. Each agent run publishes the snapshot as its last step.
    - **Check:** the Vitest leak test passes (no private column name appears in any response), and the response headers show the cache.
-4. **/lab page v1 (F6, F7, F12).** First, set up the React + Vite app in `lab/` and the Vercel build that serves it at `/lab`, and check on a preview deploy that the rest of the site and `/api` still work (ADR-0013). Then: stats strip, floor, site board, ticker, detail panels, all four states, the explainer panel and the Hire me button. Use a placeholder in the replay slot.
+4. **/aurochs page v1 (F6, F7, F12).** First, set up the React + Vite app in `lab/` and the Vercel build that serves it at `/aurochs`, and check on a preview deploy that the rest of the site and `/api` still work (ADR-0013). Then: stats strip, floor, site board, ticker, detail panels, all four states, the explainer panel and the Hire me button. Use a placeholder in the replay slot.
    - **Check:** works on a 360px phone, works with the keyboard only, Lighthouse accessibility scores 95 or higher, and a non-technical friend passes the 60-second test.
    - **First launch:** homepage card, nav link, a résumé line, and a 2-minute demo video with a short write-up. The video moves up from phase 10, so recruiters see it sooner.
 
@@ -492,17 +492,17 @@ Before Phase 1, run the six throwaway spikes in `docs/SPIKES.md`: Gemini tool ca
 - [ ] Check the three limits only you can see: AI Studio rate limits, PageSpeed quota in Cloud Console, and Healthchecks email on free
 - [ ] Create a feature branch in the site repo. No commits straight to main.
 
-* [ ] Read through Archify's files, then install it per project in the agent-lab repo (`./.claude/skills/`) and note the version in the README. **On hold (Nov 4, 2026):** its SkillSpector scan couldn't complete, so phase diagrams use Mermaid until Henry decides, before /lab/how-it-works
+* [ ] Read through Archify's files, then install it per project in the agent-lab repo (`./.claude/skills/`) and note the version in the README. **On hold (Nov 4, 2026):** its SkillSpector scan couldn't complete, so phase diagrams use Mermaid until Henry decides, before /aurochs/how-it-works
 * [ ] Copy the starter `BUILD_JOURNAL.md` into `docs/` in the agent-lab repo
-* [ ] Set up a GA4 property or data stream for /lab
+* [ ] Set up a GA4 property or data stream for /aurochs
 
 - [ ] Book a Thai immigration lawyer about freelancing on your current work permit. Pitches stay on hold until they confirm
 
 ### Build journal and diagrams
 
 - **Build journal:** `docs/BUILD_JOURNAL.md` in the agent-lab repo, written for you as a beginner. A starter file comes with this plan, with the glossary, a 24-item safeguards register and an entry template. At the end of every phase, Claude Code adds an entry: what was built, file by file with the key lines and why they're written that way, the alternatives rejected, what broke and how it was fixed, the safeguards added and a 3-question quiz. You write the "In my own words" part and Claude Code checks it.
-- **Phase diagrams:** each phase, Claude Code draws what was built as a Mermaid diagram in `docs/diagrams/phase-N.md`, which GitHub renders. (Changed Nov 4, 2026 from Archify, whose SkillSpector scan couldn't complete. Archify can still be used for the /lab diagrams if Henry approves it before then.)
-- **Diagrams on /lab:** three of them (architecture, the agent loop and the approval flow) go public on a /lab/how-it-works page and are regenerated at each gate. They're snapshots of how the system is built, not live views. The floor and the replay player stay the live part.
+- **Phase diagrams:** each phase, Claude Code draws what was built as a Mermaid diagram in `docs/diagrams/phase-N.md`, which GitHub renders. (Changed Nov 4, 2026 from Archify, whose SkillSpector scan couldn't complete. Archify can still be used for the /aurochs diagrams if Henry approves it before then.)
+- **Diagrams on /aurochs:** three of them (architecture, the agent loop and the approval flow) go public on a /aurochs/how-it-works page and are regenerated at each gate. They're snapshots of how the system is built, not live views. The floor and the replay player stay the live part.
 - **Style check:** before relying on Archify publicly, check whether its output can match your dark theme and green accent. If it can't, show the diagrams in a frame styled to match.
 
 ### Kickoff prompt for Claude Code
@@ -556,7 +556,7 @@ You're the sixth member, with three gates: **approve the brief, pick the directi
 | [transitions.dev](https://transitions.dev/) | A library of 43+ UI transitions for web apps in HTML/CSS and React, copy-and-paste, plus a Motion Skill for coding agents. Some transitions are free, some "Pro only" (paid) | A direction needs page, menu, modal or list transitions. It names the moment ("the services list could stagger in") and asks you to pick a transition and paste its link or code | Free transitions only ($0 budget). Check its Terms page for client use before the first client build. Its Motion Skill gets a SkillSpector scan like any skill. Every transition must respect `prefers-reduced-motion` |
 | [animos](https://animos.app/) | Browser-based motion templates (25 listed) that turn your screenshots or videos into MP4 or WebM showcase videos. Not code for websites | Presenting a finished demo: a short showcase video for the pitch, a portfolio post or LinkedIn. It fits the screenshots-and-recording default while preview hosting is undecided (ADR-0009) | Pricing and commercial terms aren't on its homepage; check before using exports in a pitch. Never put a client's unreleased work in a public post |
 
-Two more sources (added Nov 1, 2026). **SiteReel.ai** is a library of website designs with copyable AI prompts; the Designer may suggest you browse it for layout ideas, the same way as Awesome Design.md: borrow structure, never copy a design, and check its terms first (pricing and terms weren't visible). **Anime.js** (MIT, v4) is a lightweight animation library with timelines, scroll-linked animation and SVG effects; the Builder may use it instead of GSAP when a direction's motion is simple, but only one animation library per demo. **React Bits** (reactbits.dev) is a library of animated React components (text effects, backgrounds, cards, micro-interactions) installed as source you own, through the shadcn CLI or by copying; the Designer may suggest one for a direction's signature moment, and the Builder installs it into Next.js demos. Pick the TypeScript + Tailwind variant, check what each component pulls in (some use WebGL), and keep it within the mobile performance and reduced-motion rules. Its license is MIT + Commons Clause: free for commercial use, but read its LICENSE.md before the first client build. It also fits /lab, which is built in React (ADR-0013). If none of these has what a direction needs, the Designer says so and builds the motion itself within the signature-moment rule.
+Two more sources (added Nov 1, 2026). **SiteReel.ai** is a library of website designs with copyable AI prompts; the Designer may suggest you browse it for layout ideas, the same way as Awesome Design.md: borrow structure, never copy a design, and check its terms first (pricing and terms weren't visible). **Anime.js** (MIT, v4) is a lightweight animation library with timelines, scroll-linked animation and SVG effects; the Builder may use it instead of GSAP when a direction's motion is simple, but only one animation library per demo. **React Bits** (reactbits.dev) is a library of animated React components (text effects, backgrounds, cards, micro-interactions) installed as source you own, through the shadcn CLI or by copying; the Designer may suggest one for a direction's signature moment, and the Builder installs it into Next.js demos. Pick the TypeScript + Tailwind variant, check what each component pulls in (some use WebGL), and keep it within the mobile performance and reduced-motion rules. Its license is MIT + Commons Clause: free for commercial use, but read its LICENSE.md before the first client build. It also fits /aurochs, which is built in React (ADR-0013). If none of these has what a direction needs, the Designer says so and builds the motion itself within the signature-moment rule.
 
 **Neon rule for client builds.** Demos are static and have no database. Any client build that uses Neon follows `docs/playbooks/neon-free-tier.md`. It was written after a client site on the free plan ran out of compute in the middle of the month and stopped taking orders. The Builder follows it while writing code:
 - Public pages rebuild on demand when content changes, with a 1-day safety-net timer, never every few minutes.
@@ -614,7 +614,7 @@ Your five references set the bar: [Apple](https://www.apple.com), [Stripe](https
 - **Apple and Stripe: the default for every demo.** Confident type, generous spacing, real product imagery and restrained, purposeful motion. This suits almost any client, from a nonprofit to a product brand.
 - **Bruno Simon, Lusion and Maná: the "signature moment".** Playful, interactive, 3D or game-like. Bruno Simon's and Lusion's sites are built on WebGL, which is heavy to load, hard to make accessible and slow to build. Used across a whole small-business site, it would fail your own performance and accessibility audits.
 - **The rule:** each demo gets at most one signature moment, such as an interactive hero, a scroll-linked product reveal or a playful detail like Maná's. Everything else stays at Apple/Stripe restraint. The moment must respect `prefers-reduced-motion` and can't push Lighthouse performance below 90 on mobile.
-- **Full WebGL work belongs in the Showpiece track below,** for example /lab's orientation, not on client demos.
+- **Full WebGL work belongs in the Showpiece track below,** for example /aurochs's orientation, not on client demos.
 
 Part A of your UI/UX audit (the "AI slop" list) doubles as the Designer's banned list, so the Designer avoids those patterns instead of the Auditor catching them later.
 
@@ -628,7 +628,7 @@ Showpieces are a third track alongside demos and client builds. These are ambiti
 - **The stack:** Three.js with React Three Fiber (and its helper library drei) for 3D, GSAP for animation, and Blender for 3D models. GSAP is free for commercial use, including all plugins (checked Oct 17, 2026). Three.js, React Three Fiber and drei are open source and Blender is free; confirm each license in its repo before a client build. Bruno Simon teaches his methods in a paid course, Three.js Journey. The free Three.js and React Three Fiber docs are enough to start.
 - **Expect AI to help less here.** Claude Code is weaker at 3D scenes than at standard pages, so showpieces mean more hands-on learning. That makes them a stronger interview story.
 - **Each showpiece ships with a write-up:** the idea, how it's built, one problem you solved and a short screen recording. These become portfolio entries, LinkedIn posts and devlog entries.
-- **Where they live:** a Showpieces section on hju.dev, linked from the homepage. The /lab orientation can be your first small showpiece.
+- **Where they live:** a Showpieces section on hju.dev, linked from the homepage. The /aurochs orientation can be your first small showpiece.
 
 ### The build workflow
 
@@ -666,7 +666,7 @@ Each audit outputs Pass / Fail / Needs Verification. Any Fail sends the build ba
 ### Rules for demos
 
 - Previews are unlisted and hidden from search engines (a `noindex` tag plus a robots header), and deleted after 30 days without a reply. Vercel's free Hobby plan is for non-commercial personal use only, so demo previews for business pitches can't be hosted there. Where they go is an open decision (ADR-0009).
-- Decided: demos use the business's real text and photos, taken from its own public site and social accounts, because real content convinces. The demo is for a private pitch only. It never appears on /lab or in your portfolio without their written permission, and the footer says "Demo prepared for \<business> — not affiliated".
+- Decided: demos use the business's real text and photos, taken from its own public site and social accounts, because real content convinces. The demo is for a private pitch only. It never appears on /aurochs or in your portfolio without their written permission, and the footer says "Demo prepared for \<business> — not affiliated".
 - The Copywriter never invents prices, awards, testimonials or numbers. Anything it can't source is marked `[CONFIRM]`, and the Auditor fails the build if a `[CONFIRM]` mark reaches gate 3 without your review.
 
 ### Working within Claude Pro
@@ -679,13 +679,13 @@ Forge runs on your Pro plan. Pro has a five-hour session limit and a weekly limi
 - **Never set `ANTHROPIC_API_KEY`** on your laptop. If it's set, Claude Code bills the API instead of your plan.
 - **If you keep hitting limits,** slow down rather than buying API credits. Max 5x is the upgrade path, but it isn't $0.
 
-### Forge on /lab
+### Forge on /aurochs
 
 Yes, Forge gets a station on the floor, like the other agents, with the same public/private split.
 
 - **Public:** current stage ("Designer: 3 directions ready"), a public label ("service site, US nonprofit") and a before-and-after scorecard: the old site's Lighthouse and accessibility scores next to the demo's. That scorecard is the strongest visual proof on the page.
 - **Private:** the demo link, screenshots, the business name and the brief.
-- Forge runs on your laptop, so each stage sends one event to the same Neon tables through a small `lab-log` command. That keeps /lab live even though Forge isn't a cloud job.
+- Forge runs on your laptop, so each stage sends one event to the same Neon tables through a small `lab-log` command. That keeps /aurochs live even though Forge isn't a cloud job.
 
 ### When it's built
 
@@ -694,9 +694,9 @@ Stage D, after the first launch, as phases 11 to 14:
 1. **Phase 11 · Toolkit:** screen and install the skills in the Skills and tools guide tab, split your audit prompts into 7 files in \`docs/audits/\`, then write the first two blueprints and the design references file. **Check:** every installed skill passes the SkillSpector scan, and `/doctor` shows no problems.
 2. **Phase 12 · The team:** the five subagent files, the `/build-demo` command and the three gates. **Check:** one demo built end to end from a real audit.
 3. **Phase 13 · Auditor depth:** add your audit prompts and the Lighthouse before-and-after scorecard. **Check:** a deliberately broken demo fails the Auditor for the right reasons.
-4. **Phase 14 · Forge on /lab:** the `lab-log` command, the station and the scorecard. **Check:** a demo run shows on /lab with no private data in the public view.
+4. **Phase 14 · Forge on /aurochs:** the `lab-log` command, the station and the scorecard. **Check:** a demo run shows on /aurochs with no private data in the public view.
 
-**Stage E · Showpieces,** after Stage D: one showpiece about every 4–6 weeks, alongside client work. Start small with the /lab orientation, then the Raeng landing page. **Check:** each one passes the showpiece quality bar and has its write-up published.
+**Stage E · Showpieces,** after Stage D: one showpiece about every 4–6 weeks, alongside client work. Start small with the /aurochs orientation, then the Raeng landing page. **Check:** each one passes the showpiece quality bar and has its write-up published.
 
 One cost to watch: a full five-role build uses a lot of your Claude plan's usage. Measure the first demo, and use Graphify or `/compact` if long sessions run out.
 
@@ -708,16 +708,16 @@ The likeliest way this project fails isn't technical. It's running out of time, 
 | --- | --- | --- |
 | The 2-week break ends before the build does | A day-by-day sprint: Stage A by day 6 is the must-finish, Stage B by day 12 is the stretch goal. An overrun means cutting scope, never extending. No new agents before full launch | Day 7 arrives without the first launch |
 | You can't explain what Claude Code built | Every phase ends with "explain it back": a build journal entry, a phase diagram and your own summary. You rebuild the agent loop once by hand, without help | You can't answer "why this way?" about a file |
-| /lab looks dead or breaks during an interview | Replay with a static demo-run fallback, a heartbeat monitor and a stale-data badge | Heartbeat email, or a last run more than 12 hours old (ADR-0017) |
+| /aurochs looks dead or breaks during an interview | Replay with a static demo-run fallback, a heartbeat monitor and a stale-data badge | Heartbeat email, or a last run more than 12 hours old (ADR-0017) |
 | False alarms from noisy PageSpeed scores | Flags use a 3-day median and a sustained-drop rule | You reject fixes as "not a real issue" |
 | A pitch states something false about a business | An evidence check before queuing, plus your review of every draft | Rejections tagged "wrong facts" |
-| Private data reaches /lab or the Actions logs | Public views only, the leak test, a public\_text scanner and quiet logs | The leak test fails |
-| A free tier changes or runs out | A one-file LLM wrapper, usage counted per run, a monthly limit check, and /lab keeps showing the last good data | Usage above 80% of any limit |
+| Private data reaches /aurochs or the Actions logs | Public views only, the leak test, a public\_text scanner and quiet logs | The leak test fails |
+| A free tier changes or runs out | A one-file LLM wrapper, usage counted per run, a monthly limit check, and /aurochs keeps showing the last good data | Usage above 80% of any limit |
 | Gemini changes its model or tool-call format | A pinned model version, zod validation of tool arguments, and an alert on parse failures | Parse-failure alert |
 | A client's site looks bad on your portfolio | Visibility per metric, plus trends and a platform note instead of bare red numbers | A client asks about a score |
 | The approval queue piles up during a busy teaching week | A 20-item cap, agents pause when it's full, items expire after 14 days, and the admin summary | The admin page shows 10 or more pending |
-| Testing corrupts live data | A Neon development branch, which preview deploys also use | A test row appears on /lab |
-| The project never reaches recruiters | A post at each gate, and /lab on your résumé at first launch | A gate passes without a post |
+| Testing corrupts live data | A Neon development branch, which preview deploys also use | A test row appears on /aurochs |
+| The project never reaches recruiters | A post at each gate, and /aurochs on your résumé at first launch | A gate passes without a post |
 
 **Pre-mortem additions.** Imagine it's the end of the break and Aurochs failed. These are the stories that explain it, added to the risks above. The full table, with likelihood, impact and owner, is in `docs/PREMORTEM.md`.
 
@@ -729,7 +729,7 @@ The likeliest way this project fails isn't technical. It's running out of time, 
 | Recruiters don't value what you built | Three recruiter conversations in the first two weeks (`docs/VALIDATION_PLAN.md`), and features ranked by real job postings (`docs/ROLES_MATRIX.md`) | Recruiters ask about years and degrees, never about projects |
 | Your work status is never settled, so the freelance half stalls | Book the lawyer in week 1. The job-hunting half works either way | No lawyer appointment by day 5 |
 | Personal details from a lead's site reach Gemini's free tier | Emails and phone numbers are removed before every call, with a test | The scrub test fails |
-| /lab traffic uses up Neon's compute hours | Visitors read a snapshot and never wake Neon (ADR-0011). A weekly Neon usage check alerts when the month's projection passes 70%, and Spike SP4 measures real use | The weekly usage check fails |
+| /aurochs traffic uses up Neon's compute hours | Visitors read a snapshot and never wake Neon (ADR-0011). A weekly Neon usage check alerts when the month's projection passes 70%, and Spike SP4 measures real use | The weekly usage check fails |
 
 ### Working rules
 
@@ -750,7 +750,7 @@ None of these block the plan, but each can change a phase. The limits below were
 
 ### Decisions for you
 
-- **Site repo layout.** This plan assumes hju-dev.vercel.app is your static HTML/CSS/JS site with the chatbot's functions under `/api` in the same repo. If the chatbot backend is a separate Vercel project, the /lab API goes there instead.
+- **Site repo layout.** This plan assumes hju-dev.vercel.app is your static HTML/CSS/JS site with the chatbot's functions under `/api` in the same repo. If the chatbot backend is a separate Vercel project, the /aurochs API goes there instead.
 - **Sending domain.** Decided: no custom domain for now, only hju-dev.vercel.app. Reports come to you and you forward them. Buying a domain later would turn on Resend for the digest and reports, and give your portfolio a more professional address. Check registrar prices when you get there; this plan doesn't assume a cost.
 - **Grass Roots Sports.** Its site hasn't launched. Should Med Bay watch the staging URL, or wait for launch?
 - **Recon markets.** This plan tests 2 or 3 segments at a time across any industry, with nonprofits via Memory Matters referrals as one of them. It holds all pitches until a lawyer confirms your work status. Decided Oct 29: no cold email for now. Leads come from freelance platforms such as Fiverr, and replies go through the platform (ADR-0012). If cold email is ever turned on, US law (CAN-SPAM) needs your real postal address and an opt-out line, and Canada and much of the EU require consent first.

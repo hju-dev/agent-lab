@@ -1,4 +1,4 @@
-// Builds the public /lab snapshot from the public views (ADR-0011), read as lab_public.
+// Builds the public /aurochs snapshot from the public views (ADR-0011), read as lab_public.
 // Only the fields named here are copied, so a column added to a view later can't leak by accident.
 
 const AGENT_FIELDS = ['agent_id', 'name', 'schedule_label', 'last_status', 'last_run_at', 'public_summary'] as const

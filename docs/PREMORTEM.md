@@ -12,11 +12,11 @@ These rows are folded into the PRD's risk table. **Likelihood** and **impact** a
 | 2 | Gemini's free tier couldn't run the tool loop, found on day 10 | Medium | High | SP1 and SP5 on Day 0, fallback in ADR-0001 | SP1 fails | Claude Code |
 | 3 | Recon launched but its "quality" was never measured, so there's nothing to say in interviews | Medium | High | Golden set labeled from Day 0; eval gate in Phase 6 | Fewer than 20 sites labeled by day 8 | Henry |
 | 4 | Henry can't explain the code | Medium | High | Journal entry, quiz and "In my own words" each phase; rebuild the loop by hand once | Can't answer "why this way?" about a file | Henry |
-| 5 | /lab broke during an interview | Low | High | Static demo run, stale badge, heartbeat | Healthchecks email | Claude Code |
+| 5 | /aurochs broke during an interview | Low | High | Static demo run, stale badge, heartbeat | Healthchecks email | Claude Code |
 | 6 | Alerts never arrived, so a broken schedule went unnoticed for weeks | Medium | Medium | SP6 tests delivery; heartbeat | SP6 fails | Henry |
-| 7 | Private data leaked to /lab or the public logs | Low | High | Roles, views, leak test, scanner, quiet logs | Leak test fails | Claude Code |
+| 7 | Private data leaked to /aurochs or the public logs | Low | High | Roles, views, leak test, scanner, quiet logs | Leak test fails | Claude Code |
 | 8 | Lead page details went to Gemini's free tier | Medium without S25 | Medium | PII scrub S25 | Scrub test fails | Claude Code |
-| 9 | Neon compute ran out mid-month and /lab went stale | Low | Medium | SP4, separate project, cache | > 50% used by the 15th | Henry (monthly check) |
+| 9 | Neon compute ran out mid-month and /aurochs went stale | Low | Medium | SP4, separate project, cache | > 50% used by the 15th | Henry (monthly check) |
 | 10 | Recruiters didn't care about the project | Medium | High | Three Mom Test conversations; ROLES_MATRIX ranking | Recruiters only ask about years, degree, Thai | Henry |
 | 11 | The work-status question was never answered, so freelancing never started | Medium | High | Lawyer booked in week 1; questions in VALIDATION_PLAN | No appointment by day 5 | Henry |
 | 12 | A platform account was suspended for breaking its rules (e.g. moving a buyer off-platform) | Low | High | ADR-0012: all contact inside the platform; read its terms first | A warning from the platform | Henry |
@@ -60,8 +60,8 @@ Three builds is a small sample. Treat the result as a better guess, not a measur
 
 - **P50: about 2×** (median of 1×, 1.5×, 2.2× and 4.7×; Grass Roots has no finish date to compare).
 - **Worst: 4.7× (RAG chatbot),** mostly calendar time spent learning a new subject, while the hours stayed close to the guess. Aurochs has the same risk wherever it's new to Henry: GitHub Actions, function calling and database roles.
-- **Pattern:** UI and UX took longest in four of five builds, plus backend and database problems in two. Expect /lab (all UI) and the Phase 1 roles to overrun first.
-- **The Nov 30 target at 2×:** the four steps of the revised plan don't fit in about 13 hours, and Day 0 alone has taken 4 hours so far. **Decided by Henry, Nov 4, 2026:** plan to the PRD's fallback (Day 0, Phase 1 and the Med Bay half of Phase 2, shown with a screenshot), with a live /lab as a stretch.
+- **Pattern:** UI and UX took longest in four of five builds, plus backend and database problems in two. Expect /aurochs (all UI) and the Phase 1 roles to overrun first.
+- **The Nov 30 target at 2×:** the four steps of the revised plan don't fit in about 13 hours, and Day 0 alone has taken 4 hours so far. **Decided by Henry, Nov 4, 2026:** plan to the PRD's fallback (Day 0, Phase 1 and the Med Bay half of Phase 2, shown with a screenshot), with a live /aurochs as a stretch.
 - After Stage A, Aurochs' own phase times replace this estimate, as Part 2 says above.
 
 | Phase | Planned days | × P50 | × P80 | Fits in 14 days at P80? |
@@ -70,7 +70,7 @@ Three builds is a small sample. Treat the result as a better guess, not a measur
 | 1 Database core | 1 | | | |
 | 2 Med Bay and alerts | 2 | | | |
 | 3 Public API | 1 | | | |
-| 4 /lab v1 | 2 | | | |
+| 4 /aurochs v1 | 2 | | | |
 | 5 Admin and approvals | 2 | | | |
 | 6 Recon + eval gate | 2 | | | |
 | 7 Replay (+ orientation if time) | 1 | | | |

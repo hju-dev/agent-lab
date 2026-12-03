@@ -1,6 +1,6 @@
 # Legal checks: common legal mistakes in quickly built ("vibe-coded") apps
 
-**Used by:** Forge's Strategist (records the facts), Builder (safe defaults) and Auditor (checks, alongside `docs/audits/05-compliance-legal.md`). Also applies to hju-dev and /lab. Added November 1, 2026 from Henry's list, expanded and checked against sources.
+**Used by:** Forge's Strategist (records the facts), Builder (safe defaults) and Auditor (checks, alongside `docs/audits/05-compliance-legal.md`). Also applies to hju-dev and /aurochs. Added November 1, 2026 from Henry's list, expanded and checked against sources.
 
 **This is not legal advice.** It flags risk so Henry can fix the obvious problems and know what to ask a lawyer. Privacy and consumer law changes fast; every law named here was checked on the date above, and anything marked *verify* needs checking against the official source before relying on it. Which laws apply depends on **where visitors and customers are**, not where Henry is.
 
@@ -120,7 +120,7 @@ Unknown answers are marked `[CONFIRM]` and asked of the client before gate 1.
   - Loads the page in a fresh browser and fails it if any analytics or pixel request fires before consent.
   - Clicks Reject and checks nothing fires afterward.
   - Checks the footer link reopens the choice.
-- **hju-dev and /lab:** if GA4 is loaded on them, the same rule applies, because recruiters may visit from the EU. Either add a consent banner with Consent Mode set to denied by default, or switch to a cookieless setup. Decide before /lab launches (on the Later list until then).
+- **hju-dev and /aurochs:** if GA4 is loaded on them, the same rule applies, because recruiters may visit from the EU. Either add a consent banner with Consent Mode set to denied by default, or switch to a cookieless setup. Decide before /aurochs launches (on the Later list until then).
 
 ## Step 3 · Further common mistakes the Auditor also checks
 

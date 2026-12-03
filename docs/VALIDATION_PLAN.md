@@ -64,7 +64,7 @@ Write notes within an hour of each conversation, in `docs/validation/` (git-igno
 
 ## Lawyer
 
-The questions are personal, so they live in `private/LAWYER_QUESTIONS.md`, which is git-ignored and never committed. In short, the answers decide when `pitches_enabled` can be turned on and how LinkedIn and /lab are worded.
+The questions are personal, so they live in `private/LAWYER_QUESTIONS.md`, which is git-ignored and never committed. In short, the answers decide when `pitches_enabled` can be turned on and how LinkedIn and /aurochs are worded.
 
 ---
 

@@ -66,7 +66,7 @@ Read from [aistudio.google.com/rate-limit](https://aistudio.google.com/rate-limi
 | An always-awake 0.25 CU compute uses about 182 CU-hours a month (0.25 × 730) | Arithmetic from the verified figures above | — |
 | Neon's project API returns `compute_time_seconds`, `active_time_seconds` and the consumption period | From the playbook; check against Neon's current API reference before relying on it | `docs/playbooks/neon-free-tier.md` |
 
-## Vercel (hosting /lab and its API)
+## Vercel (hosting /aurochs and its API)
 
 | Fact | Status | Source |
 | --- | --- | --- |

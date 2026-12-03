@@ -2,7 +2,7 @@
 
 **Rule:** Recon doesn't go live, and no new prompt version replaces the current one, until it passes the eval gate below. The gate is written before any results exist, so the thresholds can't be bent to fit the results. Changing a threshold later needs a dated note in this file saying why.
 
-The approval rate on /lab (F8) measures quality **after** launch, from your real decisions. These evals measure it **before** launch, on sites where the right answer is already known.
+The approval rate on /aurochs (F8) measures quality **after** launch, from your real decisions. These evals measure it **before** launch, on sites where the right answer is already known.
 
 ## 1 · The golden set (24 sites)
 
