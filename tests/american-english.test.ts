@@ -25,6 +25,11 @@ const ISE_STEMS = [
 ]
 const ALLOWED: { file: string; phrase: string; reason: string }[] = [
   { file: 'CLAUDE.md', phrase: 'résumé, not CV', reason: 'the American English rule names the word it replaces' },
+  // Contact Flow's code really names these (a table, a role file, a route, an email subject); prose says "inquiry".
+  { file: 'docs/CONTACT_FORM_STANDARD.md', phrase: '`/dashboard/enquiries`', reason: 'a route name in the reference build' },
+  { file: 'docs/playbooks/CONTACT_FLOW.md', phrase: '`enquiries`', reason: 'the database table name' },
+  { file: 'docs/playbooks/CONTACT_FLOW.md', phrase: 'enquiry-writer-role.sql', reason: 'a file name in the reference build' },
+  { file: 'docs/playbooks/CONTACT_FLOW.md', phrase: '`New enquiry (site): Name`', reason: 'the email subject the code sends' },
 ]
 
 const words = new RegExp(
