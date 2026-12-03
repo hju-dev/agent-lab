@@ -88,4 +88,6 @@ Every doc here follows one rule: **replace judgment with evidence, and assumptio
 | [0018](adr/0018-digital-home-foundation.md) | Forge builds every Digital Home on a working foundation, shaped by a mood board | Accepted |
 | [0019](adr/0019-ship-names.md) | The project is a spaceship called Aurochs: Med Bay, Recon, Airlock, Forge, Reactor | Accepted |
 | [0020](adr/0020-public-page-at-aurochs.md) | The public page moves from /lab to /aurochs; /lab redirects | Accepted |
+| [0021](adr/0021-kanban-boards.md) | Three Kanban boards (journey, work queue, Forge); the dashboard's own sign-in guards the admin | Accepted |
 | [0020](adr/0020-public-page-at-aurochs.md) | The public page moves from /lab to /aurochs; /lab redirects | Accepted |
+| [0021](adr/0021-kanban-boards.md) | Three Kanban boards (journey, work queue, Forge); the dashboard's own sign-in guards the admin | Accepted |

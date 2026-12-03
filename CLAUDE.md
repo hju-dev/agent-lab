@@ -34,8 +34,9 @@ The project is a spaceship, **Aurochs** (ADR-0019). Its parts: Med Bay, Recon, A
 
 - **Med Bay:** a plain scheduled script (no agent loop). Hourly uptime, a daily audit, findings sent to the approval queue, monthly client reports.
 - **Recon:** a real tool-using agent. Gemini function calling inside a hand-written loop.
+- **Kanban boards (ADR-0021):** the customer journey, the work queue and Forge builds. Cards are private (dashboard); /aurochs shows counts per column only.
 - **/aurochs:** a public page on hju-dev.vercel.app with live status, run replays, quality stats and /aurochs/how-it-works.
-- **Private admin ("/aurochs/admin" in the PRD):** private (Clerk, Henry only). The approval queue, quality data, leads and sites. Built as pages in Henry's existing dashboard (`hju-dev.vercel.app/dashboard`), not a separate app (ADR-0016).
+- **Private admin ("/aurochs/admin" in the PRD):** private (Henry only, `requireOwner()`). The approval queue, quality data, leads and sites. Built as pages in Henry's existing dashboard (`hju-dev.vercel.app/dashboard`), not a separate app (ADR-0016).
 
 ## Repos
 
@@ -64,7 +65,7 @@ The project is a spaceship, **Aurochs** (ADR-0019). Its parts: Med Bay, Recon, A
 - Schedule workflows at odd minutes (e.g. `17 * * * *`), never on the hour (S27). Any workflow that runs on pull requests uses `pull_request`, never `pull_request_target`.
 - Recon can't go live, and no prompt change ships, until the eval gate in `docs/EVALS.md` passes (S35).
 - `fetch_page`: http/https only, block private and local IP ranges, max 3 redirects, the lead's own domain only, obey robots.txt, and use an honest user agent that links to /aurochs. Write a test for each rule.
-- Admin routes verify the Clerk session **and** that the user id equals `ADMIN_USER_ID`, on the server.
+- Admin pages and actions call the dashboard's `requireOwner()` on the server (Google sign-in plus the `OWNER_EMAILS` lock; ADR-0021 replaced the Clerk check).
 - At most 40 Gemini calls per run, 10 leads a day and 8 steps per lead. Stop a run after 5 consecutive API errors.
 - The system never emails clients. Henry downloads reports from /aurochs/admin and sends them himself.
 - **Pitches are on hold.** Build a `pitches_enabled` setting that defaults to off. While it's off, Recon runs and Henry can approve, edit or reject drafts, but nothing can be marked "ready to send". Never switch it on or bypass it. Only Henry turns it on, after legal sign-off.

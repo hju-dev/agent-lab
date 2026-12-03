@@ -15,3 +15,8 @@ export function scoreDrop(siteId: string, dailyPerf: number[], perfRange: number
   if (!result?.flagged) return null
   return { site_id: siteId, rule: 'score_drop', detail: { before: result.before, recent: result.recent, drop: result.drop } }
 }
+
+// A finding's card title on the private work queue (ADR-0021). The site is in the card's site_id.
+export function findingTitle(f: Finding): string {
+  return f.rule === 'down_twice' ? 'Down at two checks in a row' : `PageSpeed down ${f.detail.drop ?? '?'} points (3-day median)`
+}
