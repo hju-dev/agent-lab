@@ -15,7 +15,7 @@ flowchart LR
     LW[Lead websites<br/>untrusted content]
   end
   subgraph Vercel["Vercel: hju-dev site"]
-    LAB[/lab page/]
+    LAB[/aurochs page/]
     PAPI[Public API<br/>/api/lab/state, /events]
     AAPI[Admin API<br/>/api/lab/admin/*]
   end
@@ -67,7 +67,7 @@ Status: **Planned** (in the plan, not built yet), **Built** (code and test exist
 | T-L2 | E | Model asks `fetch_page` to read an internal address such as cloud metadata at 169.254.169.254 | LLM06; ASVS: input validation, SSRF | S5: http/https only, private and link-local ranges blocked **after DNS resolution**, max 3 redirects each re-checked, lead's own domain only | Planned |
 | T-L3 | I | Emails, phone numbers or names from a lead's page are sent to Gemini's free tier, where Google may use and human-review them | LLM02 Sensitive Information Disclosure | **S25** PII scrub before every Gemini call, with a unit test | Planned (new) |
 | T-L4 | T | Model invents facts about a business ("your site takes 9 seconds to load") | LLM09 Misinformation | S8 evidence check, S35 eval gate (0 fabricated facts), Henry approves every draft | Planned |
-| T-L5 | E | Model output is treated as code or HTML somewhere (for example rendered with `innerHTML` in admin) | LLM05 Improper Output Handling; ASVS: output encoding | S34 output only goes to the queue, never executed. **Rendering:** admin and /lab must use `textContent` or escape all model text | **UNMITIGATED** (rendering rule not written yet) → proposed P3 |
+| T-L5 | E | Model output is treated as code or HTML somewhere (for example rendered with `innerHTML` in admin) | LLM05 Improper Output Handling; ASVS: output encoding | S34 output only goes to the queue, never executed. **Rendering:** admin and /aurochs must use `textContent` or escape all model text | **UNMITIGATED** (rendering rule not written yet) → proposed P3 |
 | T-L6 | D | A loop or a huge page burns the free-tier quota or runs for hours | LLM10 Unbounded Consumption | S6 caps, S11 timeouts, S12 bounded retries | Planned |
 | T-L7 | I | System prompt reveals something secret | LLM07 System Prompt Leakage | By design the prompts are public in the repo and contain no secrets or private data. Rule in CLAUDE.md | Accepted (prompts are public on purpose) |
 | T-L8 | T | A compromised npm package or skill changes agent behavior | LLM03 Supply Chain | S33 lockfile + `npm ci` + Dependabot; SkillSpector scan before any skill | Planned. See T-G2 for Actions |
@@ -75,15 +75,15 @@ Status: **Planned** (in the plan, not built yet), **Built** (code and test exist
 | T-L9 | T | Golden-set labels or fixtures are wrong or tampered with, so evals pass bad prompts | LLM04 Data and Model Poisoning (closest fit) | Labels made before runs, fixtures git-ignored but hashed in the eval report | Planned |
 | — | — | Vector store attacks | LLM08 Vector and Embedding Weaknesses | Not applicable: Aurochs has no vector store | N/A |
 
-### Public API and /lab (TB1, TB4)
+### Public API and /aurochs (TB1, TB4)
 
 | ID | STRIDE | Threat | OWASP / ASVS | Safeguard | Status |
 | --- | --- | --- | --- | --- | --- |
 | T-P1 | I | A private column (lead name, URL, draft) reaches the public API | ASVS: data protection, access control | S1 public views only, three roles + RLS, leak test | Planned |
 | T-P2 | I | Public text contains a business name, URL or email | LLM02 | S2 public_text scanner | Planned |
 | T-P3 | D | Someone floods the API to burn Neon compute or Vercel invocations | LLM10 (indirectly); ASVS: API security | Public API never touches Neon (S41); 60s CDN cache, S31 Upstash rate limit | Planned |
-| T-P4 | T | Script injection into /lab through text from the database | ASVS: output encoding | Same rendering rule as T-L5 | **UNMITIGATED** → proposed P3 |
-| T-P5 | I | /lab reveals Memory Matters' details beyond what they approved | ASVS: data protection | Per-site visibility setting, per-metric visibility | Planned |
+| T-P4 | T | Script injection into /aurochs through text from the database | ASVS: output encoding | Same rendering rule as T-L5 | **UNMITIGATED** → proposed P3 |
+| T-P5 | I | /aurochs reveals Memory Matters' details beyond what they approved | ASVS: data protection | Per-site visibility setting, per-metric visibility | Planned |
 
 ### Admin (TB6)
 

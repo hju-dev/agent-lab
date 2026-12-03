@@ -19,8 +19,8 @@ This is the document to keep open: it takes you from an empty folder to a runnin
 | Agent code | GitHub: `hju-dev/agent-lab` | Med Bay, Recon |
 | Agent runs and logs | GitHub → agent-lab → **Actions** tab | Checking runs worked |
 | Database | Neon console, the agent-lab project, `lab` schema | Everything the agents record |
-| Public page | hju-dev.vercel.app/lab | What visitors see |
-| Your desk | hju-dev.vercel.app/lab/admin | Approving work, adding leads (after phase 5) |
+| Public page | hju-dev.vercel.app/aurochs | What visitors see |
+| Your desk | hju-dev.vercel.app/aurochs/admin | Approving work, adding leads (after phase 5) |
 
 ## Part 1 · Setup, before day 1 (about half a day, plus Day 0)
 
@@ -37,7 +37,7 @@ Keep every key in a password manager, never in a note or a chat.
 - [ ] **GA4:** add a data stream for hju-dev.vercel.app, or reuse your existing property.
 - [ ] **Google Search Console:** add hju-dev.vercel.app as a URL-prefix property and verify it with the HTML tag or file method (you can't use DNS on a vercel.app address). Submit the sitemap once the site has one. Free, about 15 minutes.
 - [ ] **Google Keyword Planner (optional):** open it through a Google Ads account. If it asks for a payment card or billing details, stop and skip it; GSC and Semrush's free searches cover you.
-- [ ] **Clerk:** reuse your existing account and create an application for /lab/admin. Your user ID comes later, in phase 5.
+- [ ] **Clerk:** reuse your existing account and create an application for /aurochs/admin. Your user ID comes later, in phase 5.
 - [ ] **Immigration lawyer:** book the appointment. Questions are in `docs/VALIDATION_PLAN.md`. Pitches stay switched off until they confirm.
 
 ### 2. The repo and files
@@ -64,7 +64,7 @@ Keep every key in a password manager, never in a note or a chat.
 
 ### 5. Skills
 
-Follow `docs/SKILLS_GUIDE.md`. For day 1, you only need **SkillSpector**. Install the rest before Stage D. Archify is on hold (Nov 4, 2026): its scan couldn't complete, so phase diagrams use Mermaid until you decide, before /lab/how-it-works.
+Follow `docs/SKILLS_GUIDE.md`. For day 1, you only need **SkillSpector**. Install the rest before Stage D. Archify is on hold (Nov 4, 2026): its scan couldn't complete, so phase diagrams use Mermaid until you decide, before /aurochs/how-it-works.
 
 - [ ] Install SkillSpector (Python needed) and scan each skill before installing it: `skillspector scan <skill folder or repo> --no-llm`
 - [ ] Install a skill only if its scan has no critical or high findings.
@@ -96,7 +96,7 @@ The same routine every day of the sprint. The sprint table in the PRD says which
    - Before merging: "Review the diff like you didn't write it. Flag anything that breaks in production, then tell me what you'd delete."
 
    Prompts for specific phases (adapted from generic "act as a senior engineer" prompts, tied to this repo's rules):
-   - **Phase 4, each /lab component:** "Follow CLAUDE.md, docs/STACK.md and ADR-0013. Build [component] for /lab in React + TypeScript using the tokens in style.css. Handle the four states (loading, live, stale, error), visible keyboard focus and reduced motion. Render model and database text as text; never use dangerouslySetInnerHTML. No new dependency without asking me. It's done when the Phase 4 checks in docs/DONE_CHECKS.md that cover this component pass."
+   - **Phase 4, each /aurochs component:** "Follow CLAUDE.md, docs/STACK.md and ADR-0013. Build [component] for /aurochs in React + TypeScript using the tokens in style.css. Handle the four states (loading, live, stale, error), visible keyboard focus and reduced motion. Render model and database text as text; never use dangerouslySetInnerHTML. No new dependency without asking me. It's done when the Phase 4 checks in docs/DONE_CHECKS.md that cover this component pass."
    - **Phase 10, security pass:** "Follow CLAUDE.md. Run /security-review, then work through docs/audits/01-security.md, my security_protocol.md and every row of docs/THREAT_MODEL.md. Check for secrets in code, logs and the public snapshot; what lab_public can read; admin auth; fetch_page's SSRF rules; prompt injection; GitHub Actions permissions. List each finding with severity, file and line, evidence and fix. Don't fix anything until I've read the list. Finish with every UNMITIGATED threat-model row marked resolved or accepted by me."
    - **Client code you didn't write** (Big T's, Grass Roots, or a new client's existing site, before touching it): "Follow CLAUDE.md and docs/STACK.md. This is existing client code. Don't change anything yet. First map how it's built: framework, data flow, where secrets and the database are used. Then list problems by severity: security, broken behavior, performance (use docs/playbooks/neon-free-tier.md if it has a database and docs/playbooks/fast-app-startup.md if it has a login), and maintainability. Give file and line, evidence and the smallest fix for each. End with the three fixes you'd do first and how we'd check each one."
 
@@ -123,21 +123,21 @@ At each stage gate (after phases 4, 7 and 10), also post a LinkedIn update and a
 
 ### Every day (5–10 minutes)
 
-- **Check the daily summary** on /lab/admin. There's no digest email until you own a domain. Failure alerts still arrive by email from GitHub and Healthchecks.
-- **Open /lab/admin** if anything is waiting. For each item, approve, edit then approve, or reject with a reason. Reasons are your quality data, so always pick one.
+- **Check the daily summary** on /aurochs/admin. There's no digest email until you own a domain. Failure alerts still arrive by email from GitHub and Healthchecks.
+- **Open /aurochs/admin** if anything is waiting. For each item, approve, edit then approve, or reject with a reason. Reasons are your quality data, so always pick one.
 - **Alert emails** (a failed agent or a site down) come straight away. See the troubleshooting table below.
 
 ### Adding leads (Recon)
 
 1. Collect up to 10 websites from buyer requests and messages on Fiverr or similar platforms, using only sites the buyer shared with you. No cold email.
-2. Go to /lab/admin → **Add leads**, paste the URLs, and set the country and industry for each.
+2. Go to /aurochs/admin → **Add leads**, paste the URLs, and set the country and industry for each.
 3. Recon audits them on its next daily run, and the drafts arrive in your queue.
 4. Check each draft against the Pitching rules: does the first sentence name a real problem on **their** site? If it opens with you, edit or reject it with the reason "not problem-first".
 5. While pitches are on hold, you can still approve and edit the drafts. That trains the quality numbers. Once the lawyer confirms, turn on `pitches_enabled` in admin settings. Send proposals and replies yourself inside the platform; no cold email (ADR-0012).
 
 ### Following up (once pitches are switched on)
 
-1. When you send a pitch, mark it sent with the date in /lab/admin.
+1. When you send a pitch, mark it sent with the date in /aurochs/admin.
 2. About a week later, if there's no reply, Recon re-checks the site and drafts a follow-up with something new: a fresh finding, a fix they can make themselves, or a short example. It never says "just following up". You send it as a message inside the platform, never by email.
 3. Review it like any draft. At most 2 follow-ups per business; none after a reply or an opt-out.
 
@@ -153,7 +153,7 @@ Until the lawyer confirms your status, the middle one means business conversatio
 
 ### Every Friday (5 minutes): find the constraint
 
-- [ ] Open the pipeline view on /lab/admin. Which stage is slowest (fewest moving on, or longest wait)? That's the constraint.
+- [ ] Open the pipeline view on /aurochs/admin. Which stage is slowest (fewest moving on, or longest wait)? That's the constraint.
 - [ ] Pick one change for next week from the "Where it stalls" table in the PRD. Don't track hours for the business; track whether the constraint moves.
 
 ### Building a demo site (Forge, after Stage D)
@@ -179,7 +179,7 @@ No command and no gates. Write your own brief, build in Claude Code sessions as 
 - [ ] Pipeline: has the constraint moved since last month? If the same stage has been slowest for 4+ weeks, revisit its offer sheet in `docs/OFFERS.md`
 - [ ] Queue: nothing older than 14 days
 - [ ] Dependabot: merge the safe updates
-- [ ] GA4: /lab visits, replay plays and Get in touch clicks
+- [ ] GA4: /aurochs visits, replay plays and Get in touch clicks
 - [ ] Search Console: hju-dev's top search terms and any indexing errors. Export the Performance report to `private/` if Forge needs it
 - [ ] Make at least one commit or manual run, so GitHub doesn't pause the schedules
 - [ ] Re-check any row in `docs/SOURCES.md` older than 60 days
@@ -191,12 +191,12 @@ No command and no gates. Write your own brief, build in Claude Code sessions as 
 | --- | --- | --- |
 | Heartbeat email: "no ping" | GitHub paused the schedule, or a run is failing | GitHub → Actions. Re-enable the workflow, or open the failed run's log |
 | Alert: an agent failed twice | A key expired, or an API limit was reached | Open the run log. If it mentions a key or quota, check that provider's dashboard |
-| /lab shows "reconnecting" | The API or database is down | Check Vercel and Neon status. The page keeps showing the last good data meanwhile |
+| /aurochs shows "reconnecting" | The API or database is down | Check Vercel and Neon status. The page keeps showing the last good data meanwhile |
 | Queue stuck at 20 | You haven't reviewed for a while | Clear the queue. Agents resume on their own |
 | Claude Code says the usage limit was reached | Your Pro window is used up | Stop and resume after the reset. Don't buy credits |
 | Claude Code is billing the API | `ANTHROPIC_API_KEY` is set | Remove it from your shell profile and restart the terminal |
 | A key was committed or pasted somewhere | Mistake | Make a new key, delete the old one, update the secret. Then tell Claude Code to check the Git history |
 | Email: "Neon usage check" failed | The month's projected compute is over 70% | Something is keeping the database awake. Ask Claude Code to run the audit in `docs/playbooks/neon-free-tier.md` (read only first). Don't deploy if the database is already locked out |
-| Errors saying "exceeded the quota" (402) | Neon's monthly compute ran out | Every query fails until the 1st (00:00 UTC). /lab keeps showing the last snapshot. Either upgrade the Neon plan or wait; then find the wake source with the playbook |
+| Errors saying "exceeded the quota" (402) | Neon's monthly compute ran out | Every query fails until the 1st (00:00 UTC). /aurochs keeps showing the last snapshot. Either upgrade the Neon plan or wait; then find the wake source with the playbook |
 | An eval or CI check fails | A change made something worse, or a test is wrong | Read which check failed in the PR. Never lower a threshold just to pass; see `docs/EVALS.md` |
 | You don't understand what something does | Normal | Look in the build journal's glossary. Still unclear? Ask Claude Code to explain that file for a beginner |

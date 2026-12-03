@@ -7,7 +7,7 @@ A phase is done when its commands pass, not when it "looks done". Each check bel
 | Tool | What it checks | Runs |
 | --- | --- | --- |
 | **Vitest** | Unit and integration tests: rules, caps, scanners, leak test, eval metrics | `npx vitest run` |
-| **Playwright** (`@playwright/test`) | The real /lab page in a real browser: renders, keyboard, states, no private text | `npx playwright test` |
+| **Playwright** (`@playwright/test`) | The real /aurochs page in a real browser: renders, keyboard, states, no private text | `npx playwright test` |
 | **axe-core** (`@axe-core/playwright`) | Automated accessibility rules inside the Playwright tests | Part of Playwright |
 | **Lighthouse CI** (`@lhci/cli`) | Performance, accessibility, best practices, SEO on the preview URL | `npx lhci autorun` |
 | **psql** | Database permissions, run as each role against the dev branch | `psql "$URL" -c ...` |
@@ -47,8 +47,8 @@ npx vitest run tests/db/roles.test.ts
 - **Neon stays asleep:** with the API under steady requests for 30 minutes (one a minute), Neon's `compute_last_active_at` doesn't change (S41).
 - Rate limit: a test sends 100 requests and expects at least one `429` (S31).
 
-### Phase 4 · /lab v1
-- **Build check (ADR-0013):** `npm run build` in `lab/` succeeds; on the Vercel preview, `/lab` loads the React app, and the existing pages and `/api` functions still respond. `tsc --noEmit` passes for `lab/`.
+### Phase 4 · /aurochs v1
+- **Build check (ADR-0013):** `npm run build` in `lab/` succeeds; on the Vercel preview, `/aurochs` loads the React app, and the existing pages and `/api` functions still respond. `tsc --noEmit` passes for `lab/`.
 - `vitest` + React Testing Library: each of the four states renders from a mocked snapshot; model and database text renders as text (no `dangerouslySetInnerHTML` anywhere, checked by a lint rule or grep in CI).
 - **Playwright**, at widths 360, 768 and 1280:
   - the page loads and the stats strip shows a number
@@ -58,8 +58,8 @@ npx vitest run tests/db/roles.test.ts
   - page text contains no string from the seeded private data
 - **axe-core** inside the same tests: zero violations at `serious` or `critical` impact.
 - **Lighthouse CI** on the preview URL, 3 runs, median scores: accessibility ≥ 0.95, best practices ≥ 0.9, SEO ≥ 0.9, performance ≥ 0.85. Performance uses the median because single scores vary (SP2).
-- `vitest`: a snapshot containing `<script>` renders as text, not HTML (P3, closed for /lab by React's escaping).
-- **Manual:** a non-technical friend explains what /lab is after 60 seconds.
+- `vitest`: a snapshot containing `<script>` renders as text, not HTML (P3, closed for /aurochs by React's escaping).
+- **Manual:** a non-technical friend explains what /aurochs is after 60 seconds.
 
 ### Phase 5 · Admin and approvals
 - `vitest tests/admin-auth.test.ts`: every admin route returns `401` with no session and `403` with a valid Clerk session whose user id isn't `ADMIN_USER_ID` (S29).
@@ -96,13 +96,13 @@ npx vitest run tests/db/roles.test.ts
 - Phase 13: each direction's DESIGN.md names a hero layout from the PRD menu and a wireframe from `hero-wireframes.md` with a reason and its phone order (checked at 375 px), and a demo's directions use at least two different layouts. The Auditor's report covers the hero at 375, 768 and 1280 px, text contrast of at least 4.5:1 over images, and the page's largest element (LCP). Each DESIGN.md also has a palette from `docs/playbooks/accent-palettes.md` (or one built with its recipe) and a scripted contrast table; axe-core's color-contrast rule passes on the built demo.
 - Phase 13: a test app with a login passes the fast-startup checks in `docs/playbooks/fast-app-startup.md` (Slow 4G waterfall of at most 2 sequential requests before content, instant repeat open, sign-out after server revocation).
 - Phase 13: a test client build with a database and `export const revalidate = 300` on a public page fails the Auditor's Neon audit as a High wake source.
-- Phase 14: Playwright check that the Forge station on /lab shows no business name.
+- Phase 14: Playwright check that the Forge station on /aurochs shows no business name.
 
 ## Remaining manual checks (can't be automated)
 
 1. The 60-second test with a non-technical person (Phase 4).
 2. Reading the Actions logs at each stage gate for anything private (backs up the automated log test).
-3. A keyboard-only and screen-reader pass of /lab (axe catches only part of it).
+3. A keyboard-only and screen-reader pass of /aurochs (axe catches only part of it).
 4. Alert emails actually arriving (SP6, then once a month).
 5. The client report reaching Memory Matters (Phase 9).
 6. Your "In my own words" entry, and Claude Code checking it.

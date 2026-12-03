@@ -47,4 +47,22 @@ insert into lab.events (id, agent_id, run_id, kind) values ('gh-1-1:1', 'site-do
     expect(asAgent('select 1 from lab.events limit 1;').err).toMatch(/permission denied/)
     expect(asAgent("update lab.sites set name = 'x';").err).toMatch(/permission denied/)
   })
+
+  // ADR-0021: a finding becomes a card in the work queue's first column, and that's all an agent may do.
+  test('adds a work queue card for a finding, once, and nothing else on the boards', () => {
+    const card = `insert into lab.board_cards (id, board, stage, title, site_id, source) values ('gh-1-1:finding:down_twice:test-site', 'work', 'new', 'Down at two checks in a row', 'test-site', 'med-bay') on conflict do nothing;`
+    const r = asAgent(`${card}\n${card}`)
+    expect(r.ok, r.err).toBe(true)
+    expect(r.out.match(/INSERT 0 \d/g)).toEqual(['INSERT 0 1', 'INSERT 0 1', 'INSERT 0 0'])
+  })
+
+  test.each([
+    ['a card past the first column', `insert into lab.board_cards (id, board, stage, title, source) values ('x', 'work', 'approved', 't', 'med-bay');`],
+    ['a Forge card', `insert into lab.board_cards (id, board, stage, title, source) values ('x', 'forge', 'brief', 't', 'med-bay');`],
+    ['a card that claims to be Henry\'s', `insert into lab.board_cards (id, board, stage, title, source) values ('x', 'work', 'new', 't', 'henry');`],
+    ['moving a card', `update lab.board_cards set stage = 'approved';`],
+    ['reading the cards', `select title from lab.board_cards;`],
+  ])('is refused %s', (_, sql) => {
+    expect(asAgent(sql).ok).toBe(false)
+  })
 })

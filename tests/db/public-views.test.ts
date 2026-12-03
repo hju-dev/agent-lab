@@ -26,7 +26,7 @@ ${sql}
 rollback;`
   const r = spawnSync('psql', [url!, '-X', '-t', '-A', '-F', '|', '-v', 'ON_ERROR_STOP=1'], { input: script, encoding: 'utf8' })
   if (r.error) throw new Error(`Couldn't start psql: ${r.error.message}`)
-  return { ok: r.status === 0, lines: r.stdout.split(/\r?\n/).filter((l) => l && !/^(BEGIN|INSERT|SET|ROLLBACK)/.test(l)), err: r.stderr }
+  return { ok: r.status === 0, lines: r.stdout.split(/\r?\n/).filter((l) => l && !/^(BEGIN|INSERT|SET|RESET|ROLLBACK)/.test(l)), err: r.stderr }
 }
 
 describe.skipIf(!url)('public views for the site board (Phase 4 v2)', () => {
@@ -53,5 +53,19 @@ describe.skipIf(!url)('public views for the site board (Phase 4 v2)', () => {
     const r = asPublic('select name from lab.sites;')
     expect(r.ok).toBe(false)
     expect(r.err).toMatch(/permission denied/)
+  })
+
+  // ADR-0021: the boards show counts per column only.
+  test('the boards view gives counts per column, and the cards table stays closed', () => {
+    const seed = `reset role;
+insert into lab.board_cards (id, board, stage, title, site_id) values
+  ('c1', 'journey', 'lead', 'Seeded Private Bakery wants a site', 'private-one'),
+  ('c2', 'journey', 'lead', 'Another lead', null),
+  ('c3', 'forge', 'gate_brief', 'Brief for Seeded Private Bakery', 'private-one');
+set local role lab_public;`
+    const r = asPublic(`${seed}\nselect board, stage, cards from lab.public_board order by board, stage;`)
+    expect(r.ok, r.err).toBe(true)
+    expect(r.lines).toEqual(['forge|gate_brief|1', 'journey|lead|2'])
+    expect(asPublic(`${seed}\nselect title from lab.board_cards;`).err).toMatch(/permission denied/)
   })
 })

@@ -4,7 +4,7 @@ import { type PublicState, TICKER_LENGTH } from '../../lib/snapshot.ts'
 import { neon } from '@neondatabase/serverless'
 import { z } from 'zod'
 import { QUOTA_MESSAGE, fetchWithTimeout, isQuotaError } from '../../lib/reliability.ts'
-import type { Finding } from './findings.ts'
+import { type Finding, findingTitle } from './findings.ts'
 
 const baseEnv = {
   DATABASE_URL_AGENT: z.url({ message: 'DATABASE_URL_AGENT must be the lab_agent connection string' }),
@@ -48,6 +48,14 @@ export function connect(config: BaseConfig) {
         insert into lab.events (id, agent_id, run_id, kind, public_text, private_payload)
         values (${`${runId}:finding:${f.rule}:${f.site_id}`}, 'site-doctor', ${runId}, 'finding', null, ${JSON.stringify(f)})
         on conflict do nothing`,
+    ).concat(
+      // Each finding also lands in the work queue's first column (ADR-0021). The title stays private.
+      findings.map(
+        (f) => agentDb`
+          insert into lab.board_cards (id, board, stage, title, site_id, source)
+          values (${`${runId}:finding:${f.rule}:${f.site_id}`}, 'work', 'new', ${findingTitle(f)}, ${f.site_id}, 'med-bay')
+          on conflict do nothing`,
+      ),
     )
 
   return {
@@ -58,13 +66,14 @@ export function connect(config: BaseConfig) {
     // Read as lab_public, from the public views only (S1, ADR-0011). Each query wakes nothing new:
     // the database is already awake from this run's save.
     loadPublicState: async (): Promise<PublicState> => {
-      const [agents, sites, stats, events] = await Promise.all([
+      const [agents, sites, stats, events, boards] = await Promise.all([
         publicDb`select * from lab.public_state order by agent_id`,
         publicDb`select * from lab.public_sites order by name`,
         publicDb`select * from lab.public_stats`,
         publicDb`select * from lab.public_events limit ${TICKER_LENGTH}`,
+        publicDb`select * from lab.public_board`,
       ])
-      return { agents, sites, stats: stats[0] ?? null, events } as PublicState
+      return { agents, sites, stats: stats[0] ?? null, events, boards } as PublicState
     },
     publishSnapshot: async (json: string) => {
       const res = await fetchWithTimeout(config.UPSTASH_REDIS_REST_URL, {

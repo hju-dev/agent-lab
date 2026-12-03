@@ -22,6 +22,11 @@ const poisoned = {
     },
   ],
   stats: { runs_this_week: '28', sites_monitored: 5n, uptime_30d: '99.8', private_payload: { business: 'Seeded Private Bakery' } },
+  boards: [
+    { board: 'journey', stage: 'lead', cards: 2n, title: 'Seeded Private Bakery wants a site', site_id: 'private-lead.example' },
+    { board: 'work', stage: 'ready_to_send', cards: 1 },
+    { board: 'owner@private-lead.example', stage: 'lead', cards: 9 },
+  ],
   events: Array.from({ length: 15 }, (_, i) => ({
     id: `run-${i}:1`, run_id: `run-${i}`, agent_id: 'site-doctor', kind: 'uptime', created_at: '2026-11-11T07:00:00Z',
     public_text: 'Checked 5 sites: all up', private_payload: { site: 'Seeded Private Bakery' },
@@ -42,4 +47,13 @@ test('numbers arrive as plain JSON numbers, and the ticker is capped', () => {
 test('a state with only agents still builds (empty board, no stats)', () => {
   const snap = buildSnapshot({ agents: [] }, new Date())
   expect(snap).toMatchObject({ agents: [], sites: [], stats: null, events: [] })
+})
+
+test('boards carry counts per known column only (ADR-0021)', () => {
+  const snap = buildSnapshot(poisoned, new Date())
+  expect(snap.boards.map((b) => b.board)).toEqual(['journey', 'work', 'forge'])
+  expect(snap.boards[0].columns).toEqual([
+    { stage: 'lead', cards: 2 }, { stage: 'proposal', cards: 0 }, { stage: 'client', cards: 0 }, { stage: 'life_support', cards: 0 },
+  ])
+  expect(JSON.stringify(snap.boards)).not.toMatch(/ready_to_send|title|site_id/)
 })
