@@ -5,7 +5,7 @@
 **Origin:** written on October 28, 2026 after this failure took down a production site (case study at the end).
 
 
-> **Copied into agent-lab on October 28, 2026** from Henry's own playbook (kept in a private client repo). The case study is anonymized for this public repo. Free-plan figures here were Henry's at the time of writing; `docs/SOURCES.md` holds the verified ones. Agent Lab applies this playbook in ADR-0011; Studio's Builder and Auditor apply it to any client build with a database.
+> **Copied into agent-lab on October 28, 2026** from Henry's own playbook (kept in a private client repo). The case study is anonymized for this public repo. Free-plan figures here were Henry's at the time of writing; `docs/SOURCES.md` holds the verified ones. Aurochs applies this playbook in ADR-0011; Forge's Builder and Auditor apply it to any client build with a database.
 ---
 
 ## 1. How the Free plan fails
@@ -115,7 +115,7 @@ List every cron, queue worker, poller and `LISTEN` loop with its interval. A job
 Find health or status endpoints and check whether they query the database. Ask the developer which URLs their uptime monitors (UptimeRobot, Better Stack, Pingdom, Sentry, Vercel) check, and how often. **A monitor hitting a database-backed URL every 1 to 5 minutes, or a page whose cache expires that often, keeps the database awake by itself.**
 
 **J. Non-production traffic on the production branch**
-Check environment files and hosting settings for preview deployments, staging sites, local development, test suites, CI and database tools (pgAdmin, TablePlus, Drizzle Studio, Prisma Studio) pointing at the production branch's connection string. A dev server left running, or a GUI client left connected, keeps it awake.
+Check environment files and hosting settings for preview deployments, staging sites, local development, test suites, CI and database tools (pgAdmin, TablePlus, Drizzle Forge, Prisma Forge) pointing at the production branch's connection string. A dev server left running, or a GUI client left connected, keeps it awake.
 
 **K. Neon features that prevent suspend**
 Logical replication with active subscribers and read replicas keep computes running. Check `enable_logical_replication` and the computes list.

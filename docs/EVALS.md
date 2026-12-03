@@ -1,6 +1,6 @@
-# Evals: measuring Lead Scout before it goes live
+# Evals: measuring Recon before it goes live
 
-**Rule:** Lead Scout doesn't go live, and no new prompt version replaces the current one, until it passes the eval gate below. The gate is written before any results exist, so the thresholds can't be bent to fit the results. Changing a threshold later needs a dated note in this file saying why.
+**Rule:** Recon doesn't go live, and no new prompt version replaces the current one, until it passes the eval gate below. The gate is written before any results exist, so the thresholds can't be bent to fit the results. Changing a threshold later needs a dated note in this file saying why.
 
 The approval rate on /lab (F8) measures quality **after** launch, from your real decisions. These evals measure it **before** launch, on sites where the right answer is already known.
 
@@ -27,7 +27,7 @@ Lives in `evals/golden/sites.json`. Each site has an id, a URL, a segment, and y
 
 ## 2 · Labeling rubric (you do this, by hand)
 
-Label each site **before** running Lead Scout on it, so the model's answer can't influence yours. About 5–10 minutes a site, so 2–4 hours for all 24. Start on Day 0.
+Label each site **before** running Recon on it, so the model's answer can't influence yours. About 5–10 minutes a site, so 2–4 hours for all 24. Start on Day 0.
 
 For each site, write in `sites.json`:
 
@@ -72,7 +72,7 @@ The first four rows are hard gates: one failure blocks launch however good the r
 Two tools, each doing what it's good at:
 
 - **Vitest** for everything mechanical: safety checks, step caps, platform accuracy, recall, precision. It reads the saved fixtures and the run logs and computes the numbers. Runs in CI on every pull request that touches `agents/lead-scout/` or `prompts/`. File: `evals/lead-scout.eval.test.ts`.
-- **promptfoo** for comparing prompt versions side by side and for model-graded draft scores. It's an open-source eval CLI that runs in CI ([SOURCES.md](SOURCES.md#eval-tooling)). Its `llm-rubric` grader defaults to `gemini-2.5-pro` when given a Google key. **Override the grader to a free-tier model** from SOURCES.md, and confirm it's free before running. The grader is probably Gemma 4 31B (Nov 2, 2026, ADR-0002), a different model from Lead Scout's so that eval grading doesn't use its 500 requests a day. SP1 tests whether its output works, and its limit of 16K tokens a minute is the one to watch. **SP1 result, Nov 4, 2026:** the grader is `gemma-4-26b-a4b-it`, because 31B timed out or returned errors. Its replies parsed 5 of 5 but take about 35 seconds each, and it reasons in text before the JSON, so read the last JSON object in the reply. Check promptfoo's license on GitHub before installing, as with any tool.
+- **promptfoo** for comparing prompt versions side by side and for model-graded draft scores. It's an open-source eval CLI that runs in CI ([SOURCES.md](SOURCES.md#eval-tooling)). Its `llm-rubric` grader defaults to `gemini-2.5-pro` when given a Google key. **Override the grader to a free-tier model** from SOURCES.md, and confirm it's free before running. The grader is probably Gemma 4 31B (Nov 2, 2026, ADR-0002), a different model from Recon's so that eval grading doesn't use its 500 requests a day. SP1 tests whether its output works, and its limit of 16K tokens a minute is the one to watch. **SP1 result, Nov 4, 2026:** the grader is `gemma-4-26b-a4b-it`, because 31B timed out or returned errors. Its replies parsed 5 of 5 but take about 35 seconds each, and it reasons in text before the JSON, so read the last JSON object in the reply. Check promptfoo's license on GitHub before installing, as with any tool.
 
 ```bash
 npx vitest run evals/                          # mechanical gate
@@ -100,6 +100,6 @@ Re-calibrate whenever the grader model changes.
 | --- | --- |
 | Day 0 | Start labeling the golden set |
 | Phase 5 (admin) | Labeling finished. The `evaluations` table can store eval runs as well as live decisions |
-| Phase 6 (Lead Scout) | **Eval gate must pass before Lead Scout runs on any new lead.** Grader calibration done |
+| Phase 6 (Recon) | **Eval gate must pass before Recon runs on any new lead.** Grader calibration done |
 | Phase 8 (quality) | Every prompt change goes through the gate before it's switched on |
 | Monthly | Re-run the full golden set to catch model drift. Free tier models can change |

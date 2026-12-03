@@ -1,4 +1,4 @@
-# Roles matrix: what employers ask for vs what Agent Lab proves
+# Roles matrix: what employers ask for vs what Aurochs proves
 
 **Question this answers:** does each feature earn its place by proving something a real employer asks for? If no posting asks for it, it's justified by the freelance goal or it's cut or moved down.
 
@@ -23,7 +23,7 @@
 
 ## Requirement → feature → gap
 
-Each row is one requirement, quoted exactly. **Proven by** names the feature or practice that produces evidence for it. **Gap** is what Agent Lab can't prove.
+Each row is one requirement, quoted exactly. **Proven by** names the feature or practice that produces evidence for it. **Gap** is what Aurochs can't prove.
 
 | Requirement (verbatim) | Posting | Proven by | Gap |
 | --- | --- | --- | --- |
@@ -34,18 +34,18 @@ Each row is one requirement, quoted exactly. **Proven by** names the feature or 
 | "Skilled in using Linux/Unix operating systems and the command line." | J1 | GitHub Actions runners, scripts run with `tsx`, `psql` | Light |
 | "Experienced working with GitHub Issues and Discussions." | J1 | Public repo, phase issues, PR per phase | None if issues are actually used. **Use them** |
 | "Experience or Knowledge with command line *nix tools, e.g. ssh, scp, bash, curl, vim, python terminal, ping, tcpdump, etc." | J3 | `curl` checks in DONE_CHECKS, bash in workflows | ssh, tcpdump not used |
-| "Familiarity with common issue management practices and tools, e.g. service desks, SLAs, on call rotation, escalation paths, sprint, kanban, etc" | J3 | Site Doctor alerts, approval queue with expiry, sprint table | No formal SLA. The client report (F11) is the closest |
+| "Familiarity with common issue management practices and tools, e.g. service desks, SLAs, on call rotation, escalation paths, sprint, kanban, etc" | J3 | Med Bay alerts, approval queue with expiry, sprint table | No formal SLA. The client report (F11) is the closest |
 | "Systematic troubleshooting and problem-solving approach, coupled with a strong sense of ownership and drive." | J3 | Build journal "What broke and how we fixed it", run replay (F9) | None |
 | "Bachelor's degree in computer science or comparable" | J3, J9, J10 | — | Degree. Can't be built |
 | "Comfortable designing and building RESTful APIs" | J4 | `/api/lab/state`, `/api/lab/events`, caching, rate limits | None |
 | "Experience working on non-trivial business logic or algorithms (e.g., decision flows, scoring rules, optimization logic)." | J4 | 3-day median and sustained-drop rule (S7), evidence check (S8), eval metrics | None |
 | "Good instincts around performance: understanding query behavior, avoiding obvious pitfalls, and using caching when it counts." | J4 | 30s CDN cache, Neon compute spike SP4, Lighthouse CI | None |
 | "Strong proficiency in React and Material UI." | J4 | /lab is built in React + TypeScript (ADR-0013, decided Nov 1) | Material UI |
-| "Ability to design and implement AI agents with tool use, API integrations, structured outputs, memory, state management, and database interaction" | J5 | Lead Scout (F2): hand-written loop, tool allowlist, zod-validated arguments, `run_steps` | Long-term memory. Out of scope |
+| "Ability to design and implement AI agents with tool use, API integrations, structured outputs, memory, state management, and database interaction" | J5 | Recon (F2): hand-written loop, tool allowlist, zod-validated arguments, `run_steps` | Long-term memory. Out of scope |
 | "Knowledge of AI agent evaluation, including testing, debugging, and improving agent performance" | J5 | Golden set and eval gate (EVALS.md), prompt versions, quality tracking (F8), replay (F9) | None, once the eval gate runs |
-| "Experience designing and implementing prompt chains, role-based prompts, feedback loops, and iterative prompt refinement" | J5 | Prompt versions with before/after numbers (phase 8); Studio's five roles | None |
-| "Understanding of multi-agent system design, including orchestration, routing, state coordination, and multi-agent architectures" | J5 | Studio: five subagents with three gates | Studio is coordinated by Claude Code, not Henry's own code. Say so honestly |
-| "Experience with RAG-based agent systems, including single-agent and multi-agent RAG implementations" | J5 | Henry's existing RAG chatbot (not Agent Lab) | Agentic RAG |
+| "Experience designing and implementing prompt chains, role-based prompts, feedback loops, and iterative prompt refinement" | J5 | Prompt versions with before/after numbers (phase 8); Forge's five roles | None |
+| "Understanding of multi-agent system design, including orchestration, routing, state coordination, and multi-agent architectures" | J5 | Forge: five subagents with three gates | Forge is coordinated by Claude Code, not Henry's own code. Say so honestly |
+| "Experience with RAG-based agent systems, including single-agent and multi-agent RAG implementations" | J5 | Henry's existing RAG chatbot (not Aurochs) | Agentic RAG |
 | "Proven technical expertise with 5+ years of experience in the relevant field" | J5 | — | Years |
 | "Ability to explain complex Agentic AI concepts clearly through instruction, demos, and learner support" | J5 | /lab/how-it-works, replay, build journal, devlog posts, Henry's teaching job | None. Strongest match in the set |
 | "Working knowledge of SQL" / "Experience investigating issues using data and database queries" | J6 | Admin quality queries, run_steps investigation | None |
@@ -58,7 +58,7 @@ Each row is one requirement, quoted exactly. **Proven by** names the feature or 
 | "Open tickets on GitHub if issues cannot be resolved directly" | J7 | GitHub Issues per phase | Use them |
 | "Able to understand and work with APIs, integrations, and system architecture at a working level" | J8 | Six external APIs, C4 diagrams, ADRs | None |
 | "Strong communication skills in Thai and English, since you'll be working with local enterprise clients" | J8 | — | **Thai.** Can't be built in a sprint |
-| "Bonus: exposure to LLMs / generative AI, enterprise software sales cycles, or solution consulting" | J8 | Lead Scout, Studio audits | Enterprise sales |
+| "Bonus: exposure to LLMs / generative AI, enterprise software sales cycles, or solution consulting" | J8 | Recon, Forge audits | Enterprise sales |
 | "Practical experience with API integrations/data transfers, with strong proficiency in SQL and Excel." | J9 | APIs and SQL as above | Excel |
 | "4-6+ years of hands-on experience in technical account management, solutions engineering, or similar roles in technology or travel industries." | J9 | — | Years |
 | "Working knowledge of Linux, Docker, Git, CI/CD pipelines, cloud platforms such as AWS/GCP/Azure, and networking fundamentals." | J10 | Git, CI/CD (Actions, Lighthouse CI), Vercel | Docker, AWS |
@@ -70,9 +70,9 @@ Each row is one requirement, quoted exactly. **Proven by** names the feature or 
 
 **Proven strongly (asked for by 3 or more postings):** SQL and Postgres; APIs and integrations; debugging from logs; clear written explanation; CI/CD. Agent tool use and agent evaluation match J5 almost line for line, and J8 and J10 partly.
 
-**Gaps Agent Lab can't close:** years of experience (J2, J5, J6, J9, J10), a degree (J3, J9, J10), Thai (J8), Docker and AWS (J10), deep Postgres internals (J2). These need other answers: paid freelance work for years of experience, and Thai study if Bangkok roles stay the target. That's outside this project.
+**Gaps Aurochs can't close:** years of experience (J2, J5, J6, J9, J10), a degree (J3, J9, J10), Thai (J8), Docker and AWS (J10), deep Postgres internals (J2). These need other answers: paid freelance work for years of experience, and Thai study if Bangkok roles stay the target. That's outside this project.
 
-**Nothing in these 10 postings asks for:** the WebGL orientation, the Showpieces, or Studio's design gates. Studio is still justified by the freelance goal (it builds client demos), not by the job goal.
+**Nothing in these 10 postings asks for:** the WebGL orientation, the Showpieces, or Forge's design gates. Forge is still justified by the freelance goal (it builds client demos), not by the job goal.
 
 ## Re-ranked features (no features added or removed)
 
@@ -80,18 +80,18 @@ Order of build priority when time runs short. The sprint order stays the same wh
 
 | Rank | Feature | Evidence it earns its place |
 | --- | --- | --- |
-| 1 | F2 Lead Scout + eval gate | J5 (near 1:1), J8, J10 |
+| 1 | F2 Recon + eval gate | J5 (near 1:1), J8, J10 |
 | 2 | F4 Activity log / `run_steps` + F9 Run replay | J3, J6, J10 (logs, traces, reproducing issues) |
 | 3 | Schema, roles, RLS, migrations (phase 1) | J1, J2, J6, J9 |
 | 4 | Public API (phase 3) | J4, J8, J9 |
 | 5 | F8 Quality tracking | J5 (agent evaluation), J4 (scoring rules) |
-| 6 | F1 Site Doctor + F10 Alerts | J3 (incident response, SLAs) |
+| 6 | F1 Med Bay + F10 Alerts | J3 (incident response, SLAs) |
 | 7 | F3 Approval queue | J5 (feedback loops); also the safety story |
 | 8 | F12 Explainer, /lab/how-it-works | J5 (explain clearly), J7 (blog posts) |
 | 9 | F6 Lab floor, F7 Ticker | Presentation layer; no posting asks for it directly |
 | 10 | F11 Monthly client report | Freelance goal; J3's SLA practice loosely |
 | 11 | F5 Orientation animation | No posting asks for it. **First thing to cut if the sprint slips** |
-| 12 | Studio and Showpieces (phases 11–14, Stage E) | Freelance goal only |
+| 12 | Forge and Showpieces (phases 11–14, Stage E) | Freelance goal only |
 
 **Plan change from this:** F5 (orientation) moves from "must-do in phase 7" to "do only if phase 7 has time left after replay". Replay stays. This is a re-rank, not a cut.
 
@@ -99,11 +99,11 @@ Order of build priority when time runs short. The sprint order stays the same wh
 
 The job-search session settled Henry's targets: **(1) SDR at a software or AI company, (2) associate solutions or integration engineer, (3) junior front-end developer.** He does not want help-desk work, and product support engineer is optional. Six of the ten postings above are support roles, so the matrix leans the wrong way. Read it like this:
 
-| Target role | What Agent Lab proves | Gap Agent Lab won't close |
+| Target role | What Aurochs proves | Gap Aurochs won't close |
 | --- | --- | --- |
-| SDR (software/AI) | Lead Scout's research before outreach, problem-first messages, follow-ups that add something new, and the pipeline/constraint view | Sales basics: an outreach sequence and a discovery call. Practice those outside the Lab |
+| SDR (software/AI) | Recon's research before outreach, problem-first messages, follow-ups that add something new, and the pipeline/constraint view | Sales basics: an outreach sequence and a discovery call. Practice those outside the Lab |
 | Solutions / integration engineer | APIs, integrations, function calling, evals, architecture docs and ADRs, explaining to non-technical people (J5, J8, J9) | Years of experience; Thai for Bangkok-local roles (J8) |
-| Junior front-end | Accessible, tested UI (Playwright, axe, Lighthouse CI), and Studio's Next.js demos later | None for React any more: /lab is built in React (ADR-0013), alongside Raeng and the client Next.js sites |
+| Junior front-end | Accessible, tested UI (Playwright, axe, Lighthouse CI), and Forge's Next.js demos later | None for React any more: /lab is built in React (ADR-0013), alongside Raeng and the client Next.js sites |
 
 The top skill gap from the job search, team engineering habits (tests, PRs, CI), is something the Lab can prove right away. It's why every phase now goes through a PR with a written description.
 

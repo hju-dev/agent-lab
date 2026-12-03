@@ -1,5 +1,5 @@
 {
-  "_about": "Henry's approved website palettes for Studio (docs/playbooks/accent-palettes.md is the source of truth; keep both in step). Roles: base_1 about 60% of the page, base_2 about 30%, accent about 10% (main call to action plus at most one or two highlights). contrast holds WCAG ratios; text needs 4.5, large text and buttons 3.",
+  "_about": "Henry's approved website palettes for Forge (docs/playbooks/accent-palettes.md is the source of truth; keep both in step). Roles: base_1 about 60% of the page, base_2 about 30%, accent about 10% (main call to action plus at most one or two highlights). contrast holds WCAG ratios; text needs 4.5, large text and buttons 3.",
   "updated": "2026-11-19",
   "palettes": [
     {

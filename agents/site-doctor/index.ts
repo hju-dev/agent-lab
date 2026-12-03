@@ -1,4 +1,4 @@
-// Site Doctor's hourly uptime check (PRD F1). Run locally: node --env-file=.env agents/site-doctor/index.ts
+// Med Bay's hourly uptime check (PRD F1). Run locally: node --env-file=.env agents/site-doctor/index.ts
 // Actions logs are public, so this prints the run id and counts only (S3).
 import { runSiteDoctor } from './run.ts'
 import { connect, finish, loadConfig } from './services.ts'

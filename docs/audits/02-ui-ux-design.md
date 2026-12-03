@@ -1,6 +1,6 @@
 # UI/UX & Design Audit
 
-> Henry's audit prompt 2 of 7. Used by the Studio Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
+> Henry's audit prompt 2 of 7. Used by the Forge Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
 
 Act as a seasoned senior product/graphic designer conducting a visual and UX audit of my website/app. Be blunt — I'd rather hear what's wrong than have it softened.
 

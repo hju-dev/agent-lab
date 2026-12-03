@@ -1,4 +1,4 @@
-# Site Doctor's daily audit (PRD F1, Phase 2): SSL days left, PageSpeed scores and broken homepage links.
+# Med Bay's daily audit (PRD F1, Phase 2): SSL days left, PageSpeed scores and broken homepage links.
 # Logs are public: the script prints the run id and counts only (S3).
 # Skipped until the repository variable SITE_DOCTOR_ENABLED is true, like the hourly check.
 name: site-audit

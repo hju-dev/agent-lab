@@ -1,4 +1,4 @@
-# Agent Lab — PRD & Build Plan
+# Aurochs — PRD & Build Plan
 
 Oct 15, 2026 · @Henry
 
@@ -8,21 +8,23 @@ Setting up and using it, step by step: `docs/OPERATOR_MANUAL.md`.
 
 ## Overview
 
-Agent Lab is a small team of AI agents that do real freelance groundwork, plus a public **/lab** page on hju-dev.vercel.app where visitors can watch them work or replay a recent run. It has two jobs, in order: help you win and keep freelance clients now, to build paid experience, then serve as proof in your applications for a Bangkok job offer. It shows three things hiring teams look for: a real tool-using agent, a measured improvement in AI output quality, and a system that runs safely with a human in charge.
+**Names (ADR-0019, Dec 3, 2026).** The project is a spaceship called **Aurochs**. Its parts: **Med Bay** (was Site Doctor), **Recon** (was Lead Scout), **Airlock** (was the Approval Desk), **Forge** (was Studio) and **Reactor** (the Digital Home foundation). Clients buy a **Digital Home** in three tiers: Pod, Hab and Station, plus Life Support care. The repo, the /lab address and the internal ids keep their old names; older ADRs and journal entries keep the names used at the time.
+
+Aurochs is a small team of AI agents that do real freelance groundwork, plus a public **/lab** page on hju-dev.vercel.app where visitors can watch them work or replay a recent run. It has two jobs, in order: help you win and keep freelance clients now, to build paid experience, then serve as proof in your applications for a Bangkok job offer. It shows three things hiring teams look for: a real tool-using agent, a measured improvement in AI output quality, and a system that runs safely with a human in charge.
 
 - **Problem:** A static portfolio shows finished work. It doesn't show a system running, or how you work with AI day to day. A plain script with one API call wouldn't convince a technical interviewer either.
-- **The two agents differ on purpose:** Site Doctor is a plain scheduled script, because monitoring needs no judgment. Lead Scout is a real agent that chooses its own tools, because audits do. Explaining that choice is part of the pitch.
+- **The two agents differ on purpose:** Med Bay is a plain scheduled script, because monitoring needs no judgment. Recon is a real agent that chooses its own tools, because audits do. Explaining that choice is part of the pitch.
 - **v1 ships:** both agents, a human approval step, quality tracking, run replays, alerts for you, monthly client health reports, the public /lab page and a private admin page.
-- **First launch comes early:** Site Doctor plus the /lab page goes live after phase 4, so something is on your résumé within the first few weeks. Everything else is added on top.
+- **First launch comes early:** Med Bay plus the /lab page goes live after phase 4, so something is on your résumé within the first few weeks. Everything else is added on top.
 - **Budget:** $0 a month, all on free tiers. Their limits are listed under Open questions and need checking before you build.
-- **Success (proposed):** /lab shows activity every day for 30 days in a row. The share of drafts approved without edits rises month over month, and that number is shown publicly. Site Doctor catches at least one real client issue. One client receives a monthly health report as part of a paid care plan.
+- **Success (proposed):** /lab shows activity every day for 30 days in a row. The share of drafts approved without edits rises month over month, and that number is shown publicly. Med Bay catches at least one real client issue. One client receives a monthly health report as part of a paid care plan.
 - **Out of scope for v1:** sending pitches automatically, scraping freelance platforms, agents changing client sites, true real-time (websockets), more than two agents.
 
 ## Product requirements
 
 v1 has twelve features: two agents, the plumbing behind them, the public views, and the parts that make it hireable and sellable. Each one lists what it must do and how you'll know it's done.
 
-### F1 · Site Doctor agent
+### F1 · Med Bay agent
 
 Watches every site you're responsible for and flags problems before the client notices. It's deliberately a plain scheduled script with no agent loop, because monitoring follows fixed rules.
 
@@ -31,13 +33,13 @@ Watches every site you're responsible for and flags problems before the client n
 - When the 3-day median score drops by 10 or more (or by the site's own measured range, if that's bigger; ADR-0015), or a site is down twice in a row, it writes a short plain-English finding with Gemini. The finding goes to your approval queue as a suggested fix.
 - **Done when:** a deliberately broken test URL shows as down within one hourly run, and a suggestion appears in the queue.
 
-### F2 · Lead Scout agent
+### F2 · Recon agent
 
 A real tool-using agent. Gemini decides which checks to run on each site, reads the results, and stops when it has enough evidence to score the site and draft a pitch. It never sends anything.
 
-**Pitches are on hold until legal sign-off.** A `pitches_enabled` setting is off by default. While it's off, Lead Scout runs fully and you can still approve, edit and reject drafts, so quality tracking keeps working, but nothing can be marked "ready to send". You switch it on only after a Thai immigration lawyer confirms your position on freelance work.
+**Pitches are on hold until legal sign-off.** A `pitches_enabled` setting is off by default. While it's off, Recon runs fully and you can still approve, edit and reject drafts, so quality tracking keeps working, but nothing can be marked "ready to send". You switch it on only after a Thai immigration lawyer confirms your position on freelance work.
 
-- **Input:** URLs you add on the admin page. For now these come from freelance platforms: when a buyer's request or message links their own site, you paste it in. Lead Scout never scrapes the platforms, and automatic discovery waits until v2, because every good discovery source either costs money or breaks a site's terms.
+- **Input:** URLs you add on the admin page. For now these come from freelance platforms: when a buyer's request or message links their own site, you paste it in. Recon never scrapes the platforms, and automatic discovery waits until v2, because every good discovery source either costs money or breaks a site's terms.
 - **Tools the agent can call:** `fetch_page` (text only, capped), `run_pagespeed`, `check_links`, `check_ssl`, `detect_platform` (Wix, WordPress, Shopify and so on) and `finish` (score plus draft). Page fetches obey robots.txt and use a user agent that links to /lab, so site owners can see who visited.
 - **The loop:** the model picks a tool, your code runs it and returns the result, and this repeats until `finish` or 8 steps, whichever comes first. The loop is hand-written (about 150 lines) rather than a framework, so you can explain every line in an interview.
 - **Every step is logged** with the tool used, a one-line public summary and private inputs and outputs. That log is what Run replay (F9) plays back.
@@ -49,24 +51,24 @@ A real tool-using agent. Gemini decides which checks to run on each site, reads 
 
 Anything an agent wants to do goes through you first.
 
-- Item types: pitch draft and follow-up draft (Lead Scout), suggested fix and monthly client report (Site Doctor).
+- Item types: pitch draft and follow-up draft (Recon), suggested fix and monthly client report (Med Bay).
 - You can approve, edit then approve, or reject, each with an optional private note.
 - Approving a pitch marks it ready to send and gives you a copy button. You send it yourself. The queue holds at most 20 pending items. When it's full, agents pause new work instead of piling up, and anything pending for 14 days expires.
 - **Done when:** nothing an agent produces can reach anyone outside without your click.
 
 ### How the freelance business is organized
 
-Three moves, from advice by Jamie Bridle that you've adopted (your summary of it, not his exact words). They decide how Lead Scout, Studio and the admin page are used for finding and keeping clients. Like the pitching rules, they're treated as working rules and tested against your own numbers.
+Three moves, from advice by Jamie Bridle that you've adopted (your summary of it, not his exact words). They decide how Recon, Forge and the admin page are used for finding and keeping clients. Like the pitching rules, they're treated as working rules and tested against your own numbers.
 
-**Move 1 · Design the offer around the buying decision, not your skills.** Before writing an offer for a segment, work out how a business in that segment actually says yes: who decides, who else has to agree (a nonprofit board, a business partner), what makes the decision feel safe, and what risk they're trying to avoid (wasting money, a broken site, looking foolish to their boss). Then shape the offer to remove friction at that moment. Typical friction removers to test: a fixed price and fixed scope, a short timeline, proof before they pay (the audit and a demo), a small first step, and something they can show whoever else has to approve it. Each segment gets a one-page offer sheet in `docs/OFFERS.md`, filled in from the small-business conversations in `docs/VALIDATION_PLAN.md`, not from guesses. The Studio Strategist's brief records who decides and what risk they're avoiding, and the pitch ends with a next step that feels small and safe.
+**Move 1 · Design the offer around the buying decision, not your skills.** Before writing an offer for a segment, work out how a business in that segment actually says yes: who decides, who else has to agree (a nonprofit board, a business partner), what makes the decision feel safe, and what risk they're trying to avoid (wasting money, a broken site, looking foolish to their boss). Then shape the offer to remove friction at that moment. Typical friction removers to test: a fixed price and fixed scope, a short timeline, proof before they pay (the audit and a demo), a small first step, and something they can show whoever else has to approve it. Each segment gets a one-page offer sheet in `docs/OFFERS.md`, filled in from the small-business conversations in `docs/VALIDATION_PLAN.md`, not from guesses. The Forge Strategist's brief records who decides and what risk they're avoiding, and the pitch ends with a next step that feels small and safe.
 
 **Move 2 · Organize by the customer journey.** Ask "what should I move forward today?" instead of "what should I work on today?" Every working day, do at least one thing for each of the three transformations:
 
-| Transformation | What moves it forward | Where Agent Lab helps |
+| Transformation | What moves it forward | Where Aurochs helps |
 | --- | --- | --- |
-| Stranger → lead | Make the problem visible: a post showing a real problem and fix, an audit, a demo | Lead Scout audits, Studio demos, /lab and devlog posts |
+| Stranger → lead | Make the problem visible: a post showing a real problem and fix, an audit, a demo | Recon audits, Forge demos, /lab and devlog posts |
 | Lead → client | Follow up with something new, answer questions, make the next step safe | Pitch and follow-up drafts in the approval queue |
-| Client → lifetime client | Look after current clients, report on results, offer the next useful thing (a recurring care plan, a next project) | Site Doctor monitoring, the monthly client report, "next offer" ideas in the report |
+| Client → lifetime client | Look after current clients, report on results, offer the next useful thing (a recurring care plan, a next project) | Med Bay monitoring, the monthly client report, "next offer" ideas in the report |
 
 The admin summary lists the oldest waiting item for each transformation, so the day's three moves are obvious. Five to ten minutes each is enough.
 
@@ -80,14 +82,14 @@ The admin summary lists the oldest waiting item for each transformation, so the 
 
 Only one constraint at a time. Fix it, let a few weeks of data come in, then look again.
 
-**Until the lawyer confirms your status,** the moves stay inside what's allowed now. Stranger → lead means posts about the project and Lead Scout in learning mode. Lead → client means the business conversations and drafting offer sheets, with no pitching. Client → lifetime means looking after the clients you already have (your lawyer questions already cover that existing work).
+**Until the lawyer confirms your status,** the moves stay inside what's allowed now. Stranger → lead means posts about the project and Recon in learning mode. Lead → client means the business conversations and drafting offer sheets, with no pitching. Client → lifetime means looking after the clients you already have (your lawyer questions already cover that existing work).
 
 ### Pitching rules
 
-These shape every proposal, reply and follow-up Lead Scout drafts for a platform buyer. They come from freelancing advice you've adopted. They're working rules, not proven facts, so each one is measured (see `docs/EVIDENCE_LEDGER.md`).
+These shape every proposal, reply and follow-up Recon drafts for a platform buyer. They come from freelancing advice you've adopted. They're working rules, not proven facts, so each one is measured (see `docs/EVIDENCE_LEDGER.md`).
 
 - **Lead with their problem, not with you.** Open with one specific, verified thing that's wrong on their site. Say what it likely costs them in plain words (visitors leaving a slow page, a broken booking link), then how it gets fixed, and that you can fix it. No "Hi, I'm Henry, a web developer" opener, and no portfolio link in the first lines. Every claim must come from the tool results (the evidence check).
-- **Follow up with something new, never "just following up".** If a sent pitch gets no reply, Lead Scout can draft a follow-up with a fresh, useful reason to write: a re-check that found something new or changed, a small fix they can make themselves, or a short before-and-after from a similar site. Code rejects any draft containing "just following up", "checking in", "circling back", "touching base" or "bumping this" before it reaches your queue.
+- **Follow up with something new, never "just following up".** If a sent pitch gets no reply, Recon can draft a follow-up with a fresh, useful reason to write: a re-check that found something new or changed, a small fix they can make themselves, or a short before-and-after from a similar site. Code rejects any draft containing "just following up", "checking in", "circling back", "touching base" or "bumping this" before it reaches your queue.
 - **Starting limits, to be tested:** the first follow-up about a week after the pitch, at most 2 follow-ups, and none after a reply or an opt-out. Follow-ups are messages inside the platform, never emails, and follow that platform's limits on messaging buyers.
 - **How it's tracked:** when you send a pitch yourself, you mark it sent with the date. Drafts carry a kind (pitch or follow-up) and a touch number, and the admin quality page shows reply rate per touch and per segment. Keep what gets replies; drop what doesn't.
 - **Held like pitches:** follow-ups sit behind `pitches_enabled`, so nothing goes out before legal sign-off.
@@ -114,7 +116,7 @@ The main view: one station per agent, plus your desk and the client site board. 
 
 - **Each station shows:** name, role, a status light (running, idle, waiting on Henry, error) with a text label, what it's doing now in one line, last run and next run.
 - **Clicking a station** opens a detail panel with its last 10 runs, this week's counts and one sample output with private details removed.
-- **Approval Desk** (renamed from "Henry's desk", Nov 6, 2026) shows the counts only: waiting, approved this week, rejected this week.
+- **Airlock** (renamed from "Henry's desk", Nov 6, 2026) shows the counts only: waiting, approved this week, rejected this week.
 - **The client site board** shows each client by name with 30-day uptime percentage, performance score and last check time. Names are fine to show, since you've confirmed that. Live up/down status stays private unless a client agrees to it, so a two-minute outage never sits on your portfolio as "DOWN".
 - **Done when:** a visitor can answer "what is it doing right now?" in under 5 seconds.
 
@@ -140,7 +142,7 @@ Measures whether the AI's drafts are any good, and shows the trend publicly. Thi
 Solves the empty-room problem: there's always something to watch, even when every agent is idle.
 
 - Visitors pick one of the last 10 completed runs and watch it play back step by step: each tool call, its public one-liner, the score and the hand-off to your desk.
-- The latest Lead Scout replay is featured at the top of /lab. Live status becomes the second thing visitors see.
+- The latest Recon replay is featured at the top of /lab. Live status becomes the second thing visitors see.
 - Playback runs at about 1.5 seconds per step, with pause, step forward and restart controls.
 - **Done when:** a visitor arriving at 3am with every agent idle still sees a full run play out.
 
@@ -154,7 +156,7 @@ You find out when something breaks or needs you, without checking /lab.
 
 ### F11 · Monthly client health report
 
-Turns Site Doctor into part of a product you sell, the care plan.
+Turns Med Bay into part of a product you sell, the care plan.
 
 - On the 1st of each month it drafts a short report per client: uptime, scores and their trend, issues found, and what you fixed.
 - The report goes to your approval queue. You add notes and approve it, and you download it from /lab/admin to send from your own email. There's no automatic email until you own a domain.
@@ -173,7 +175,7 @@ Most hiring managers will spend under a minute on /lab, and won't read code.
 
 The agents run as scheduled TypeScript scripts in a public GitHub repo, write to Neon, and at the end of each run publish a public-only snapshot of that data to Upstash Redis. The /lab page reads the snapshot, so visitors never wake the database (ADR-0011). Nothing new to pay for. Nothing here is a tool you haven't used, except GitHub Actions, the PageSpeed API and Gemini function calling.
 
-*Architecture (diagram in the planning doc):* GitHub Actions runs Site Doctor and Lead Scout → they call PageSpeed, Gemini and websites → they write to tables in Neon's `lab` schema → public views expose public columns only → `/lab` reads them through `/api/lab/state` (reads the snapshot from Upstash, 60s cache, rate limit; never queries Neon). `/lab/admin` (Clerk, Henry only) reads and decides on the private tables.
+*Architecture (diagram in the planning doc):* GitHub Actions runs Med Bay and Recon → they call PageSpeed, Gemini and websites → they write to tables in Neon's `lab` schema → public views expose public columns only → `/lab` reads them through `/api/lab/state` (reads the snapshot from Upstash, 60s cache, rate limit; never queries Neon). `/lab/admin` (Clerk, Henry only) reads and decides on the private tables.
 
 The agents write to every table. Visitors reach only the public snapshot, which is built from the public views at the end of each run. You're the only one who can get to the private tables, and only through the admin page.
 
@@ -183,7 +185,7 @@ The agents write to every table. Visitors reach only the public snapshot, which 
 | Agent loop | Hand-written, about 150 lines, no framework | You can explain every line. Frameworks hide exactly what interviewers ask about |
 | Agent repo | New public repo `hju-dev/agent-lab` | The code is part of the portfolio |
 | Scheduler | GitHub Actions scheduled workflows: hourly uptime, daily audits, monthly reports | Free for public repos on standard runners (verified Oct 17, 2026). Vercel Hobby cron runs at most once a day (verified), too limited for hourly checks |
-| LLM | Gemini API free tier with function calling (tool use) for Lead Scout, plain calls for findings and reports | Already in use for the chatbot. Check that function calling is on the free tier |
+| LLM | Gemini API free tier with function calling (tool use) for Recon, plain calls for findings and reports | Already in use for the chatbot. Check that function calling is on the free tier |
 | Site checks | PageSpeed Insights API v5, plain `fetch` for status and links, Node `tls` for SSL | Free with an API key |
 | Email | GitHub's built-in failure emails plus Healthchecks.io for now (ADR-0007). Resend later | Resend requires a verified domain you own to send email (checked Oct 17, 2026). Revisit when you buy one |
 | Database | Neon Postgres, new `lab` schema in a new Neon project | Already in use. A separate Neon project from the chatbot, because the free plan's 100 compute-hours are per project (ADR-0005) |
@@ -243,12 +245,12 @@ Visitors get one public page with an orientation, a floor and two detail panels.
 
 ### Public pages
 
-1. **Homepage entry.** A new card in `// 03 — projects` ("Agent Lab · live") and a `lab` link in the nav. Both go to /lab.
+1. **Homepage entry.** A new card in `// 03 — projects` ("Aurochs · live") and a `lab` link in the nav. Both go to /lab.
 2. **/lab, first visit.** The header loads first: section tag `// lab`, the title, a one-line explainer, a pulsing "live" dot and the "Hire me" button. The "What am I looking at?" panel is open, with 3 sentences, the 60-second video and a "Start the tour" button. The orientation plays when they click it or close the panel.
 3. **/lab, the floor.** This is where return visits land. From top to bottom:
-   - **featured replay:** the latest Lead Scout run, ready to play
+   - **featured replay:** the latest Recon run, ready to play
    - **stats strip:** runs this week, sites monitored, 30-day uptime, drafts approved without edits
-   - **station grid:** Site Doctor, Lead Scout, Approval Desk
+   - **station grid:** Med Bay, Recon, Airlock
    - **client site board**
    - **activity ticker**
    - **footer:** "How this is built", linking to the repo README
@@ -271,7 +273,7 @@ Visitors get one public page with an orientation, a floor and two detail panels.
 3. **Item view.** The draft, its context (audit summary, the agent's steps, or the site check) and three actions: approve, edit and approve, or reject. Rejecting requires a reason from the fixed list. The edit size is recorded automatically.
 4. **After approving a pitch.** A copy button, then "Mark as sent" once you've sent it yourself. Later you can log the outcome: replied, call booked, won or lost.
 5. **After approving a client report.** It's ready to download from the admin page, formatted for you to send from your own email.
-6. **Add leads.** Paste up to 10 URLs with a country and industry each. Lead Scout picks them up on its next run.
+6. **Add leads.** Paste up to 10 URLs with a country and industry each. Recon picks them up on its next run.
 7. **Quality.** Approval rate, average edit size and rejection reasons per prompt version, plus a box to log a new prompt version with a one-line note.
 8. **Sites.** Switch monitored sites on or off, set each one's public visibility, decide whether live up/down status shows, and save the client's report email.
 
@@ -326,7 +328,7 @@ Each state has its own shape and a text label, so it reads in grayscale and for 
 The featured replay is the first thing on the floor, so it gets the most design care.
 
 - **Layout:** a terminal-style window on the left where each step types in as a line (`> run_pagespeed → mobile score 41`). A vertical progress rail on the right lists every step as a dot, with the current one in green.
-- **The final step** shows the score in large mono type and an amber "Sent to the Approval Desk" line, so every replay visibly ends with you in charge.
+- **The final step** shows the score in large mono type and an amber "Sent to the Airlock" line, so every replay visibly ends with you in charge.
 - **Controls** are mono text buttons, not icons alone: `pause`, `step`, `restart`.
 - **Run info** sits above the window: agent, relative date, step count and the anonymized lead label ("bakery, US").
 
@@ -345,7 +347,7 @@ The featured replay is the first thing on the floor, so it gets the most design 
 
 ### Copy voice
 
-Short, factual, present tense, with the agent as the subject: "Site Doctor checked 4 sites. All up." Show times as relative ("3 min ago") with the exact ICT time on hover.
+Short, factual, present tense, with the agent as the subject: "Med Bay checked 4 sites. All up." Show times as relative ("3 min ago") with the exact ICT time on hover.
 
 ### Accessibility
 
@@ -378,7 +380,7 @@ Everything lives in a new `lab` schema in its own Neon project. Each table split
 
 ### Public views
 
-- **`lab.public_state`:** agents with their latest run, the stats strip (including the "approved without edits" headline), the approval counts for the Approval Desk and the site board. Live up/down is included only for sites with `show_live_status = true`.
+- **`lab.public_state`:** agents with their latest run, the stats strip (including the "approved without edits" headline), the approval counts for the Airlock and the site board. Live up/down is included only for sites with `show_live_status = true`.
 - **`lab.public_events`:** the latest 50 events where `public_text` is not null.
 - **`lab.public_replays`:** the last 10 completed runs per agent, with each step's tool, public\_text and duration, and the lead's public\_label. Nothing else.
 - **`lab.public_quality`:** monthly approval rate, average edit size, the share of each rejection reason, and each prompt version's label and note.
@@ -406,7 +408,7 @@ RLS is on for every table, in line with your habit. Each role gets its own conne
 - **Evaluations and prompt versions:** kept indefinitely. They're small, and they are the quality history.
 - **Client reports:** 2 years, as a record of what you told each client.
 - **Rejected leads:** deleted after 30 days. Leads with no outcome after 6 months are deleted too. These are real businesses that never agreed to be in your database, so keep the minimum.
-- A daily cleanup job handles this, running as the admin role inside the Site Doctor workflow.
+- A daily cleanup job handles this, running as the admin role inside the Med Bay workflow.
 
 ## Implementation plan
 
@@ -416,14 +418,14 @@ The build runs in ten phases across three stages, and each phase ends with a che
 
 ### Two-week sprint
 
-**Revised Oct 29, 2026: about 3 hours a week until the November 30 job-search review.** The two-week break is over, so the table below is the original full-time plan, kept for reference. Until Nov 30, Agent Lab gets about 3 hours a week so it doesn't crowd out job applications. The Nov 30 target is a small but real first launch, not all of Stage A:
+**Revised Oct 29, 2026: about 3 hours a week until the November 30 job-search review.** The two-week break is over, so the table below is the original full-time plan, kept for reference. Until Nov 30, Aurochs gets about 3 hours a week so it doesn't crowd out job applications. The Nov 30 target is a small but real first launch, not all of Stage A:
 
 1. Day 0: the 48-hour spikes (SP3 schedules, SP4 Neon) plus SP1 (Gemini tool calling), and the walking skeleton.
-2. Phase 1 (database core) and the Site Doctor half of Phase 2.
-3. A minimal /lab showing Site Doctor's live status for Memory Matters, read from the snapshot.
+2. Phase 1 (database core) and the Med Bay half of Phase 2.
+3. A minimal /lab showing Med Bay's live status for Memory Matters, read from the snapshot.
 4. A 2-minute demo video and a short write-up: what it does, what you decide versus what the agent does, and that it costs $0.
 
-Every phase goes through a pull request with a written description (`.github/pull_request_template.md`) and passing CI, because tests, PRs and CI are the top skill gap in the job search. Lead Scout, replay, quality tracking and Studio wait until after the review. About 13 hours may not fit all four steps; that's a guess until your past build dates are in. If it doesn't fit, ship steps 1–2 with a screenshot instead of a live page.
+Every phase goes through a pull request with a written description (`.github/pull_request_template.md`) and passing CI, because tests, PRs and CI are the top skill gap in the job search. Recon, replay, quality tracking and Forge wait until after the review. About 13 hours may not fit all four steps; that's a guess until your past build dates are in. If it doesn't fit, ship steps 1–2 with a screenshot instead of a live page.
 
 **Decided Nov 4, 2026:** past builds ran about 2× their estimates (`docs/PREMORTEM.md`, Part 2), so the committed Nov 30 target is steps 1–2, shown with a screenshot and a short write-up. Steps 3–4 (the live /lab and the 2-minute video) are a stretch.
 
@@ -433,12 +435,12 @@ You have about 2 weeks off, so the plan runs day by day. Stage A is the must-fin
 | --- | --- | --- |
 | Before day 1 | Pre-flight checklist | Keys, repos and the Neon development branch are ready |
 | 1 | 1 · Database core | The public role can't read private tables |
-| 2–3 | 2 · Site Doctor and alerts | Runs are logging and a test alert arrives. Data keeps building while you work on later phases |
+| 2–3 | 2 · Med Bay and alerts | Runs are logging and a test alert arrives. Data keeps building while you work on later phases |
 | 4 | 3 · Public API | The leak test passes |
 | 5–6 | 4 · /lab v1 | **First launch,** plus your first LinkedIn post |
 | 7 | Buffer, rest | Catch-up only, no new work |
 | 8–9 | 5 · Admin and approvals | A non-admin account gets a 403 |
-| 10–11 | 6 · Lead Scout agent | The eval gate, the 5-URL test and the URL safety tests pass |
+| 10–11 | 6 · Recon agent | The eval gate, the 5-URL test and the URL safety tests pass |
 | 12 | 7 · Replay and orientation | The 3am test passes |
 | 13–14 | Buffer, How it works page, second LinkedIn post | Diagrams are live on /lab |
 | After the break | 8–10 | Quality numbers after 4+ weeks, full launch after 30 days |
@@ -447,13 +449,13 @@ If day 7 arrives without the first launch, week 2 goes to finishing Stage A. A f
 
 **Stage 0: prove the risky parts (day 0)**
 
-Before Phase 1, run the six throwaway spikes in `docs/SPIKES.md`: Gemini tool calling on the free tier, PageSpeed score variance, GitHub schedule reliability, Neon compute use, tokens per Lead Scout run, and alert delivery. Then build the walking skeleton: one Site Doctor run writes one row, and /lab shows it. Each spike has a pass or fail threshold and says what changes if it fails. Start hand-labeling the eval golden set (`docs/EVALS.md`) this day too, because Lead Scout can't go live until it passes. Sprint durations are provisional until they're recalibrated from your past builds.
+Before Phase 1, run the six throwaway spikes in `docs/SPIKES.md`: Gemini tool calling on the free tier, PageSpeed score variance, GitHub schedule reliability, Neon compute use, tokens per Recon run, and alert delivery. Then build the walking skeleton: one Med Bay run writes one row, and /lab shows it. Each spike has a pass or fail threshold and says what changes if it fails. Start hand-labeling the eval golden set (`docs/EVALS.md`) this day too, because Recon can't go live until it passes. Sprint durations are provisional until they're recalibrated from your past builds.
 
 **Stage A: launch the lab**
 
 1. **Database core.** Create the schema, three roles, RLS, and the agents, runs, events, sites and site\_checks tables, plus the two state and event views. Seed the 2 agents and your sites, with Memory Matters' live status switched on. Create a Neon development branch for local work and preview deploys, so testing never touches live data.
    - **Check:** connected as `lab_public`, `SELECT * FROM lab.runs` fails and `lab.public_state` returns rows.
-2. **Site Doctor and alerts (F1, F10).** Hourly uptime and the daily audit run as GitHub Actions workflows, with failure emails from GitHub and Healthchecks. Each run also pings a free heartbeat monitor (Healthchecks.io is one option; check its free tier), which emails you if runs stop arriving. That catches GitHub quietly pausing the schedule.
+2. **Med Bay and alerts (F1, F10).** Hourly uptime and the daily audit run as GitHub Actions workflows, with failure emails from GitHub and Healthchecks. Each run also pings a free heartbeat monitor (Healthchecks.io is one option; check its free tier), which emails you if runs stop arriving. That catches GitHub quietly pausing the schedule.
    - **Check:** 3 days of runs logged, and a fake broken URL triggers an alert email within an hour.
 3. **Public API.** Build `GET /api/lab/state` and `GET /api/lab/events` reading the public snapshot from Upstash (never Neon), with 60-second caching and rate limiting. Each agent run publishes the snapshot as its last step.
    - **Check:** the Vitest leak test passes (no private column name appears in any response), and the response headers show the cache.
@@ -463,16 +465,16 @@ Before Phase 1, run the six throwaway spikes in `docs/SPIKES.md`: Gemini tool ca
 
 **Stage B: add the agent**
 
-5. **Admin, approvals and evaluation capture (F3, F8).** Clerk sign-in, the queue and decisions with rejection reasons and edit size, and the prompt\_versions and evaluations tables. Site Doctor findings now go through Gemini into the queue.
+5. **Admin, approvals and evaluation capture (F3, F8).** Clerk sign-in, the queue and decisions with rejection reasons and edit size, and the prompt\_versions and evaluations tables. Med Bay findings now go through Gemini into the queue.
    - **Check:** a second Clerk account gets a 403 from the API, and every decision writes an evaluation row.
-6. **Lead Scout agent (F2).** The tool allowlist, the hand-written loop, step logging and the URL safety rules.
+6. **Recon agent (F2).** The tool allowlist, the hand-written loop, step logging and the URL safety rules.
    - **Check:** the eval gate in docs/EVALS.md passes, the 5-URL test passes, the URL safety tests pass (private IPs and other domains are blocked), and no business name appears in the Actions logs.
 7. **Run replay and orientation (F9, F5).** The `public_replays` view, the replay API, the player and the featured slot, then the orientation, light pulses and the reduced-motion version. Save one strong run as a static demo file, so the replay still works if the database or API is down, for example during an interview.
    - **Check:** the 3am test passes (a full run plays when every agent is idle), and nothing animates with reduced motion turned on.
 
 **Stage C: prove it and sell it**
 
-8. **Quality on show (F8).** The `public_quality` view, the headline stat and its detail panel. Then improve the Lead Scout prompt for at least 4 weeks, logging each version.
+8. **Quality on show (F8).** The `public_quality` view, the headline stat and its detail panel. Then improve the Recon prompt for at least 4 weeks, logging each version.
    - **Check:** at least one prompt change has before and after numbers you can quote.
 9. **Client health reports (F11).** The monthly draft, approval and sending.
    - **Check:** Memory Matters receives one report you approved.
@@ -515,13 +517,13 @@ docs/DONE_CHECKS.md before writing any code.
 
 The full instructions live in `CLAUDE.md` in the repo, which Claude Code loads by itself every session. The kickoff prompt only says which phase to start. It used to repeat all the rules here, but that copy kept going out of date.
 
-## Studio: the site-building team
+## Forge: the site-building team
 
-Studio is a team of five Claude Code subagents that turns a Lead Scout audit into a pitch-ready demo website on Next.js, following a fixed workflow with three approval gates. It runs on your laptop when you trigger it, on your Claude subscription, at no extra cost. It's packaged as a Claude Code plugin called `hju-studio`, so the workflow is the same every time and can be shown in interviews. The scope freeze is lifted for Studio, but it still starts only after the first launch, so it never puts Stage A at risk.
+Forge is a team of five Claude Code subagents that turns a Recon audit into a pitch-ready demo website on Next.js, following a fixed workflow with three approval gates. It runs on your laptop when you trigger it, on your Claude subscription, at no extra cost. It's packaged as a Claude Code plugin called `hju-studio`, so the workflow is the same every time and can be shown in interviews. The scope freeze is lifted for Forge, but it still starts only after the first launch, so it never puts Stage A at risk.
 
 Which skills each role uses, how to install them safely and what to skip: see `docs/SKILLS_GUIDE.md`.
 
-*Studio pipeline (diagram in the planning doc):* Lead audit → Strategist → Gate 1 (brief) → Copywriter → Designer → Gate 2 (direction) → Builder → Auditor (fails a check → back to Builder) → Gate 3 (final) → Preview link.
+*Forge pipeline (diagram in the planning doc):* Lead audit → Strategist → Gate 1 (brief) → Copywriter → Designer → Gate 2 (direction) → Builder → Auditor (fails a check → back to Builder) → Gate 3 (final) → Preview link.
 
 The Auditor sends failed checks back to the Builder until they pass. Only then does the demo reach gate 3.
 
@@ -529,7 +531,7 @@ The Auditor sends failed checks back to the Builder until they pass. Only then d
 
 | Role | Job | Skills and tools it uses | Output |
 | --- | --- | --- | --- |
-| Strategist | Turns the Lead Scout audit and a crawl of the current site into a brief | playwright-cli or Firecrawl (crawl), Lead Scout audit, SEO toolbelt exports (Search Console, Keyword Planner; STACK.md) | `brief.md`: business, audience, goal, problems found, who decides and what risk they're avoiding, content inventory, sitemap |
+| Strategist | Turns the Recon audit and a crawl of the current site into a brief | playwright-cli or Firecrawl (crawl), Recon audit, SEO toolbelt exports (Search Console, Keyword Planner; STACK.md) | `brief.md`: business, audience, goal, problems found, who decides and what risk they're avoiding, content inventory, sitemap |
 | Copywriter | Writes the page copy from facts in the brief only | marketingskills (copywriting, CRO), the brief's keywords (one main phrase per page, with source and date) | `copy.md`, with every invented detail marked `[CONFIRM]` |
 | Designer | Proposes 2 or 3 visual directions | Taste, Impeccable, Anthropic's frontend-design, playwright-cli, the DESIGN.md format, and img2threejs only for an approved 3D moment. Starts every task with a skill check (below) | A DESIGN.md and a hero mockup (screenshotted at 3 widths) for each direction |
 | Builder | Builds the chosen direction | Next.js + Tailwind, web-asset-generator (favicons, social images); the Neon playbook on any build with a database | A deployed Vercel preview |
@@ -570,13 +572,13 @@ Two more sources (added Nov 1, 2026). **SiteReel.ai** is a library of website de
 
 The Auditor runs the playbook's read-only audit before gate 3 and lists every wake source in `audit.md`. At launch, the client's repo gets the weekly Neon usage check and a runbook entry.
 
-### Digital Home foundation (added Nov 12, 2026)
+### Reactor: the Digital Home foundation (added Nov 12, 2026; named Dec 3, 2026)
 
-Every site ("Digital Home") starts from one working foundation: a Next.js starter with the back end, SEO and core functionality already built and tested. Henry hands the Designer a mood board of visual references, and Studio molds the foundation's design layer into a premium look: the speed of a template with the look of a bespoke build. The foundation's own tests run on every build. Details and what stays fixed: ADR-0018. Building the foundation is Studio's first task.
+Every site (a "Digital Home", what clients buy) starts from one working foundation, **Reactor**: a Next.js starter with the back end, SEO and core functionality already built and tested. Henry hands the Designer a mood board of visual references, and Forge molds the foundation's design layer into a premium look: the speed of a template with the look of a bespoke build. The foundation's own tests run on every build. Details and what stays fixed: ADR-0018. Building the foundation is Forge's first task.
 
 ### Blueprints
 
-Every demo starts from a page blueprint on top of the foundation, so the Designer and Builder never start blank. Each blueprint is one file, so being versatile costs one file per type of site, not a rebuild. Start with these two, then add one at a time as Lead Scout finds demand: restaurant and hospitality, small online shop, personal or professional brand, and app or SaaS landing page.
+Every demo starts from a page blueprint on top of the foundation, so the Designer and Builder never start blank. Each blueprint is one file, so being versatile costs one file per type of site, not a rebuild. Start with these two, then add one at a time as Recon finds demand: restaurant and hospitality, small online shop, personal or professional brand, and app or SaaS landing page.
 
 - **Service site** (local or professional service, nonprofit): hero with one promise and one call to action, services, proof (testimonials, numbers, logos), how it works in 3 steps, about, FAQ, contact or booking, location and hours.
 - **Product site** (a product or app): hero with the product shown, 3 key benefits, feature detail, social proof, pricing or "how to buy", FAQ, final call to action.
@@ -607,7 +609,7 @@ Every direction uses two base colors and one surprise accent, from `docs/playboo
 
 ### Design references
 
-Your five references set the bar: [Apple](https://www.apple.com), [Stripe](https://stripe.com/en-th), [Bruno Simon (2019)](https://2019.bruno-simon.com/), [Lusion](https://lusion.co/) and [Maná Yerba Mate](https://en.manayerbamate.com/). They split into two groups, and Studio uses them differently.
+Your five references set the bar: [Apple](https://www.apple.com), [Stripe](https://stripe.com/en-th), [Bruno Simon (2019)](https://2019.bruno-simon.com/), [Lusion](https://lusion.co/) and [Maná Yerba Mate](https://en.manayerbamate.com/). They split into two groups, and Forge uses them differently.
 
 - **Apple and Stripe: the default for every demo.** Confident type, generous spacing, real product imagery and restrained, purposeful motion. This suits almost any client, from a nonprofit to a product brand.
 - **Bruno Simon, Lusion and Maná: the "signature moment".** Playful, interactive, 3D or game-like. Bruno Simon's and Lusion's sites are built on WebGL, which is heavy to load, hard to make accessible and slow to build. Used across a whole small-business site, it would fail your own performance and accessibility audits.
@@ -621,7 +623,7 @@ Part A of your UI/UX audit (the "AI slop" list) doubles as the Designer's banned
 Showpieces are a third track alongside demos and client builds. These are ambitious, creative sites built for your portfolio, not for a client, in the spirit of Bruno Simon's drivable car, Lusion's 3D studio site and Maná's playful product world. Demos win specific clients. Showpieces make people remember you, and show range that a nonprofit site can't.
 
 - **Original concepts, not copies.** Use a fictional brand or one of your own products, never a recreation of the reference sites. That avoids copyright problems and keeps every idea yours. Starting ideas: a 3D landing page for Raeng (your own app), an interactive Ayutthaya heritage map, and a fictional Thai tea or coffee brand with a playful product world.
-- **No Lead Scout, no client gates.** You're the client. The brief is yours, and the only gate is the final review before it goes public.
+- **No Recon, no client gates.** You're the client. The brief is yours, and the only gate is the final review before it goes public.
 - **Its own quality bar.** Showpieces can be heavy, but they still need a loading screen, a simple fallback for phones and for `prefers-reduced-motion`, keyboard access to the main content, and a page that works if WebGL fails. Your UI/UX and performance audits run with a relaxed performance target.
 - **The stack:** Three.js with React Three Fiber (and its helper library drei) for 3D, GSAP for animation, and Blender for 3D models. GSAP is free for commercial use, including all plugins (checked Oct 17, 2026). Three.js, React Three Fiber and drei are open source and Blender is free; confirm each license in its repo before a client build. Bruno Simon teaches his methods in a paid course, Three.js Journey. The free Three.js and React Three Fiber docs are enough to start.
 - **Expect AI to help less here.** Claude Code is weaker at 3D scenes than at standard pages, so showpieces mean more hands-on learning. That makes them a stronger interview story.
@@ -634,7 +636,7 @@ You asked for an industry-standard process. This is the usual agency sequence, c
 
 | Step | Standard practice | Demo track | Client track |
 | --- | --- | --- | --- |
-| 1. Discovery | Goals, audience, competitors, current site problems | From the Lead Scout audit | Call or form with the client |
+| 1. Discovery | Goals, audience, competitors, current site problems | From the Recon audit | Call or form with the client |
 | 2. Brief | One page everyone signs off | `brief.md` → **gate 1** | Same, signed by the client |
 | 3. Sitemap | Which pages, and what each must achieve | 1 page, or up to 3 | Full sitemap |
 | 4. Content | Copy before design, so design fits real words | AI draft with `[CONFIRM]` marks | Client-supplied, edited |
@@ -643,7 +645,7 @@ You asked for an industry-standard process. This is the usual agency sequence, c
 | 7. QA | Cross-browser, mobile, accessibility (WCAG 2.2 AA), performance (Core Web Vitals), SEO basics, broken links | Automated Auditor pass | Automated plus manual |
 | 8. Legal and compliance | Privacy policy, cookie consent, accessibility statement, contact details | Placeholder notice only | Your audit prompts, all must pass |
 | 9. Review | A staging link the client checks | Preview → **gate 3** | Staging, then client sign-off |
-| 10. Launch and handoff | Domain, analytics, monitoring, training | Not launched | Site Doctor monitoring from day one |
+| 10. Launch and handoff | Domain, analytics, monitoring, training | Not launched | Med Bay monitoring from day one |
 
 ### The Auditor's checklist: your seven audits
 
@@ -669,7 +671,7 @@ Each audit outputs Pass / Fail / Needs Verification. Any Fail sends the build ba
 
 ### Working within Claude Pro
 
-Studio runs on your Pro plan. Pro has a five-hour session limit and a weekly limit, and Claude Code and the Claude app share them, so long planning chats eat into build time.
+Forge runs on your Pro plan. Pro has a five-hour session limit and a weekly limit, and Claude Code and the Claude app share them, so long planning chats eat into build time.
 
 - **One page per demo by default.** Three pages only once you've measured what one costs.
 - **One role at a time,** never all five in parallel. Run `/compact` between roles and check `/status` before starting a build.
@@ -677,13 +679,13 @@ Studio runs on your Pro plan. Pro has a five-hour session limit and a weekly lim
 - **Never set `ANTHROPIC_API_KEY`** on your laptop. If it's set, Claude Code bills the API instead of your plan.
 - **If you keep hitting limits,** slow down rather than buying API credits. Max 5x is the upgrade path, but it isn't $0.
 
-### Studio on /lab
+### Forge on /lab
 
-Yes, Studio gets a station on the floor, like the other agents, with the same public/private split.
+Yes, Forge gets a station on the floor, like the other agents, with the same public/private split.
 
 - **Public:** current stage ("Designer: 3 directions ready"), a public label ("service site, US nonprofit") and a before-and-after scorecard: the old site's Lighthouse and accessibility scores next to the demo's. That scorecard is the strongest visual proof on the page.
 - **Private:** the demo link, screenshots, the business name and the brief.
-- Studio runs on your laptop, so each stage sends one event to the same Neon tables through a small `lab-log` command. That keeps /lab live even though Studio isn't a cloud job.
+- Forge runs on your laptop, so each stage sends one event to the same Neon tables through a small `lab-log` command. That keeps /lab live even though Forge isn't a cloud job.
 
 ### When it's built
 
@@ -692,7 +694,7 @@ Stage D, after the first launch, as phases 11 to 14:
 1. **Phase 11 · Toolkit:** screen and install the skills in the Skills and tools guide tab, split your audit prompts into 7 files in \`docs/audits/\`, then write the first two blueprints and the design references file. **Check:** every installed skill passes the SkillSpector scan, and `/doctor` shows no problems.
 2. **Phase 12 · The team:** the five subagent files, the `/build-demo` command and the three gates. **Check:** one demo built end to end from a real audit.
 3. **Phase 13 · Auditor depth:** add your audit prompts and the Lighthouse before-and-after scorecard. **Check:** a deliberately broken demo fails the Auditor for the right reasons.
-4. **Phase 14 · Studio on /lab:** the `lab-log` command, the station and the scorecard. **Check:** a demo run shows on /lab with no private data in the public view.
+4. **Phase 14 · Forge on /lab:** the `lab-log` command, the station and the scorecard. **Check:** a demo run shows on /lab with no private data in the public view.
 
 **Stage E · Showpieces,** after Stage D: one showpiece about every 4–6 weeks, alongside client work. Start small with the /lab orientation, then the Raeng landing page. **Check:** each one passes the showpiece quality bar and has its write-up published.
 
@@ -717,12 +719,12 @@ The likeliest way this project fails isn't technical. It's running out of time, 
 | Testing corrupts live data | A Neon development branch, which preview deploys also use | A test row appears on /lab |
 | The project never reaches recruiters | A post at each gate, and /lab on your résumé at first launch | A gate passes without a post |
 
-**Pre-mortem additions.** Imagine it's the end of the break and Agent Lab failed. These are the stories that explain it, added to the risks above. The full table, with likelihood, impact and owner, is in `docs/PREMORTEM.md`.
+**Pre-mortem additions.** Imagine it's the end of the break and Aurochs failed. These are the stories that explain it, added to the risks above. The full table, with likelihood, impact and owner, is in `docs/PREMORTEM.md`.
 
 | Risk | Prevention built into the plan | Early warning |
 | --- | --- | --- |
 | Gemini's free tier can't run the tool loop, or its limits are too low | Spikes SP1 and SP5 on Day 0, before any agent code. Fallback: structured JSON output with the code picking the tool, and 5 leads a day | SP1 fails, or AI Studio shows fewer daily requests than a run needs |
-| "Quality" stays anecdotal because the golden set never gets labeled | Labeling starts on Day 0, and the eval gate blocks Lead Scout from going live | Fewer than 20 sites labeled by day 8 |
+| "Quality" stays anecdotal because the golden set never gets labeled | Labeling starts on Day 0, and the eval gate blocks Recon from going live | Fewer than 20 sites labeled by day 8 |
 | The sprint estimate was optimistic | The estimate is recalibrated from your past builds, and the plan uses the pessimistic (P80) figure | Two or more days behind by day 3 |
 | Recruiters don't value what you built | Three recruiter conversations in the first two weeks (`docs/VALIDATION_PLAN.md`), and features ranked by real job postings (`docs/ROLES_MATRIX.md`) | Recruiters ask about years and degrees, never about projects |
 | Your work status is never settled, so the freelance half stalls | Book the lawyer in week 1. The job-hunting half works either way | No lawyer appointment by day 5 |
@@ -740,7 +742,7 @@ The likeliest way this project fails isn't technical. It's running out of time, 
 
 **Keeping yourself employed comes first.** Once freelancing is cleared, your first job isn't client work, it's keeping work coming in. That's measured by the pipeline, not by hours: every working day moves each of the three customer-journey stages forward, and each Friday you check which stage is the constraint (see "How the freelance business is organized" above). Hours are still logged for the build sprint, because that's how the estimate gets corrected, but not for the business.
 
-**Scope until November 30.** Agent Lab is a portfolio piece for the job search first, so it must not crowd out applications. Studio (Stage D) and Showpieces (Stage E) don't start before the Nov 30 review. Ideas for job-search agents (a weekly posting refresh, a tracker summary, a recruiter-email digest) go on the README's "later" list and need your OK first.
+**Scope until November 30.** Aurochs is a portfolio piece for the job search first, so it must not crowd out applications. Forge (Stage D) and Showpieces (Stage E) don't start before the Nov 30 review. Ideas for job-search agents (a weekly posting refresh, a tracker summary, a recruiter-email digest) go on the README's "later" list and need your OK first.
 
 ## Open questions
 
@@ -750,8 +752,8 @@ None of these block the plan, but each can change a phase. The limits below were
 
 - **Site repo layout.** This plan assumes hju-dev.vercel.app is your static HTML/CSS/JS site with the chatbot's functions under `/api` in the same repo. If the chatbot backend is a separate Vercel project, the /lab API goes there instead.
 - **Sending domain.** Decided: no custom domain for now, only hju-dev.vercel.app. Reports come to you and you forward them. Buying a domain later would turn on Resend for the digest and reports, and give your portfolio a more professional address. Check registrar prices when you get there; this plan doesn't assume a cost.
-- **Grass Roots Sports.** Its site hasn't launched. Should Site Doctor watch the staging URL, or wait for launch?
-- **Lead Scout markets.** This plan tests 2 or 3 segments at a time across any industry, with nonprofits via Memory Matters referrals as one of them. It holds all pitches until a lawyer confirms your work status. Decided Oct 29: no cold email for now. Leads come from freelance platforms such as Fiverr, and replies go through the platform (ADR-0012). If cold email is ever turned on, US law (CAN-SPAM) needs your real postal address and an opt-out line, and Canada and much of the EU require consent first.
+- **Grass Roots Sports.** Its site hasn't launched. Should Med Bay watch the staging URL, or wait for launch?
+- **Recon markets.** This plan tests 2 or 3 segments at a time across any industry, with nonprofits via Memory Matters referrals as one of them. It holds all pitches until a lawyer confirms your work status. Decided Oct 29: no cold email for now. Leads come from freelance platforms such as Fiverr, and replies go through the platform (ADR-0012). If cold email is ever turned on, US law (CAN-SPAM) needs your real postal address and an opt-out line, and Canada and much of the EU require consent first.
 - **Raeng and hju-dev itself.** Should they be on the site board too? They're yours, so no permission is needed, and they guarantee the board is never empty.
 - **The video.** A YouTube unlisted upload or Loom (check Loom's current free limits when you record). Record it at phase 10, once replays exist to show.
 

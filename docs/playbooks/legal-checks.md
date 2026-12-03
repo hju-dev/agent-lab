@@ -1,6 +1,6 @@
 # Legal checks: common legal mistakes in quickly built ("vibe-coded") apps
 
-**Used by:** Studio's Strategist (records the facts), Builder (safe defaults) and Auditor (checks, alongside `docs/audits/05-compliance-legal.md`). Also applies to hju-dev and /lab. Added November 1, 2026 from Henry's list, expanded and checked against sources.
+**Used by:** Forge's Strategist (records the facts), Builder (safe defaults) and Auditor (checks, alongside `docs/audits/05-compliance-legal.md`). Also applies to hju-dev and /lab. Added November 1, 2026 from Henry's list, expanded and checked against sources.
 
 **This is not legal advice.** It flags risk so Henry can fix the obvious problems and know what to ask a lawyer. Privacy and consumer law changes fast; every law named here was checked on the date above, and anything marked *verify* needs checking against the official source before relying on it. Which laws apply depends on **where visitors and customers are**, not where Henry is.
 

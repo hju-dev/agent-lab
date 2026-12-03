@@ -2,7 +2,7 @@
 
 > Mirrored from the hju.dev project on claude.ai. The PRD sections it points to are the version agents follow.
 
-These guide every decision about the freelancing business, in Agent Lab and outside it. They're working rules from advice Henry adopted, not proven facts, so each is tested against his own numbers once pitching is allowed (Agent Lab evidence ledger, rows 31–37).
+These guide every decision about the freelancing business, in Aurochs and outside it. They're working rules from advice Henry adopted, not proven facts, so each is tested against his own numbers once pitching is allowed (Aurochs evidence ledger, rows 31–37).
 
 ## How the business is organized (Jamie Bridle's three moves, as Henry summarized them, Oct 18, 2026)
 
@@ -37,14 +37,14 @@ These guide every decision about the freelancing business, in Agent Lab and outs
 - **No cold email for now.** Leads come from freelance platforms such as Fiverr: buyer requests, messages and orders.
 - All proposals, replies and follow-ups go through the platform's own messaging, never email or off-platform. Read the platform's terms and fees before the first gig.
 - Offer sheets (Move 1) become gig packages: fixed scope and price in tiers, with a small safe first step as the basic package.
-- Agent Lab's Lead Scout audits only sites a buyer has shared, to make proposals problem-first. It never scrapes platforms (ADR-0012).
+- Aurochs' Recon audits only sites a buyer has shared, to make proposals problem-first. It never scrapes platforms (ADR-0012).
 
 ## Current limits (as of Oct 29, 2026)
 
-- Paid freelancing and pitching wait for a Thai immigration lawyer's confirmation of work status. Until then: stranger → lead = posts about projects and Lead Scout in learning mode; lead → client = business conversations and offer sheets, no pitching; client → lifetime = looking after existing clients.
+- Paid freelancing and pitching wait for a Thai immigration lawyer's confirmation of work status. Until then: stranger → lead = posts about projects and Recon in learning mode; lead → client = business conversations and offer sheets, no pitching; client → lifetime = looking after existing clients.
 - If cold email is ever turned back on, US emails must follow CAN-SPAM (postal address, ad notice, opt-out).
 
-## Where these live in Agent Lab
+## Where these live in Aurochs
 
 - PRD: "How the freelance business is organized" and "Pitching rules" (under F3); pipeline view in F8; "Keeping yourself employed comes first" under Working rules.
 - `docs/OFFERS.md` (Move 1), `docs/VALIDATION_PLAN.md` questions 6–8 (buying decision).

@@ -6,7 +6,7 @@ Every fact the plan depends on that comes from outside the project, with the pri
 
 Checked: October 17, 2026.
 
-## Gemini API (Lead Scout's model)
+## Gemini API (Recon's model)
 
 | Fact | Status | Source |
 | --- | --- | --- |
@@ -18,26 +18,26 @@ Checked: October 17, 2026.
 | Paid Services are required when making API clients available to users in the EEA, Switzerland or the UK. | Verified | [Gemini API terms](https://ai.google.dev/gemini-api/terms) |
 | Function calling supports parallel and sequential (compositional) calls. Whether every free-tier model supports it is not stated. | Verified / Unpublished | [Function calling](https://ai.google.dev/gemini-api/docs/function-calling) → Spike SP1 |
 
-### Limits shown in AI Studio for Agent Lab's project
+### Limits shown in AI Studio for Aurochs' project
 
 Read from [aistudio.google.com/rate-limit](https://aistudio.google.com/rate-limit) by Henry on November 2, 2026. These apply to this project and are "not guaranteed", so re-check them monthly. RPM = requests a minute, TPM = tokens a minute, RPD = requests a day.
 
 | Model | RPM | TPM | RPD | Use |
 | --- | --- | --- | --- | --- |
-| Gemini 3.5 Flash Lite | 15 | 250K | 500 | Lead Scout |
-| Gemini 3.1 Flash Lite | 15 | 250K | 500 | Lead Scout's fallback |
+| Gemini 3.5 Flash Lite | 15 | 250K | 500 | Recon |
+| Gemini 3.1 Flash Lite | 15 | 250K | 500 | Recon's fallback |
 | Gemini 3 Flash, 3.6 Flash, 3.8 Flash, 2.5 Flash | 5 | 250K | 20 | Too low: about 2 leads a day |
 | Gemini 2.5 Flash Lite | 10 | 250K | 20 | Too low |
 | Gemma 4 26B and 31B | 30 | 16K | 14.4K | Probable eval grader (31B), tested in SP1 |
 | Pro models, Gemini 2 Flash, image and video models | 0 | 0 | 0 | Not on the free tier |
 | Search grounding for Gemini 3 and newer | | | 0 | Not used |
 
-## PageSpeed Insights API (Site Doctor and Lead Scout audits)
+## PageSpeed Insights API (Med Bay and Recon audits)
 
 | Fact | Status | Source |
 | --- | --- | --- |
 | An API key is recommended for automated queries but not required. | Verified | [Get started](https://developers.google.com/speed/docs/insights/v5/get-started) |
-| Quota for Agent Lab's project: 25,000 queries a day and 30 queries a minute. Agent Lab needs about 50 a day, with calls at least 2 seconds apart and a 429 treated as wait and retry. | Verified | Read by Henry in Google Cloud Console → APIs → Quotas, Nov 2, 2026 |
+| Quota for Aurochs' project: 25,000 queries a day and 30 queries a minute. Aurochs needs about 50 a day, with calls at least 2 seconds apart and a 429 treated as wait and retry. | Verified | Read by Henry in Google Cloud Console → APIs → Quotas, Nov 2, 2026 |
 | Lighthouse performance scores vary between runs; Google recommends treating them as a distribution, not a single number. | Verified | [Performance scoring](https://developer.chrome.com/docs/lighthouse/performance/performance-scoring) → Spike SP2 |
 
 ## GitHub Actions (schedules)
@@ -82,7 +82,7 @@ Read from [aistudio.google.com/rate-limit](https://aistudio.google.com/rate-limi
 | Resend: "You must add and verify at least one domain" to send; `onboarding@resend.dev` is for testing only. | Verified | [Resend domains](https://resend.com/docs/dashboard/domains/introduction) → ADR-0007 |
 | Healthchecks.io free (Hobbyist): 20 checks, 100 log entries per check. Whether email alerts are included on free isn't stated on the pricing page. | Verified / Unpublished | [Healthchecks pricing](https://healthchecks.io/pricing/) → Spike SP6 |
 | Upstash Redis free: 500K commands a month, 250 MB data, 10 GB bandwidth. The page gives conflicting database counts. | Verified (count unclear) | [Upstash pricing](https://upstash.com/pricing/redis) |
-| Upstash's free plan allowed Henry only one database, so Agent Lab shares the chatbot's (Nov 2, 2026). | Observed by Henry | Upstash console |
+| Upstash's free plan allowed Henry only one database, so Aurochs shares the chatbot's (Nov 2, 2026). | Observed by Henry | Upstash console |
 | Upstash supports Redis ACL users limited to a key pattern (`ACL SETUSER`, e.g. `~cache:*`). `ACL SETUSER` rejects made-up passwords: the value must come from `ACL GENTOKEN`, and that token also works as the REST token. The Read-only access page's `>somesecurepassword` example was rejected on this database. The docs don't mention plan limits or show a key pattern used over REST (checked Nov 2, 2026). Tested on the shared free database on Nov 3, 2026 with `spikes/upstash-acl-check.ts`: a `lab_agent` user limited to `~lab:*` could set a `lab:` key over REST and was refused (403) for other keys, `DBSIZE` and `ACL WHOAMI`. | Verified; tested on this database | [ACL SETUSER](https://upstash.com/docs/redis/commands/server/acl-setuser), [ACL GENTOKEN](https://upstash.com/docs/redis/commands/server/acl-gentoken), [Read-only access](https://upstash.com/docs/redis/troubleshooting/readonly_connection) |
 | Cloudflare Pages free: 500 builds a month, 100 projects, 20,000 files per site. The limits page doesn't address commercial use. | Verified / Unpublished | [Cloudflare Pages limits](https://developers.cloudflare.com/pages/platform/limits/) |
 
@@ -94,7 +94,7 @@ Read from [aistudio.google.com/rate-limit](https://aistudio.google.com/rate-limi
 | GSAP is free, including all plugins, for commercial use; the license bars using it in no-code visual animation tools that compete with Webflow. | Verified | [GSAP licensing](https://gsap.com/licensing/) |
 | Whether Henry may do paid freelance work while in Thailand on his current status. | **Not answerable from a public source.** Lawyer question | [VALIDATION_PLAN.md](VALIDATION_PLAN.md#lawyer) |
 
-## Claude (Studio)
+## Claude (Forge)
 
 | Fact | Status | Source |
 | --- | --- | --- |
@@ -118,12 +118,12 @@ Read from [aistudio.google.com/rate-limit](https://aistudio.google.com/rate-limi
 | promptfoo is an open-source CLI for evaluating LLM apps and runs in CI. License not named on the intro page. | Verified / check license | [promptfoo intro](https://www.promptfoo.dev/docs/intro/) |
 | promptfoo's `llm-rubric` is an LLM-as-judge grader. With a Google key the default judge is `gemini-2.5-pro`; the grader provider can be overridden per test or assertion. | Verified | [llm-rubric](https://www.promptfoo.dev/docs/configuration/expected-outputs/model-graded/llm-rubric/) → override to a free-tier model; check it's available free |
 
-## Facts that affect things outside Agent Lab
+## Facts that affect things outside Aurochs
 
 - **Your existing RAG chatbot** uses the Gemini free tier on a public site. The terms require Paid Services for API clients made available to users in the EEA, Switzerland or the UK. Ask the lawyer or senior dev how to handle this (for example, blocking those regions, or a paid key).
 - **Big T's and Grass Roots:** if either site takes payments or advertises the business and is hosted on Vercel Hobby, it falls under Vercel's "commercial usage" wording. Check which plan each is on.
 
-## Studio design tools (checked October 18, 2026)
+## Forge design tools (checked October 18, 2026)
 
 | Fact | Status | Source |
 | --- | --- | --- |

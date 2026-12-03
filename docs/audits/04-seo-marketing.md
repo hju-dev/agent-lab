@@ -1,6 +1,6 @@
 # SEO & Marketing Audit
 
-> Henry's audit prompt 4 of 7. Used by the Studio Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
+> Henry's audit prompt 4 of 7. Used by the Forge Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
 
 Act as an SEO consultant and digital marketing specialist tasked with improving my website's search visibility. Provide detailed, actionable steps for each task, including real examples, templates, or code/config snippets (a sample sitemap.xml structure, robots.txt rules, JSON-LD schema markup, etc.) wherever a concrete example would help me implement it directly, and flag anything you're not certain about rather than guessing.
 

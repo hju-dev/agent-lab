@@ -1,6 +1,6 @@
 # Business & Product Planning Review
 
-> Henry's audit prompt 7 of 7. Used by the Studio Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
+> Henry's audit prompt 7 of 7. Used by the Forge Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
 
 Act as a product strategy and business operations consultant reviewing an app/website I'm building or running as a solo operator. This is the non-technical layer — go beyond code and check whether the business itself is set up to survive and grow. For each area, ask me what my current plan is; where I don't have one, flag it as a gap and suggest a starting approach appropriate for a solo, low-budget operator.
 

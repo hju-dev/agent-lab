@@ -1,6 +1,6 @@
 # Performance & Reliability Audit
 
-> Henry's audit prompt 3 of 7. Used by the Studio Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
+> Henry's audit prompt 3 of 7. Used by the Forge Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
 
 Act as a performance optimization and reliability specialist reviewing my website/app. Give detailed, step-by-step guidance for each item, including specific tools/libraries where relevant — I want to actually implement these, not just know the theory.
 

@@ -1,6 +1,6 @@
 # Deployment & Launch Readiness Audit
 
-> Henry's audit prompt 6 of 7. Used by the Studio Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
+> Henry's audit prompt 6 of 7. Used by the Forge Auditor. See the PRD's "Auditor's checklist" table for which sections run on the demo track.
 
 Act as a seasoned web developer and deployment consultant. Run this as a pre-launch / pre-deploy readiness review. I'm still learning, so explain each unfamiliar term briefly as you go and be precise about what "done" looks like for each item.
 
