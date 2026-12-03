@@ -16,7 +16,7 @@ This is the document to keep open: it takes you from an empty folder to a runnin
 | Your learning record | `docs/BUILD_JOURNAL.md` | Filled in after every phase |
 | Proof and tests | `docs/SPIKES.md`, `docs/EVALS.md`, `docs/DONE_CHECKS.md` | What has to pass, and when |
 | Your audits | `docs/audits/01–07` | The Forge Auditor's checklist |
-| Agent code | GitHub: `hju-dev/agent-lab` | Med Bay, Recon |
+| Agent code | GitHub: `hju-dev/aurochs` | Med Bay, Recon |
 | Agent runs and logs | GitHub → agent-lab → **Actions** tab | Checking runs worked |
 | Database | Neon console, the agent-lab project, `lab` schema | Everything the agents record |
 | Public page | hju-dev.vercel.app/aurochs | What visitors see |
@@ -45,7 +45,7 @@ Keep every key in a password manager, never in a note or a chat.
 - [ ] On GitHub, create a **public** repo called `agent-lab` with a README and a Node `.gitignore`.
 - [ ] Turn on **secret scanning** and **Dependabot alerts** in the repo's Settings → Code security.
 - [ ] Add the ruleset `protect main` in Settings → Rules → Rulesets: active, no bypass, on the default branch. Require a pull request with 0 approvals (you're the only developer), require conversation resolution, allow squash merge only, restrict deletions, block force pushes, require linear history. Status checks get added once the walking skeleton's CI works; Claude Code gives you the exact check names.
-- [ ] Clone it to your computer: `git clone https://github.com/hju-dev/agent-lab.git`
+- [ ] Clone it to your computer: `git clone https://github.com/hju-dev/aurochs.git`
 - [ ] Copy in the files I sent: `CLAUDE.md` into the root, and the whole `docs/` folder (PRD, journal, skills guide, audits, ADRs, spikes, evals, threat model and the rest) into `docs/`. `docs/README.md` lists what each file is for.
 - [ ] Commit and push: `git add . && git commit -m "Add plan and instructions" && git push`
 - [ ] Copy `CLAUDE.md` into your **site repo's** root too, for phases 3 and 4.

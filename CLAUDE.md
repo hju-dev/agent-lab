@@ -30,7 +30,7 @@ Read these when the phase touches them:
 
 ## What we're building (summary)
 
-The project is a spaceship, **Aurochs** (ADR-0019). Its parts: Med Bay, Recon, Airlock (the approval queue), Forge and Reactor. Its public page is **/aurochs** (ADR-0020; /lab redirects there). The repo, the `/api/lab` route, the `lab:*` Upstash keys, the `lab` schema and roles, and the internal ids (`site-doctor`, `lead-scout`) keep their old names.
+The project is a spaceship, **Aurochs** (ADR-0019). Its parts: Med Bay, Recon, Airlock (the approval queue), Forge and Reactor. Its public page is **/aurochs** (ADR-0020; /lab redirects there). The repo is `hju-dev/aurochs` (ADR-0022). The `/api/lab` route, the `lab:*` Upstash keys, the `lab` schema and roles, and the internal ids (`site-doctor`, `lead-scout`) keep their old names.
 
 - **Med Bay:** a plain scheduled script (no agent loop). Hourly uptime, a daily audit, findings sent to the approval queue, monthly client reports.
 - **Recon:** a real tool-using agent. Gemini function calling inside a hand-written loop.
@@ -40,7 +40,7 @@ The project is a spaceship, **Aurochs** (ADR-0019). Its parts: Med Bay, Recon, A
 
 ## Repos
 
-- `hju-dev/agent-lab` (public): agents as Node 24 LTS + TypeScript scripts run with `tsx`, scheduled by GitHub Actions. Vitest for tests. **No Resend for now:** it needs a domain Henry owns (ADR-0007). Alerts come from GitHub failure emails and Healthchecks.io; summaries and client reports live on /aurochs/admin. This file and the whole `docs/` folder live here. The Aurochs database is its **own Neon project**, separate from the chatbot's (ADR-0005).
+- `hju-dev/aurochs` (public; renamed from `hju-dev/agent-lab` on Dec 3, 2026, and old links redirect): agents as Node 24 LTS + TypeScript scripts run with `tsx`, scheduled by GitHub Actions. Vitest for tests. **No Resend for now:** it needs a domain Henry owns (ADR-0007). Alerts come from GitHub failure emails and Healthchecks.io; summaries and client reports live on /aurochs/admin. This file and the whole `docs/` folder live here. The Aurochs database is its **own Neon project**, separate from the chatbot's (ADR-0005).
 - Henry's existing site repo (`hju-dev/portfolio`, Next.js since Nov 2026): the /aurochs page is `src/app/(inner)/aurochs/page.tsx` rendering the React components in `src/components/lab/`, using the site's design tokens, plus the public API route `src/app/api/lab/state/route.ts`. Never use `dangerouslySetInnerHTML` with model or database text. When working there, read the PRD and journal from the agent-lab repo.
 
 ## Agent design (Recon)

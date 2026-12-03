@@ -183,7 +183,7 @@ The agents write to every table. Visitors reach only the public snapshot, which 
 | --- | --- | --- |
 | Agent code | Node 24 LTS + TypeScript, run with `tsx` | Same language as your Next.js client work |
 | Agent loop | Hand-written, about 150 lines, no framework | You can explain every line. Frameworks hide exactly what interviewers ask about |
-| Agent repo | New public repo `hju-dev/agent-lab` | The code is part of the portfolio |
+| Agent repo | Public repo `hju-dev/aurochs` (created as `hju-dev/agent-lab`) | The code is part of the portfolio |
 | Scheduler | GitHub Actions scheduled workflows: hourly uptime, daily audits, monthly reports | Free for public repos on standard runners (verified Oct 17, 2026). Vercel Hobby cron runs at most once a day (verified), too limited for hourly checks |
 | LLM | Gemini API free tier with function calling (tool use) for Recon, plain calls for findings and reports | Already in use for the chatbot. Check that function calling is on the free tier |
 | Site checks | PageSpeed Insights API v5, plain `fetch` for status and links, Node `tls` for SSL | Free with an API key |

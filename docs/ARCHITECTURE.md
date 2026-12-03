@@ -52,7 +52,7 @@ C4Container
   title Aurochs: containers
   Person(henry, "Henry")
   Person(visitor, "Visitor")
-  System_Boundary(gh, "GitHub Actions (public repo hju-dev/agent-lab)") {
+  System_Boundary(gh, "GitHub Actions (public repo hju-dev/aurochs)") {
     Container(sd, "Med Bay", "Node 24, TypeScript, tsx", "Scheduled script: uptime, PageSpeed, links, SSL")
     Container(ls, "Recon", "Node 24, TypeScript, tsx", "Hand-written agent loop, 6-tool allowlist, max 8 steps")
   }
